@@ -617,6 +617,22 @@
   .opage .lgv.zp { height: clamp(28px, 4.2vh, 36px); }
   .opage .lgv.np { height: clamp(24px, 3.6vh, 30px); }
   .opage .lgv.af { height: clamp(16px, 2.5vh, 21px); }
+  /* Hollywood Scoring Tools: all black, the film floats as a card (like the other pages) instead of owning the left half */
+  .opage[data-pg="hst"], .opage[data-pg="hst"] .split[data-pc="hst"], .opage .split[data-pc="hst"] .tx, .opage .split[data-pc="hst"] .vk-ph { background: #000; }
+  .opage[data-pg="hst"] .split[data-pc="hst"] { grid-template-columns: 54fr 46fr; }
+  .opage .split[data-pc="hst"] { overflow: hidden; }
+  .opage .split[data-pc="hst"] .tx { order: 1; overflow: visible; }
+  .opage .split[data-pc="hst"] .vk-ph { order: 2; overflow: visible; display: flex; align-items: center; justify-content: center; padding: 40px clamp(20px, 4vw, 70px); }
+  .opage .split[data-pc="hst"] .hstcard { position: relative; width: min(100%, 400px); aspect-ratio: 9 / 16; max-height: 86vh; border-radius: 14px; overflow: hidden; background: #0b0b0d; box-shadow: 0 30px 80px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.08); }
+  .opage .split[data-pc="hst"] .hstcard img { opacity: 1; filter: none; transform: none; }
+  .opage .split[data-pc="hst"] .hstcard.playing img { filter: none; transform: none; }
+  .opage .split[data-pc="hst"] .hstcard video { position: absolute; z-index: 3; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #000; border: 0; left: 0; transform: none; }
+  .opage .split[data-pc="hst"] .hstcard.playing .hstplay { display: none; }
+  @media (max-width: 820px) {
+    .opage[data-pg="hst"] .split[data-pc="hst"] { grid-template-columns: 1fr; grid-template-rows: auto auto; }
+    .opage .split[data-pc="hst"] .vk-ph { order: 0; height: auto; padding: 70px 24px 10px; }
+    .opage .split[data-pc="hst"] .hstcard { width: min(82%, 340px); }
+  }
   @media (max-width: 820px) {
     .opage[data-pg="vonk"] .split[data-pc="vonk"] { grid-template-columns: 1fr; grid-template-rows: 52vh auto; }
     .opage[data-pg="hst"] .split[data-pc="hst"] { grid-template-columns: 1fr; grid-template-rows: 62vh auto; }
@@ -982,8 +998,10 @@
     </section>
     <section class="split" data-pc="hst">
       <div class="vk-ph">
-        <img class="cur" data-src="img/hst.avif" style="object-position:50% 24%" alt="Ruben at the keys, with the Hollywood Scoring Tools interface in Opus floating above his hand" loading="lazy">
-        <a class="hstplay" id="hstPlay" href="https://www.instagram.com/reel/DgFu01ki3Qx/" target="_blank" rel="noopener" aria-label="Watch the film on Instagram"><span class="hp" aria-hidden="true"></span></a>
+        <div class="hstcard">
+          <img class="cur" data-src="img/hst.avif" style="object-position:50% 24%" alt="Ruben at the keys, with the Hollywood Scoring Tools interface in Opus floating above his hand" loading="lazy">
+          <a class="hstplay" id="hstPlay" href="https://www.instagram.com/reel/DgFu01ki3Qx/" target="_blank" rel="noopener" aria-label="Watch the film on Instagram"><span class="hp" aria-hidden="true"></span></a>
+        </div>
       </div>
       <div class="tx">
         <h2 style="--k:1"><img data-src="img/hst-tools.png" alt="Hollywood Scoring Tools" loading="lazy"></h2>
@@ -1082,7 +1100,7 @@
   const LISTS = {   // [title, very short description, date]
     1: [   // Music: [title, collaborator, date]; leave the date '' until you want one shown
       ['Olympics', 'ft. Howard Shu & Playbook Creative', '', 'img/olympics.avif', 'img/olympics-title.avif', 'olympics'],
-      ['Made with love', 'A short film by Nigel J. Kim', '', 'img/mwl-bg.avif', 'img/mwl-title.avif', 'love'],
+      ['Made with love', 'A short film by Nigel J. Kim', '', 'img/mwl-bg.avif', 'img/mwl-title.png', 'love'],
       ['Freek Vonk Live', 'ft. Studio Freek', '', 'img/vonk.avif', '', 'vonk'],
       ['Olafur Arnalds Cells', 'ft. Spitfire Audio', '', 'img/cells.avif', '', 'cells'],
       ['Polaris & Solar', 'ft. Spitfire Audio', '', 'img/polaris.avif', '', 'polaris'],
@@ -1208,7 +1226,7 @@
   })();
   (() => {
     const a = document.getElementById('hstPlay'); if (!a) return;
-    const ph = a.parentNode;
+    const ph = a.parentNode;   // the floating card
     const stop = () => { const v = ph.querySelector('video'); if (v) v.remove(); ph.classList.remove('playing'); };
     a.addEventListener('click', e => {
       e.preventDefault();
