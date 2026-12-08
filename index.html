@@ -1765,7 +1765,7 @@
   function unlockPics(root) {
     root = root || document;
     (window.__heroPre || []).splice(0).forEach(u => { const im = new Image(); im.src = u; });
-    root.querySelectorAll('img[data-src]').forEach(i => { i.src = i.dataset.src; i.removeAttribute('data-src'); });
+    root.querySelectorAll('img[data-src]').forEach(i => { i.loading = 'eager'; i.src = i.dataset.src; i.removeAttribute('data-src'); });   // eager: pictures on hidden pages must not wait for the page to be shown
     root.querySelectorAll('video[data-poster]').forEach(v => { v.poster = v.dataset.poster; v.removeAttribute('data-poster'); });
     root.querySelectorAll('[data-bg]').forEach(e => { e.style.setProperty('--i', 'url(' + e.dataset.bg + ')'); e.removeAttribute('data-bg'); });
     root.querySelectorAll('[data-bgimg]').forEach(e => { e.style.backgroundImage = 'url(' + e.dataset.bgimg + ')'; e.removeAttribute('data-bgimg'); });
