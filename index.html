@@ -1777,6 +1777,18 @@
     show(); [300, 1200, 3000].forEach(t => setTimeout(show, t));
     new MutationObserver(() => { if (opage.classList.contains('on')) { if (v.networkState === 3 || v.error) v.load(); show(); } }).observe(opage, { attributes: true, attributeFilter: ['class'] });
   });
+  /* tapping a film card reveals and plays the video right away (no waiting for metadata: Safari / iPhone don't preload). The Instagram link only opens if the file truly fails. */
+  [['cvVideo', 'cvFall'], ['ronVideo', 'ronPh'], ['polVideo', 'polPh']].forEach(([vi, pi]) => {
+    const v = document.getElementById(vi), p = document.getElementById(pi); if (!v || !p) return;
+    let failed = false;
+    v.addEventListener('error', () => { failed = true; }, true);
+    p.addEventListener('click', e => {
+      if (failed || v.error) return;                   // broken file: let the link open Instagram
+      e.preventDefault();
+      v.hidden = false; p.hidden = true; v.preload = 'auto';
+      const pr = v.play(); if (pr && pr.catch) pr.catch(() => {});
+    });
+  });
   /* any <img> that fails (dropped request, busy connection) is retried a few times, and a sweep catches silent failures */
   const reimg = i => { const n = +(i.dataset.rt || 0); if (n >= 4 || !i.getAttribute('src')) return; i.dataset.rt = n + 1; const base = i.getAttribute('src').split('?')[0]; setTimeout(() => { i.loading = 'eager'; i.src = base + '?r=' + (n + 1); }, 400 * (n + 1)); };
   addEventListener('error', e => { if (e.target && e.target.tagName === 'IMG' && !e.target.closest('.mband')) reimg(e.target); }, true);
