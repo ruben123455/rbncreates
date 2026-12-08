@@ -551,10 +551,7 @@
   .opage .split { display: none; }
   .opage[data-pg="vonk"] { background: var(--vk, #0a2161); }
   .opage[data-pg="vonk"] .hero, .opage[data-pg="vonk"] .more { display: none; }
-  .opage[data-pg="vonk"] .split[data-pc="vonk"], .opage[data-pg="hst"] .split[data-pc="hst"], .opage[data-pg="avatar"] .split[data-pc="avatar"] { display: grid; grid-template-columns: 58fr 42fr; min-height: 100vh; }
-  .opage[data-pg="hst"] .split[data-pc="hst"] { grid-template-columns: 46fr 54fr; }
-  .opage[data-pg="hst"] { background: #0b0b0d; }
-  .opage[data-pg="hst"] .hero, .opage[data-pg="hst"] .more { display: none; }
+  .opage[data-pg="vonk"] .split[data-pc="vonk"], .opage[data-pg="avatar"] .split[data-pc="avatar"] { display: grid; grid-template-columns: 58fr 42fr; min-height: 100vh; }
   .opage[data-pg="avatar"] { background: #07171c; }
   .opage[data-pg="avatar"] .hero, .opage[data-pg="avatar"] .more { display: none; }
   .opage .split .vk-ph { position: sticky; top: 0; height: 100vh; align-self: start; overflow: hidden; background: #03102e; }
@@ -577,26 +574,6 @@
   .opage .split .tx .partners .lb { margin: 0; font: 400 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: .08em; text-transform: uppercase; opacity: .62;  }
   .opage .split .tx .partners .row { display: flex; align-items: center; flex-wrap: wrap; gap: clamp(14px, 2.2vh, 20px) clamp(26px, 3vw, 40px); min-height: clamp(34px, 5vh, 44px); }
   .opage .split .tx .partners .grp + .grp { padding-top: clamp(12px, 2vh, 20px); border-top: 0; }
-  .opage .split[data-pc="hst"] .tx::before { content: ""; position: absolute; z-index: -1; pointer-events: none; right: -30%; bottom: -14%; top: auto; width: 105%; aspect-ratio: 844 / 1075; transform: rotate(-6deg); background: url(img/violin-w.png) center / contain no-repeat; opacity: .045; }
-  .opage .split[data-pc="hst"] .tx { color: #ece6d8; background: #0b0b0d; }
-  .opage .split[data-pc="hst"] .tx h2 img { width: min(100%, 360px); }
-  .opage .split[data-pc="hst"] .partners .row img { display: block; width: auto; opacity: .95; }
-  .opage .split[data-pc="hst"] .partners .row img.ew { height: clamp(46px, 6.4vh, 58px); }
-  .opage .split[data-pc="hst"] .partners .row img.ee { height: clamp(46px, 6.4vh, 58px); }
-  .opage .split[data-pc="hst"] .tx { align-items: center; text-align: center; }
-  .opage .split[data-pc="hst"] .tx h2 img { margin: 0 auto; }
-  .opage .split[data-pc="hst"] .tx p { margin-left: auto; margin-right: auto; }
-  .opage .split[data-pc="hst"] .tx .partners, .opage .split[data-pc="hst"] .tx .partners .grp { align-items: center; }
-  .opage .split[data-pc="hst"] .tx .partners { width: 100%; }
-  .opage .split[data-pc="hst"] .tx .partners .row { justify-content: center; }
-  .opage .split[data-pc="hst"] .hstplay { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: #fff; text-decoration: none; background: linear-gradient(rgba(0,0,0,.08), rgba(0,0,0,.28)); }
-  .opage .split[data-pc="hst"] .hstplay .hp { width: 76px; height: 76px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.9); background: rgba(0,0,0,.25); backdrop-filter: blur(6px); position: relative; transition: transform .3s, background .3s; }
-  .opage .split[data-pc="hst"] .hstplay .hp::after { content: ""; position: absolute; left: 30px; top: 23px; border-left: 21px solid #fff; border-top: 13px solid transparent; border-bottom: 13px solid transparent; }
-  .opage .split[data-pc="hst"] .hstplay:hover .hp { transform: scale(1.08); background: rgba(255,255,255,.16); }
-  .opage .split[data-pc="hst"] .hstplay .ht { font: 400 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: .22em; text-transform: uppercase; text-shadow: 0 1px 8px rgba(0,0,0,.6); }
-  .opage .split[data-pc="hst"] .vk-ph.playing img { opacity: 0; }
-  .opage .split[data-pc="hst"] .vk-ph.playing .hstplay { display: none; }
-  .opage .split[data-pc="hst"] .vk-ph iframe, .opage .split[data-pc="hst"] .vk-ph video { position: absolute; z-index: 3; inset: 0; width: 100%; height: 100%; border: 0; background: #000; object-fit: cover; }
   .opage .split[data-pc="avatar"] .vk-ph { display: flex; align-items: center; justify-content: center; background: radial-gradient(ellipse at 50% 45%, #10333b 0, #07171c 70%); }
   .opage .split[data-pc="avatar"] .tx::before { display: none; }
   .opage .avvid { position: relative; height: min(86vh, 900px); aspect-ratio: 9 / 16; max-width: 86%; border-radius: 18px; overflow: hidden; background: #050d10; box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 60px rgba(70,190,200,.1); border: 1px solid rgba(160,230,235,.18); }
@@ -619,14 +596,15 @@
   .opage .lgv.af { height: clamp(16px, 2.5vh, 21px); }
   @media (max-width: 820px) {
     .opage[data-pg="vonk"] .split[data-pc="vonk"] { grid-template-columns: 1fr; grid-template-rows: 52vh auto; }
-    .opage[data-pg="hst"] .split[data-pc="hst"] { grid-template-columns: 1fr; grid-template-rows: 62vh auto; }
-    .opage .split[data-pc="hst"] .vk-ph { height: 62vh; }
     .opage[data-pg="avatar"] .split[data-pc="avatar"] { grid-template-columns: 1fr; }
     .opage .split[data-pc="avatar"] .vk-ph { height: auto; padding: 70px 0 10px; }
     .opage .avvid { height: min(74vh, 640px); }
     .opage .split .vk-ph { position: relative; height: 52vh; }
     .opage .split .tx { padding: 44px clamp(26px, 7vw, 72px) 90px; max-width: 680px; margin: 0 auto; }
   }
+  .opage .cellsrow .cvid .cplay, .opage .polrow .pvid .pplay, .opage .avvid .avplay { width: 34px !important; height: 34px !important; border: 0 !important; border-radius: 0 !important; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 .8v10.4L11 6z' fill='white' stroke='white' stroke-width='1.2' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat !important; backdrop-filter: none !important; filter: drop-shadow(0 1px 8px rgba(0,0,0,.45)); margin-left: 3px; transition: transform .3s cubic-bezier(.16,1,.3,1); }
+  .opage .cellsrow .cvid .cplay::after, .opage .polrow .pvid .pplay::after, .opage .avvid .avplay::after { display: none !important; }
+  .opage .cellsrow .cvid .cfall:hover .cplay, .opage .polrow .pvid .pph:hover .pplay, .opage .avvid .avfall:hover .avplay { transform: scale(1.12) !important; }
   .opage .dim { position: fixed; inset: 0; z-index: 5; pointer-events: none; background: #000; opacity: 0; backdrop-filter: blur(0px); -webkit-backdrop-filter: blur(0px); transition: opacity .6s ease, backdrop-filter .6s ease, -webkit-backdrop-filter .6s ease; }
   /* on the Olympics page the same veil + zoom as the home page does the softening, just tinted dark */
   body.op-open .veil:not(.veil2) { background-color: rgba(0,0,0,.34); }
@@ -701,9 +679,6 @@
   .opage .vid .pl { width: 34px; height: 34px; margin: -17px 0 0 -17px; border: 0; border-radius: 0; filter: drop-shadow(0 1px 8px rgba(0,0,0,.45)); transition: transform .3s cubic-bezier(.16,1,.3,1); }
   .opage .vid:hover .pl { transform: scale(1.12); }
   .opage .vid .pl svg { width: 34px; height: 34px; margin: 0 0 0 3px; fill: #fff; stroke: #fff; stroke-width: 1.4; stroke-linejoin: round; }
-  .opage .cellsrow .cvid .cplay, .opage .polrow .pvid .pplay, .opage .split[data-pc="hst"] .hstplay .hp, .opage .avvid .avplay { width: 34px !important; height: 34px !important; border: 0 !important; border-radius: 0 !important; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 .8v10.4L11 6z' fill='white' stroke='white' stroke-width='1.2' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat !important; backdrop-filter: none !important; filter: drop-shadow(0 1px 8px rgba(0,0,0,.45)); margin-left: 3px; transition: transform .3s cubic-bezier(.16,1,.3,1); }
-  .opage .cellsrow .cvid .cplay::after, .opage .polrow .pvid .pplay::after, .opage .split[data-pc="hst"] .hstplay .hp::after, .opage .avvid .avplay::after { display: none !important; }
-  .opage .cellsrow .cvid .cfall:hover .cplay, .opage .polrow .pvid .pph:hover .pplay, .opage .split[data-pc="hst"] .hstplay:hover .hp, .opage .avvid .avfall:hover .avplay { transform: scale(1.12) !important; }
 
   /* ---------- phones: a small "Menu" at the top; tap it and the page titles drop in from the top, same wheel as desktop ---------- */
   .mtop { display: none; }
@@ -980,21 +955,6 @@
         </div>
       </div>
     </section>
-    <section class="split" data-pc="hst">
-      <div class="vk-ph">
-        <img class="cur" data-src="img/hst.avif" style="object-position:50% 24%" alt="Ruben at the keys, with the Hollywood Scoring Tools interface in Opus floating above his hand" loading="lazy">
-        <a class="hstplay" id="hstPlay" href="https://www.instagram.com/reel/DgFu01ki3Qx/" target="_blank" rel="noopener" aria-label="Watch the film on Instagram"><span class="hp" aria-hidden="true"></span></a>
-      </div>
-      <div class="tx">
-        <h2 style="--k:1"><img data-src="img/hst-tools.png" alt="Hollywood Scoring Tools" loading="lazy"></h2>
-        <p style="--k:2">Every Score in Hollywood Scoring Tools is the work of nine composers: more than 1,300 finished arrangements, fully orchestrated, with every part already written. Nothing here is a random pile of sounds. Each orchestral layer, synth texture, performance control and effect is there because it works musically, shaped by people who know what deadlines, storytelling and emotional impact feel like.</p>
-        <p style="--k:3">Then it becomes yours. The notes you play make it your own, and you can go much further: swap the instrument in any slot, change its pattern, set its Min and Max dynamics, and use the mod wheel to bring more instruments in. Once it feels right, save it as a User Score and grow your own collection.</p>
-        <p style="--k:4">As a composer, that&rsquo;s exactly how I like to work: start from something that already sounds finished, then bend it until it sounds like me.</p>
-        <div class="partners" style="--k:5">
-          <div class="grp"><p class="lb">Made possible by</p><div class="row"><img class="ew" data-src="img/logo-eastwest-w.avif" alt="EastWest Sounds" loading="lazy"><img class="ee" data-src="img/logo-expressivee-w.avif" alt="Expressive E" loading="lazy"></div></div>
-        </div>
-      </div>
-    </section>
     <section class="more" data-pc="olympics">
       <div class="col">
         <div class="intro"><p class="label2">The film</p><p class="sub">Watch the story of Howard Shu</p></div>
@@ -1086,8 +1046,7 @@
       ['Freek Vonk Live', 'ft. Studio Freek', '', 'img/vonk.avif', '', 'vonk'],
       ['Olafur Arnalds Cells', 'ft. Spitfire Audio', '', 'img/cells.avif', '', 'cells'],
       ['Polaris & Solar', 'ft. Spitfire Audio', '', 'img/polaris.avif', '', 'polaris'],
-      ['Ronrocco', 'by Gustavo Santaolalla ft. Spitfire Audio', '', 'img/ronroco.avif', '', 'ronroco'],
-      ['Hollywood Scoring Tools', 'ft. EastWest Sounds', '', 'img/hst.avif', '', 'hst']
+      ['Ronrocco', 'by Gustavo Santaolalla ft. Spitfire Audio', '', 'img/ronroco.avif', '', 'ronroco']
     ],
     2: [   // Projects: [title, short description, date]; leave a field '' to hide it
       ['The Composer Guide', '', ''],
@@ -1204,20 +1163,6 @@
     if (!v || !ph) return;
     v.querySelector('source').addEventListener('error', () => igEmbed(v, ph, 'https://www.instagram.com/p/DY15yE4ihfC/embed/', 'Polaris on Instagram'));
     new MutationObserver(() => { if (!opage.classList.contains('on')) v.pause(); }).observe(opage, { attributes: true, attributeFilter: ['class'] });
-  })();
-  (() => {
-    const a = document.getElementById('hstPlay'); if (!a) return;
-    const ph = a.parentNode;
-    const stop = () => { const v = ph.querySelector('video'); if (v) v.remove(); ph.classList.remove('playing'); };
-    a.addEventListener('click', e => {
-      e.preventDefault();
-      if (ph.querySelector('video')) return;
-      const v = document.createElement('video');
-      v.controls = true; v.playsInline = true; v.autoplay = true; v.preload = 'auto'; v.src = 'img/hst-video.mp4'; v.setAttribute('playsinline', '');
-      v.addEventListener('error', () => { stop(); window.open(a.href, '_blank', 'noopener'); });   // file missing: fall back to Instagram
-      ph.appendChild(v); ph.classList.add('playing');
-    });
-    new MutationObserver(() => { if (!opage.classList.contains('on')) stop(); }).observe(opage, { attributes: true, attributeFilter: ['class'] });
   })();
   /* ---------- Ronroco page: big line runs the full width ---------- */
   (() => {
