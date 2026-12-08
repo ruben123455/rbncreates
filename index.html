@@ -472,7 +472,7 @@
   .opage .story .hand { margin: -12px 0 30px; font: 400 clamp(16px, 1.4vw, 19px)/1.1 "Caveat", "Bradley Hand", cursive; letter-spacing: 0; color: rgba(255,255,255,.9); transform: rotate(-2deg); transform-origin: left center; }
 
   /* the sidebar lives on every page, the Olympics one included: it sits above it, turns white, and everything softens behind it */
-  body { transition: --ink .7s ease, --mute .7s ease; }
+  body { transition: --ink .5s ease, --mute .5s ease; }
   body.op-open { --ink: #fff; --mute: rgba(255,255,255,.62); }
   /* ---- one-pager: Freek Vonk Live (photo left, colour right) ---- */
   .opage[data-pg="cells"] .meta, .opage[data-pg="polaris"] .meta, .opage[data-pg="ronroco"] .meta { display: none; }
@@ -1153,8 +1153,7 @@
         if (opage.dataset.pg === li.dataset.pg && opTitle.textContent === li.querySelector('b').textContent) { open(false); return; }
         opSwitching = true;
         stopAll();
-        document.body.classList.remove('op-open');
-        opage.classList.remove('on');
+        opage.classList.remove('on');   // the sidebar colour stays put while pages swap
         setTimeout(() => { resetVid(); opage.scrollTop = 0; fill(); opSwitching = false; }, 560);
         return;
       }
@@ -1162,7 +1161,7 @@
       fill();
     });
   });
-  const closeOp = () => { if (!opOpen || opSwitching) return; opOpen = false; document.body.classList.remove('op-open'); opage.classList.remove('on'); opage.setAttribute('aria-hidden', 'true'); stopAll(); setTimeout(() => { if (!opOpen) { opage.scrollTop = 0; resetVid(); } }, 800); };
+  const closeOp = () => { if (!opOpen || opSwitching) return; opOpen = false; setTimeout(() => { if (!opOpen) document.body.classList.remove('op-open'); }, 450); opage.classList.remove('on'); opage.setAttribute('aria-hidden', 'true'); stopAll(); setTimeout(() => { if (!opOpen) { opage.scrollTop = 0; resetVid(); } }, 800); };
   // picking anything in the sidebar leaves the track page
   items.forEach(el => el.addEventListener('click', () => { if (opOpen && openFlag && moved <= 6) closeOp(); }));
   // nothing underneath may react while it is open (the home collage listens on the window)
