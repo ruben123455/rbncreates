@@ -596,7 +596,7 @@
   .opage .split[data-pc="hst"] .hstplay .ht { font: 400 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: .22em; text-transform: uppercase; text-shadow: 0 1px 8px rgba(0,0,0,.6); }
   .opage .split[data-pc="hst"] .vk-ph.playing img { filter: blur(18px) brightness(.55); transform: scale(1.1); }
   .opage .split[data-pc="hst"] .vk-ph.playing .hstplay { display: none; }
-  .opage .split[data-pc="hst"] .vk-ph iframe { position: absolute; z-index: 3; top: 0; bottom: 0; left: 50%; transform: translateX(-50%); width: min(100%, 440px); height: 100%; border: 0; background: #000; }
+  .opage .split[data-pc="hst"] .vk-ph iframe, .opage .split[data-pc="hst"] .vk-ph video { position: absolute; z-index: 3; top: 0; bottom: 0; left: 50%; transform: translateX(-50%); width: min(100%, 440px); height: 100%; border: 0; background: #000; }
   .opage .split[data-pc="avatar"] .vk-ph { display: flex; align-items: center; justify-content: center; background: radial-gradient(ellipse at 50% 45%, #10333b 0, #07171c 70%); }
   .opage .split[data-pc="avatar"] .tx::before { display: none; }
   .opage .avvid { position: relative; height: min(86vh, 900px); aspect-ratio: 9 / 16; max-width: 86%; border-radius: 18px; overflow: hidden; background: #050d10; box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 60px rgba(70,190,200,.1); border: 1px solid rgba(160,230,235,.18); }
@@ -1210,17 +1210,16 @@
   (() => {
     const a = document.getElementById('hstPlay'); if (!a) return;
     const ph = a.parentNode;
+    const stop = () => { const v = ph.querySelector('video'); if (v) v.remove(); ph.classList.remove('playing'); };
     a.addEventListener('click', e => {
-      // Instagram's embed only works on the real domain; elsewhere the link opens Instagram.
-      if (!/(^|\.)rbncreates\.com$/i.test(location.hostname)) return;
       e.preventDefault();
-      if (ph.querySelector('iframe')) return;
-      const ifr = document.createElement('iframe');
-      ifr.src = 'https://www.instagram.com/reel/DgFu01ki3Qx/embed/'; ifr.title = 'Hollywood Scoring Tools on Instagram';
-      ifr.allowFullscreen = true; ifr.scrolling = 'no'; ifr.setAttribute('frameborder', '0'); ifr.referrerPolicy = 'strict-origin-when-cross-origin';
-      ph.appendChild(ifr); ph.classList.add('playing');
+      if (ph.querySelector('video')) return;
+      const v = document.createElement('video');
+      v.controls = true; v.playsInline = true; v.autoplay = true; v.preload = 'auto'; v.src = 'img/hst-video.mp4'; v.setAttribute('playsinline', '');
+      v.addEventListener('error', () => { stop(); window.open(a.href, '_blank', 'noopener'); });   // file missing: fall back to Instagram
+      ph.appendChild(v); ph.classList.add('playing');
     });
-    new MutationObserver(() => { if (!opage.classList.contains('on')) { const f = ph.querySelector('iframe'); if (f) f.remove(); ph.classList.remove('playing'); } }).observe(opage, { attributes: true, attributeFilter: ['class'] });
+    new MutationObserver(() => { if (!opage.classList.contains('on')) stop(); }).observe(opage, { attributes: true, attributeFilter: ['class'] });
   })();
   /* ---------- Ronroco page: big line runs the full width ---------- */
   (() => {
