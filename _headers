@@ -4,3 +4,7 @@
   Cache-Control: public, max-age=2592000
 /logo.png
   Cache-Control: public, max-age=2592000
+/
+  Cache-Control: no-cache
+/index.html
+  Cache-Control: no-cache

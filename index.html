@@ -1203,7 +1203,6 @@
   (() => {
     const v = document.getElementById('polVideo'), ph = document.getElementById('polPh');
     if (!v || !ph) return;
-    v.addEventListener('loadedmetadata', () => { v.hidden = false; ph.hidden = true; });
     v.querySelector('source').addEventListener('error', () => igEmbed(v, ph, 'https://www.instagram.com/p/DY15yE4ihfC/embed/', 'Polaris on Instagram'));
     new MutationObserver(() => { if (!opage.classList.contains('on')) v.pause(); }).observe(opage, { attributes: true, attributeFilter: ['class'] });
   })();
@@ -1240,7 +1239,6 @@
   (() => {
     const v = document.getElementById('ronVideo'), ph = document.getElementById('ronPh'); if (!v) return;
     v.querySelector('source').addEventListener('error', () => igEmbed(v, ph, 'https://www.instagram.com/reel/DXwjUQvCjzm/embed/', 'Ronroco on Instagram'));
-    v.addEventListener('loadedmetadata', () => { v.hidden = false; ph.hidden = true; });
     new MutationObserver(() => { if (!opage.classList.contains('on')) v.pause(); }).observe(opage, { attributes: true, attributeFilter: ['class'] });
   })();
   /* ---------- Polaris page: the big line is sized to run the full width, like Cells ---------- */
@@ -1299,7 +1297,6 @@
     const v = document.getElementById('cvVideo'), f = document.getElementById('cvFall');
     if (!v || !f) return;
     const src = v.querySelector('source');
-    v.addEventListener('loadedmetadata', () => { v.hidden = false; f.hidden = true; });
     src.addEventListener('error', () => {
       v.hidden = true;
       // Instagram's embed only works on the real domain; the artifact viewer blocks it, so it keeps the link card there.
@@ -1769,14 +1766,6 @@
   });
 
 
-  /* the three film slots: show the real video as soon as it can play, even if it loaded before the listeners existed (cached / fast loads) */
-  [['cvVideo', 'cvFall'], ['ronVideo', 'ronPh'], ['polVideo', 'polPh']].forEach(([vi, pi]) => {
-    const v = document.getElementById(vi), p = document.getElementById(pi); if (!v || !p) return;
-    const show = () => { if (v.readyState >= 1 && !v.error) { v.hidden = false; p.hidden = true; const ig = v.parentNode.querySelector('iframe'); if (ig) ig.remove(); } };
-    ['loadedmetadata', 'loadeddata', 'canplay'].forEach(ev => v.addEventListener(ev, show));
-    show(); [300, 1200, 3000].forEach(t => setTimeout(show, t));
-    new MutationObserver(() => { if (opage.classList.contains('on')) { if (v.networkState === 3 || v.error) v.load(); show(); } }).observe(opage, { attributes: true, attributeFilter: ['class'] });
-  });
   /* tapping a film card reveals and plays the video right away (no waiting for metadata: Safari / iPhone don't preload). The Instagram link only opens if the file truly fails. */
   [['cvVideo', 'cvFall'], ['ronVideo', 'ronPh'], ['polVideo', 'polPh']].forEach(([vi, pi]) => {
     const v = document.getElementById(vi), p = document.getElementById(pi); if (!v || !p) return;
@@ -1788,6 +1777,7 @@
       v.hidden = false; p.hidden = true; v.preload = 'auto';
       const pr = v.play(); if (pr && pr.catch) pr.catch(() => {});
     });
+    new MutationObserver(() => { if (!opage.classList.contains('on') && !v.hidden) { v.pause(); v.currentTime = 0; v.hidden = true; p.hidden = false; } }).observe(opage, { attributes: true, attributeFilter: ['class'] });
   });
   /* any <img> that fails (dropped request, busy connection) is retried a few times, and a sweep catches silent failures */
   const reimg = i => { const n = +(i.dataset.rt || 0); if (n >= 4 || !i.getAttribute('src')) return; i.dataset.rt = n + 1; const base = i.getAttribute('src').split('?')[0]; setTimeout(() => { i.loading = 'eager'; i.src = base + '?r=' + (n + 1); }, 400 * (n + 1)); };
