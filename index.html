@@ -1,0 +1,1756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rbncreates</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&family=IBM+Plex+Mono:wght@400&family=Caveat:wght@400&family=Orbitron:wght@800;900&family=Cormorant+Garamond:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  @property --ink  { syntax: '<color>'; inherits: true; initial-value: #0d0d0d; }
+  @property --mute { syntax: '<color>'; inherits: true; initial-value: #7a7a7a; }
+  :root { --ink:#0d0d0d; --mute:#7a7a7a; --row: 98px; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: #fff; color: var(--ink);
+    display: flex; align-items: center; justify-content: center;
+    padding: 32px 24px;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+  main { width: 100%; max-width: 1180px; text-align: center; }
+
+  .label {
+    font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+    font-size: 11px;
+    letter-spacing: .06em; text-transform: uppercase; color: #000;
+    margin-bottom: 20px;
+  }
+
+  h1 {
+    font-family: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-weight: 400;
+    font-size: clamp(22px, 2.35vw, 34px);
+    line-height: 1.08;
+    letter-spacing: -.03em;
+    text-wrap: balance;
+    max-width: 15em; margin: 0 auto;
+  }
+
+
+  /* rotating word */
+  .rot {
+    position: relative; display: inline-block; vertical-align: bottom;
+    height: 1.22em; line-height: 1.22em; transition: width .5s cubic-bezier(.4,0,.2,1);
+  }
+  .rot .w {
+    position: absolute; left: 0; top: 0; white-space: nowrap;
+    opacity: 0; filter: blur(3px);
+    transition: opacity .4s ease, filter .4s ease;
+  }
+  .rot .w.on  { opacity: 1; filter: blur(0); transition-delay: .12s; }
+
+  .contacts { display: grid; gap: clamp(22px, 4vh, 36px); margin-top: 6px; }
+  .person h2 span { color: var(--mute); }
+  .person a { display: inline-block; margin-top: 6px; font: 400 clamp(11px, 1.5vh, 13px) "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: .02em; color: var(--ink); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color .25s ease; }
+  .person a:hover { border-bottom-color: currentColor; }
+  /* about */
+  :is(.page[data-page="3"], .abclip) .about { font-family: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif; max-width: 31em; margin: 0 auto; max-height: calc(100dvh - 120px); overflow-y: auto; scrollbar-width: none; padding: 6vh 0 10vh; font-size: clamp(17px, 1.55vw, 22px); line-height: 1.32; letter-spacing: -.02em; text-wrap: pretty; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 7%, #000 90%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 7%, #000 90%, transparent 100%); }
+  :is(.page[data-page="3"], .abclip) .about::-webkit-scrollbar { display: none; }
+  :is(.page[data-page="3"], .abclip) .about p { margin: 0 0 1.05em; }
+  :is(.page[data-page="3"], .abclip) .about .lead { font-size: 1.32em; line-height: 1.12; letter-spacing: -.03em; margin-bottom: 1.1em; text-wrap: balance; }
+  :is(.page[data-page="3"], .abclip) .about .hi { display: grid; justify-items: center; margin: -.12em 0 .5em; font-family: "Caveat", "Bradley Hand", cursive; font-weight: 400; font-size: 3.9em; line-height: 1; letter-spacing: 0; transform: rotate(-3deg); }
+  :is(.page[data-page="3"], .abclip) .about .hi .w { grid-area: 1 / 1; opacity: 0; filter: blur(4px); transition: opacity .45s ease, filter .45s ease; }
+  :is(.page[data-page="3"], .abclip) .about .hi .w.on { opacity: 1; filter: blur(0); transition-delay: .15s; }
+  :is(.page[data-page="3"], .abclip) .about .lead { margin-top: 0; }
+  :is(.page[data-page="3"], .abclip) .about { position: relative; z-index: 1; }
+  /* about: photos scattered around the text, like the home collage */
+  .abstage { position: fixed; inset: 0; z-index: 2; pointer-events: none; opacity: 0; transition: opacity .6s ease; }
+  body.on-about .abstage { opacity: 1; }
+  .abph { position: absolute; left: var(--x); top: var(--y); width: var(--w); aspect-ratio: 16 / 10; background: var(--i) 50% 50% / cover no-repeat; overflow: hidden; opacity: 0; transform: translateY(14px); transition: opacity 1s var(--d) ease, transform 1s var(--d) cubic-bezier(.2,.7,.2,1); }
+  body.on-about .abph { opacity: 1; transform: none; }
+  .abclip { position: absolute; overflow: hidden; text-align: center; font-style: normal; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 7%, #000 90%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 7%, #000 90%, transparent 100%); }
+  .abclip .about { position: absolute !important; left: 0; top: 0; margin: 0 !important; max-height: none !important; overflow: visible !important; -webkit-mask-image: none !important; mask-image: none !important; z-index: auto !important; color: #fff; box-sizing: border-box; will-change: transform; }
+  .abclip .about .alink { border-bottom-color: rgba(255,255,255,.55); }
+  @media (max-width: 760px) { .abstage { display: none; } }
+  :is(.page[data-page="3"], .abclip) .about .end { margin: 1.5em 0 0; color: var(--mute); }
+  :is(.page[data-page="3"], .abclip) .about .alink { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(0,0,0,.28); transition: border-color .25s ease; }
+  :is(.page[data-page="3"], .abclip) .about .alink:hover { border-bottom-color: currentColor; }
+  .page { display: none; }
+  .page.on { display: block; animation: pg .6s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes pg { from { opacity: 0; filter: blur(4px); } to { opacity: 1; filter: none; } }
+  h2 { font-family: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 400; font-size: clamp(22px, 2.35vw, 34px); letter-spacing: -.03em; }
+  .fade { opacity: 0; transform: translateY(10px); animation: in .9s .1s cubic-bezier(.2,.7,.2,1) forwards; }
+  h1.fade { animation-delay: .25s; }
+  @keyframes in { to { opacity: 1; transform: none; } }
+
+  /* ---------- image collage (colour placeholders for now), sits BELOW the text ---------- */
+  .stage { position: fixed; inset: 0; z-index: 0; pointer-events: none; transition: opacity .6s ease; }
+  body.not-home .stage { opacity: 0; }
+  main { position: relative; z-index: 1; }
+  .ph {
+    position: absolute; left: var(--x); top: var(--y); width: var(--w); aspect-ratio: var(--r, 3 / 2);   /* always landscape */
+    perspective: 1000px;
+    opacity: 0; animation: phin 1.1s var(--d, 0s) cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  /* phones: five bigger frames instead of seven small ones, scattered around the text */
+  @media (max-width: 860px) {
+    .stage .ph:nth-child(2), .stage .ph:nth-child(5) { display: none; }
+    .stage .ph:nth-child(1) { --x: -8% !important; --y: 11% !important; --w: 62% !important; --r: 3 / 2 !important; }
+    .stage .ph:nth-child(4) { --x: 67% !important; --y: 10% !important; --w: 40% !important; --r: 4 / 3 !important; }
+    .stage .ph:nth-child(3) { --x: 64% !important; --y: 55% !important; --w: 58% !important; --r: 3 / 2 !important; }
+    .stage .ph:nth-child(7) { --x: -10% !important; --y: 65% !important; --w: 43% !important; --r: 3 / 2 !important; }
+    .stage .ph:nth-child(6) { --x: 78% !important; --y: 87% !important; --w: 50% !important; --r: 4 / 3 !important; }
+  }
+  /* tablets: drop the bottom-right photo, it crowds the text and the arrow */
+  @media (min-width: 600px) and (max-width: 1100px) { .stage .ph:nth-child(6) { display: none; } }
+  @keyframes phin { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  /* each frame is a two-sided card: shuffling flips it over to reveal a new photo on the back */
+  .fl { position: absolute; inset: 0; transform-style: preserve-3d; will-change: transform; }
+  .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+          background: var(--c) 50% 35% / cover no-repeat; }
+  .face.b { transform: rotateY(180deg); }
+  .shuffle {
+    font: inherit; font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace; font-size: 11px; letter-spacing: .06em; text-transform: uppercase;
+    color: var(--mute); background: none; border: 0; padding: 6px 10px; cursor: pointer;
+    position: fixed; left: 0; right: 0; bottom: 26px; margin: 0 auto; width: max-content; z-index: 2;
+    transition: color .25s ease;
+  }
+  body.not-home .shuffle { opacity: 0 !important; pointer-events: none; }
+  .shuffle { transition: color .25s ease, opacity .4s ease; }
+  .shuffle:hover { color: var(--ink); }
+  .shuffle span { display: inline-block; animation: nudge 2s ease-in-out infinite; }
+  @keyframes nudge { 0%,100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
+  /* just an up arrow, no words */
+  .shuffle { font-size: 0 !important; letter-spacing: 0; padding: 8px 14px; }
+  .shuffle > * { display: none !important; }
+  .shuffle::after { content: ""; display: block; width: 13px; height: 13px; border-left: 3px solid currentColor; border-top: 3px solid currentColor; border-radius: 2px; transform: translateY(2px) rotate(45deg); animation: nudgeup 2s ease-in-out infinite; }
+  @keyframes nudgeup { 0%,100% { transform: translateY(3px) rotate(45deg); } 50% { transform: translateY(-2px) rotate(45deg); } }
+  @media (max-width: 640px) { .ph.sm { display: none; } }
+
+  /* ---------- music: the violin film behind a handwritten line ---------- */
+  .mus { position: fixed; inset: 0; z-index: 2; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; background: transparent; opacity: 0; pointer-events: none; transition: opacity .7s ease; }
+  .mus::-webkit-scrollbar { display: none; }
+  body.on-music .mus { opacity: 1; pointer-events: auto; }
+  .mus .mbg { position: fixed; inset: 0; overflow: hidden; background: #0b0b0b; }
+  .mus .mhero { position: relative; height: 100vh; height: 100svh; }
+  .mus video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(34px) saturate(1.1); transform: scale(1.16); }
+  .mus .mshade { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 70% at 50% 50%, rgba(0,0,0,.28), rgba(0,0,0,.5)); }
+  .mus .mttl { position: absolute; left: 50%; top: 50%; z-index: 1; width: min(86vw, 760px); transform: translate(-50%, -50%); text-align: center; color: #fff;
+    font-family: "Caveat", "Bradley Hand", cursive; font-weight: 400; font-size: clamp(32px, 4vw, 60px); line-height: .98; letter-spacing: 0; text-wrap: balance;
+    text-shadow: 0 2px 30px rgba(0,0,0,.35); opacity: 0; filter: blur(6px); transition: opacity .5s ease, filter .5s ease; }
+  body.on-music .mus .mttl { opacity: 1; filter: none; }
+  .mus .mttl .w { display: inline-block; clip-path: inset(-30% 101% -30% -3%); }
+  .mus .mttl.go .w { clip-path: inset(-30% -6% -30% -3%); transition: clip-path var(--d) linear var(--t); }
+  body.on-music:not(.menu-open) { --ink: #fff; --mute: rgba(255,255,255,.62); }
+  .mus .mshade { transition: background .6s ease; }
+  body.on-music.menu-open .mus .mshade { background: rgba(255,255,255,.7); }
+  body.on-music.menu-open .mus .mttl { opacity: 0; transition-delay: 0s; }
+
+  .mus .mscroll { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); font: 400 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.7); opacity: 0; transition: opacity .8s ease 3.4s; display: grid; justify-items: center; gap: 9px; }
+  .mus .mscroll i { display: none; width: 1px; height: 30px; background: linear-gradient(rgba(255,255,255,.75), transparent); }
+  body.on-music .mus .mscroll { opacity: 1; }
+  body.on-music.menu-open .mus .mscroll { opacity: 0; transition-delay: 0s; }
+  body.on-music.mus-light:not(.menu-open) { --ink: #0d0d0d; --mute: #7a7a7a; }
+  .msec { position: relative; z-index: 2; background: #fff; color: var(--ink0, #0d0d0d); font-family: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif; padding: clamp(100px, 16vh, 170px) 24px clamp(90px, 14vh, 150px); text-align: center; }
+  .msec .txt { max-width: 31em; margin: 0 auto; font-size: clamp(15px, 1.15vw, 17px); line-height: 1.5; letter-spacing: -.015em; }
+  .msec .txt p { margin: 0 0 1.05em; }
+  .msec .hand { font-family: "Caveat", "Bradley Hand", cursive; font-weight: 400; font-size: clamp(40px, 4.6vw, 66px); line-height: 1; letter-spacing: 0; margin: 0 0 .22em; }
+  .msec .lead { font-size: 1.32em; line-height: 1.12; letter-spacing: -.03em; margin-bottom: 1.1em !important; text-wrap: balance; }
+  .msec .alink { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(0,0,0,.28); transition: border-color .25s ease; cursor: pointer; }
+  .msec .alink:hover { border-bottom-color: currentColor; }
+  .msec .proc { margin-top: clamp(80px, 13vh, 140px); position: relative; }
+  .msec .proc .pl, .msec .proc .pd { position: relative; z-index: 1; }
+  .msec .pd { position: relative; }
+  .msec .pl { font-size: clamp(26px, 3.2vw, 46px); line-height: 1.12; letter-spacing: -.035em; max-width: 15em; margin: 0 auto; text-wrap: balance; }
+  .msec .nw { white-space: nowrap; }
+  .msec .pw { font: inherit; letter-spacing: inherit; color: rgba(0,0,0,.28); background: none; border: 0; padding: 0; cursor: pointer; transition: color .45s ease; position: relative; }
+  .msec .pw::after { content: ""; position: absolute; left: 0; right: 0; bottom: .02em; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+  .msec .pw:hover { color: rgba(0,0,0,.7); }
+  .msec .rw { position: relative; display: inline-block; vertical-align: bottom; height: 1.12em; line-height: 1.12em; transition: width .6s cubic-bezier(.4,0,.2,1); }
+  .msec .rw .w { position: absolute; left: 0; top: 0; white-space: nowrap; opacity: 0; transition: opacity .7s ease; }
+  .msec .rw .w.on { opacity: 1; }
+  .msec .pw.on { color: #0d0d0d; }
+  .msec .pw.on::after { transform: scaleX(1); }
+  .msec .pd { position: relative; height: 9.4em; max-width: 29em; margin: 22px auto 0; font-size: clamp(15px, 1.15vw, 17px); line-height: 1.5; letter-spacing: -.015em; color: #555; }
+  .msec .pd > span { position: absolute; inset: 0; opacity: 0; filter: blur(4px); transform: translateY(6px); transition: opacity .5s ease, filter .5s ease, transform .5s ease; }
+  .msec .pd > span.on { opacity: 1; filter: none; transform: none; transition-delay: .12s; }
+  .msec .works { margin-top: clamp(100px, 16vh, 170px); }
+  .msec .works .sub { color: #666; max-width: 24em; margin: 0 auto; font-size: clamp(15px, 1.15vw, 17px); line-height: 1.5; letter-spacing: -.015em; }
+  .msec .picks { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(34px, 5vw, 70px) clamp(16px, 2.2vw, 30px); width: min(1020px, 100%); margin: clamp(44px, 7vh, 80px) auto 0; text-align: left; align-items: start; }
+  .msec .pk { cursor: pointer; display: block; background: none; border: 0; font: inherit; color: inherit; text-align: left; transition: opacity .5s ease, filter .5s ease; }
+  .msec .pk:nth-child(1) { grid-column: 1 / 8; }
+  .msec .pk:nth-child(2) { grid-column: 9 / 13; margin-top: clamp(40px, 8vw, 110px); }
+  .msec .pk:nth-child(3) { grid-column: 2 / 7; margin-top: clamp(-30px, -2vw, 0px); }
+  .msec .pk:nth-child(4) { grid-column: 8 / 13; margin-top: clamp(20px, 4vw, 60px); }
+  .msec .pk:nth-child(5) { grid-column: 1 / 6; }
+  .msec .pk:nth-child(6) { grid-column: 7 / 12; margin-top: clamp(24px, 5vw, 70px); }
+  .msec .pk .im { display: block; overflow: hidden; background: #eee; }
+  .msec .pk:nth-child(1) .im, .msec .pk:nth-child(4) .im, .msec .pk:nth-child(5) .im { aspect-ratio: 16 / 10; }
+  .msec .pk:nth-child(2) .im { aspect-ratio: 4 / 5; }
+  .msec .pk:nth-child(3) .im, .msec .pk:nth-child(6) .im { aspect-ratio: 4 / 3; }
+  .msec .pk img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1s cubic-bezier(.2,.7,.2,1); }
+  .msec .pk:hover img { transform: scale(1.05); }
+  .msec .picks:hover .pk:not(:hover) { opacity: .4; filter: blur(1.5px); }
+  .msec .pk b { display: block; margin-top: 12px; font-weight: 400; font-size: clamp(17px, 1.5vw, 21px); letter-spacing: -.03em; line-height: 1.1; }
+  .msec .pk small { display: block; margin-top: 3px; font: 400 10.5px "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: .05em; text-transform: uppercase; color: #7a7a7a; }
+  /* process hover effects: letters are split so the line can ripple, come apart and rejoin; "cut" is drawn twice so it can be sliced */
+  .msec .wd { display: inline-block; white-space: nowrap; }
+  .msec .ch { display: inline-block; will-change: transform; }
+  .msec .pw { position: relative; display: inline-block; }
+  .msec .pw .cwt, .msec .pw .cwu { position: absolute; left: 0; top: 0; white-space: nowrap; visibility: hidden; pointer-events: none; color: #0d0d0d; transition: transform .75s cubic-bezier(.65,0,.2,1); }
+  .msec .pw .cwt { clip-path: inset(0 0 44% 0); transform-origin: 50% 100%; }
+  .msec .pw .cwu { clip-path: inset(56% 0 0 0); transform-origin: 50% 0; }
+  .msec .pw.cutting .cwb { opacity: 0; }
+  .msec .pw.cutting .cwt, .msec .pw.cutting .cwu { visibility: visible; }
+  .msec .pw.cut2 .cwt { transform: translate(-.1em, -.05em) rotate(-1.2deg); }
+  .msec .pw.cut2 .cwu { transform: translate(.1em, .05em) rotate(1.2deg); }
+  .msec .rv { opacity: 0; transform: translateY(14px); filter: blur(3px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1), filter .9s ease; }
+  .msec .rv.in2 { opacity: 1; transform: none; filter: none; }
+  .msec .picks .pk.rv.in2 { transition: opacity .5s ease, filter .5s ease; }
+  @media (max-width: 760px) {
+    .msec .pd { height: 12.5em; }
+    .msec .picks { grid-template-columns: 1fr 1fr; }
+    .msec .pk:nth-child(n) { grid-column: auto; margin-top: 0; }
+    .msec .pk:nth-child(odd) { margin-top: 0; } .msec .pk:nth-child(even) { margin-top: 36px; }
+    .msec .pk .im { aspect-ratio: 4 / 5 !important; }
+  }
+
+
+  /* white section: text on the left, a photo that runs off the right edge and stops short of the full height */
+  @media (min-width: 901px) {
+    .msec { display: grid; grid-template-columns: minmax(0, 1fr) clamp(300px, 36vw, 560px); align-items: center; padding-right: 0; }
+    .msec .mimg { margin: 0; align-self: center; }
+  }
+  .msec .mimg { overflow: hidden; background: #eee; aspect-ratio: 3 / 4; border-radius: 28px 0 0 28px; }
+  .msec .mimg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; display: block; }
+  @media (max-width: 900px) {
+    .msec .mimg { width: 78%; margin: clamp(70px, 11vh, 110px) 0 0 auto; }
+  }
+  /* music: favourite tracks, on black */
+  .mfav { position: relative; z-index: 2; background: #0b0b0b; color: #fff; padding: clamp(90px, 15vh, 170px) 24px clamp(100px, 16vh, 180px); font-family: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  .mfav .hand { font-family: "Caveat", "Bradley Hand", cursive; font-weight: 400; font-size: clamp(36px, 4.6vw, 70px); line-height: .98; letter-spacing: 0; text-align: center; max-width: 12.5em; margin: 0 auto; text-wrap: balance; }
+  .mfav .msub { max-width: 30em; margin: clamp(22px, 3.4vh, 34px) auto 0; text-align: center; font-size: clamp(15px, 1.2vw, 18px); line-height: 1.55; letter-spacing: -.01em; color: rgba(255,255,255,.7); text-wrap: pretty; }
+  .mfav .tl { list-style: none; max-width: 800px; margin: clamp(60px, 10vh, 110px) auto 0; border-top: 1px solid rgba(255,255,255,.14); }
+  .mfav .tr { display: grid; grid-template-columns: 58px 28px 1fr auto 44px; align-items: center; gap: 0 18px; padding: 14px 6px; border-bottom: 1px solid rgba(255,255,255,.14); cursor: default; transition: background .4s ease, padding .5s cubic-bezier(.2,.7,.2,1); }
+  .mfav .tr:hover { background: rgba(255,255,255,.045); padding-left: 16px; padding-right: 16px; }
+  .mfav .tr .cv { width: 58px; height: 58px; background: linear-gradient(135deg, #222, #151515); position: relative; overflow: hidden; }
+  .mfav .tr .cv::after { content: ""; position: absolute; left: 50%; top: 50%; width: 0; height: 0; margin: -7px 0 0 -4px; border-left: 12px solid #fff; border-top: 7px solid transparent; border-bottom: 7px solid transparent; opacity: 0; transform: scale(.7); transition: opacity .35s ease, transform .35s ease; }
+  .mfav .tr:hover .cv::after { opacity: .9; transform: none; }
+  .mfav .tr .no { font: 400 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: .06em; color: rgba(255,255,255,.45); }
+  .mfav .tr b { display: block; font-weight: 400; font-size: clamp(17px, 1.6vw, 22px); letter-spacing: -.03em; line-height: 1.1; }
+  .mfav .tr small { display: block; margin-top: 4px; font: 400 10.5px "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: .05em; text-transform: uppercase; color: rgba(255,255,255,.5); }
+  .mfav .tr .tag { font: 400 10.5px "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: .06em; text-transform: uppercase; color: rgba(255,255,255,.62); border: 1px solid rgba(255,255,255,.22); border-radius: 99px; padding: 4px 10px; }
+  .mfav .tr .du { font: 400 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; color: rgba(255,255,255,.45); text-align: right; }
+  .mfav .rv { opacity: 0; transform: translateY(14px); filter: blur(3px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1), filter .9s ease; }
+  .mfav .rv.in2 { opacity: 1; transform: none; filter: none; }
+  .mfav .tr.rv.in2 { transition: opacity .9s ease, filter .9s ease, background .4s ease, padding .5s cubic-bezier(.2,.7,.2,1); }
+  @media (max-width: 640px) { .mfav .tr { grid-template-columns: 50px 1fr auto; gap: 0 14px; } .mfav .tr .cv { width: 50px; height: 50px; } .mfav .tr .no, .mfav .tr .du { display: none; } }
+
+  .mfav .tl { border-top: 0; position: relative; z-index: 1; }
+  .mfav .mp { display: flex; align-items: center; gap: 18px; padding: 16px 20px 16px 14px; background: rgba(255,255,255,.045); border-radius: 18px; transition: background .4s ease; }
+  .mfav .mp:hover { background: rgba(255,255,255,.075); }
+  .mfav .mp + .mp { margin-top: 10px; }
+  .mfav .mp:hover .ap-t i::after { transform: scale(1); }
+  .mfav .mp .ap-h { align-items: center; }
+  .mfav .mp .mdu { margin-left: auto; font: 400 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; color: rgba(255,255,255,.45); min-width: 30px; text-align: right; }
+  .mfav .mp.rv.in2 { transition: opacity .9s ease, filter .9s ease, background .4s ease; }
+  @media (max-width: 640px) { .mfav .mp .mdu { display: none; } }
+
+  .mband { display: none !important; }
+  .mband { position: relative; z-index: 2; background: #0b0b0b; color: #fff; padding: clamp(70px, 11vh, 120px) 0 clamp(80px, 12vh, 130px); overflow: hidden; font-family: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  .mband .mh { padding: 0 24px; margin-bottom: clamp(44px, 7vh, 76px); text-align: center; }
+  .mband .mh .lab { font: 400 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: .06em; text-transform: uppercase; color: rgba(255,255,255,.62); margin-bottom: 16px; }
+  .mband .mh h3 { font-weight: 400; font-size: clamp(24px, 2.6vw, 38px); line-height: 1.1; letter-spacing: -.035em; text-wrap: balance; max-width: 17em; margin: 0 auto; }
+  .mband .mq { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); }
+  .mband .mt { display: flex; align-items: center; width: max-content; animation: mq 60s linear infinite; }
+  .mband .mq:hover .mt { animation-play-state: paused; }
+  @keyframes mq { from { transform: translateX(-50%); } to { transform: translateX(0); } }   /* left to right */
+  .mband .mt > * { flex: none; margin-right: clamp(54px, 6.5vw, 100px); display: block; opacity: .9; }
+  .mband .mt img { width: auto; height: var(--h, 46px); max-width: none; }
+  .mband .mt span.wm { font-weight: 500; font-size: 23px; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; }
+  @media (prefers-reduced-motion: reduce) { .mband .mt { animation-duration: 240s; } }
+
+  /* ---------- side wheel ---------- */
+  /* page blur while the wheel is open */
+  .veil {
+    position: fixed; inset: 0; z-index: 62; pointer-events: none;
+    background: rgba(255,255,255,.28); transition: background-color .7s ease;
+    -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px);
+    opacity: 0;
+  }
+  .side.open ~ .veil, body.menu-open .veil { opacity: 1; }
+  /* cinematic zoom-blur: the page behind pushes in a touch while the edges blur harder than the centre, like a lens pull */
+  .veil.veil2 {
+    z-index: 63; background: transparent;
+    -webkit-backdrop-filter: blur(26px); backdrop-filter: blur(26px);
+    -webkit-mask-image: radial-gradient(ellipse 75% 75% at 50% 50%, transparent 8%, #000 78%);
+            mask-image: radial-gradient(ellipse 75% 75% at 50% 50%, transparent 8%, #000 78%);
+  }
+  .stage, main { transform-origin: 50% 50%; }   /* zoom + chromatic split are driven from the script so they glide with the wheel */
+
+  .side {
+    position: fixed; z-index: 70; left: 0; top: 0; bottom: 0;
+    width: 150px;                       /* collapsed hit area */
+    font-family: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    transition: width .5s cubic-bezier(.2,.7,.2,1);
+    outline: none;
+  }
+  .side.open { width: min(680px, 92vw); }
+
+  /* phones: left- or right-aligned text blocks sit centred */
+  @media (max-width: 860px) {
+    .opage .story, .opage .story p, .opage .story .hand, .opage .story .credit, .opage .intro, .opage .label2, .opage .picks .sub, .opage .stills .sub, .opage .split .tx, .opage .polrow, .opage .cellsrow, .opage .ronrow, .opage .meta, .msec .picks, .msec .pk { text-align: center !important; }
+    .opage .story .hand { transform-origin: center !important; }
+    .opage .meta { left: 0 !important; right: 0 !important; }
+    .opage .intro .yt { position: static !important; display: block; margin-bottom: 14px; }
+    .opage .split .tx { align-items: center !important; }
+    .opage .split .tx p, .opage .split .tx .credit, .opage .polrow .ptx, .opage .cellsrow .ctx { margin-left: auto !important; margin-right: auto !important; }
+    .opage .split .tx .partners, .opage .split .tx .partners .grp { align-items: center !important; }
+    .opage .split .tx .partners .row, .opage .polrow .mpl, .opage .cellsrow .mpl { justify-content: center !important; }
+  }
+  /* phones: no tall empty/blurred padding around the first block of the content pages */
+  @media (max-width: 860px) {
+    .opage[data-pg="cells"] .more[data-pc="cells"], .opage[data-pg="polaris"] .more[data-pc="polaris"], .opage[data-pg="ronroco"] .more[data-pc="ronroco"] { min-height: 0 !important; padding-top: 28px !important; padding-bottom: 0 !important; }
+    .opage[data-pg="cells"] .more[data-pc="cells"]::before { left: 0 !important; right: 0 !important; top: 0 !important; height: 100% !important; filter: none !important; }
+    .opage[data-pg="ronroco"] .more[data-pc="ronroco"]::before { inset: 0 !important; filter: none !important; }
+    .opage .cellsrow, .opage .polrow { margin-top: 24px !important; }
+    .opage .cellsrow { padding-bottom: 48px !important; }
+    .opage[data-pg="polaris"] .more[data-pc="polaris"] { padding-bottom: 48px !important; }
+    /* video comes right after the page title, then the text */
+    .opage .ronrow { display: flex !important; flex-direction: column !important; }
+    .opage .cellsrow .cvid, .opage .polrow .pvid, .opage .ronrow .pvid { order: -1 !important; }
+    .opage .ronrow .pvid { align-self: center; }
+  }
+  /* one wheel: collapsed it is just the current page's name, small; open it grows into the big wheel */
+  .side { pointer-events: none; }
+  .wheel {
+    position: absolute; inset: 0; touch-action: none; pointer-events: none;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 78%, transparent 100%);
+            mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 78%, transparent 100%);
+  }
+  .side.open .wheel li { cursor: grab; }
+  .wheel.drag { cursor: grabbing !important; }
+  .wheel ul { list-style: none; position: absolute; left: 28px; right: 0; top: 50%; height: 0; }
+  .wheel li {
+    position: absolute; left: 0; top: 0; height: var(--row); margin-top: calc(var(--row) / -2);
+    display: flex; align-items: center; white-space: nowrap; padding-right: 56px;
+    font-size: clamp(52px, 7.4vw, 100px); font-weight: 400; letter-spacing: -.035em; text-transform: capitalize;
+    color: var(--ink); cursor: pointer; will-change: transform, opacity; user-select: none; -webkit-user-select: none;
+  }
+
+  /* ---------- lists that fade in on the right while the wheel rests on Music / Projects ---------- */
+  .lists { position: fixed; z-index: 70; left: 27vw; right: 10vw; top: 0; bottom: 0; pointer-events: none;
+           font-family: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  .list { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); list-style: none; margin: 0; padding: 0; }
+  .list.on li { pointer-events: auto; }
+  .list li { display: block; padding: 8px 0; text-align: left;
+             color: var(--ink);
+             opacity: 0; transform: translateX(16px); filter: blur(3px);
+             transition: opacity .22s ease, transform .22s ease, filter .22s ease; }
+  .list li b { display: block; font-weight: 400; font-size: clamp(18px, 3.1vh, 27px); letter-spacing: -.025em; line-height: 1.1; }
+  .list li small:empty::before { content: "\00a0"; }
+  .list li small { display: block; margin-top: 3px; font: 400 clamp(10px, 1.45vh, 12px) "IBM Plex Mono", ui-monospace, Menlo, monospace;
+                   letter-spacing: .04em; text-transform: uppercase; color: var(--mute); }
+  .list.on li { opacity: 1; transform: none; filter: none;
+                transition: opacity .55s cubic-bezier(.2,.7,.2,1), transform .55s cubic-bezier(.2,.7,.2,1), filter .55s ease;
+                transition-delay: calc(var(--i) * 45ms + 140ms); }
+  /* projects are not ready yet: the list stays softly out of focus and untouchable */
+  .list[data-for="2"].on li { filter: blur(2.4px); opacity: .8; pointer-events: none; user-select: none; }
+
+  /* ---------- a track page: the still fills the screen (fades in out of a zoom blur); scroll for the film, the top picks and the story ---------- */
+  .opage { position: fixed; inset: 0; z-index: 60; background: #0b0b0b; color: #fff; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; outline: none;
+           visibility: hidden; opacity: 0; pointer-events: none;
+           font-family: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif; transition: opacity .7s ease, visibility 0s linear .7s; }
+  .opage::-webkit-scrollbar { display: none; }
+  .opage.on { visibility: visible; opacity: 1; pointer-events: auto; transition: opacity .8s ease, visibility 0s; }
+  .opage .hero { position: relative; height: 100vh; overflow: hidden; }
+  .opage img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); filter: blur(14px); transition: transform 1.6s cubic-bezier(.16,1,.3,1), filter 1.3s cubic-bezier(.16,1,.3,1); }
+  .opage.on img.bg { transform: none; filter: none; }
+  .opage .shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, rgba(0,0,0,.5), rgba(0,0,0,0) 40%); }
+  .opage .x { position: fixed; z-index: 6; top: 22px; left: 22px; width: 36px; height: 36px; padding: 0; border: 0; background: none; color: #fff; cursor: pointer; opacity: .8; }
+  .opage .x svg { display: block; margin: auto; width: 14px; height: 14px; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; }
+  .opage .meta { position: absolute; left: 28px; bottom: 34px; opacity: 0; transform: translateY(10px); transition: opacity .5s ease, transform .5s ease; }
+  .opage.on .meta { opacity: 1; transform: none; transition: opacity .9s ease .6s, transform .9s ease .6s; }
+  .opage h3 { margin: 0; font-weight: 400; font-size: clamp(28px, 3.4vw, 52px); letter-spacing: -.035em; line-height: 1.05; }
+  .opage .meta p { display: none; margin: 8px 0 0; font: 400 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: .06em; text-transform: uppercase; opacity: .78; }
+  .opage .ttl { position: absolute; left: 50%; top: 50%; width: min(66vw, 980px); height: auto; object-fit: contain; display: none; pointer-events: none;
+                transform: translate(-50%, -50%) scale(.94); opacity: 0; filter: blur(12px) drop-shadow(0 8px 36px rgba(0,0,0,.4));
+                transition: opacity .5s ease, transform .5s ease, filter .5s ease; }
+  .opage.has-ttl .ttl { display: block; }
+  .opage.has-ttl.on .ttl { opacity: 1; transform: translate(-50%, -50%) scale(1); filter: blur(0) drop-shadow(0 8px 36px rgba(0,0,0,.4));
+                           transition: opacity 1.1s ease .55s, transform 1.8s cubic-bezier(.16,1,.3,1) .55s, filter 1.4s cubic-bezier(.16,1,.3,1) .55s; }
+  .opage.has-ttl h3 { display: none; }
+  .opage .ttl:not(.rdy) { visibility: hidden; opacity: 0 !important; transform: translate(-50%, -50%) scale(.94) !important; filter: blur(12px) !important; transition: none !important; }
+  .opage .sc { position: absolute; left: 0; right: 0; bottom: 30px; margin: 0; text-align: center; font: 400 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: .08em; text-transform: uppercase;
+               color: rgba(255,255,255,.7); opacity: 0; transition: opacity .6s ease; animation: opnudge 3.2s ease-in-out infinite; }
+  .opage.on .sc { opacity: 1; transition: opacity 1s ease 1.8s; }
+  @keyframes opnudge { 0%,100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+
+  .opage .more { display: none; background: #0b0b0b; padding: 15vh 0 20vh; }
+  .opage[data-pg="olympics"] .more[data-pc="olympics"], .opage[data-pg="love"] .more[data-pc="love"] { display: block; }
+  .opage[data-pg="love"] .ttl { width: auto; height: min(54vh, 500px); }
+  .opage[data-pg="love"], .opage[data-pg="love"] .more { background: #c98476; }
+  .opage[data-pg="love"] .more .label2 { color: #fff; }
+  .opage[data-pg="love"] .more .intro .sub { color: #fff; }
+  .opage[data-pg="love"] .stills .sub { color: #fff; }
+  /* the players on the pink page: dark ink instead of white */
+  .opage[data-pg="love"] .picks .sub { color: #fff; }
+  .opage[data-pg="love"] .ap { background: rgba(255,255,255,.14); }
+  .opage[data-pg="love"] .ap:hover, .opage[data-pg="love"] .ap.playing { background: rgba(255,255,255,.22); }
+  .opage[data-pg="love"] .ap-b, .opage[data-pg="love"] .ap-nm { color: #fff; }
+  .opage[data-pg="love"] .ap-n { color: rgba(255,255,255,.92); }
+  .opage[data-pg="love"] .ap-t::before { background: rgba(255,255,255,.32); }
+  .opage[data-pg="love"] .ap-t i, .opage[data-pg="love"] .ap-t i::after { background: #fff; }
+  .opage[data-pg="love"] .story p { color: #fff; }
+  .opage[data-pg="love"] .story .label2 { color: #fff; }
+  .opage .end { display: flex; justify-content: center; margin: clamp(100px, 18vh, 170px) 0 0; }
+  .opage .end img { display: block; width: auto; height: clamp(120px, 20vh, 190px); }
+  .opage .story .credit { margin: -8px 0 34px; font: 400 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: .08em; text-transform: uppercase; color: #fff; }
+  .opage .col { width: min(88vw, 1040px); margin: 0 auto; }
+  .opage .vid { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 0; border-radius: 6px; overflow: hidden; background: #000 center / cover no-repeat; cursor: pointer; }
+  .opage .vid::before { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,.28); transition: background .4s ease; }
+  .opage .vid:hover::before { background: rgba(0,0,0,.12); }
+  .opage .vid .pl { position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; border: 1px solid rgba(255,255,255,.85); border-radius: 50%; display: grid; place-items: center; transition: transform .4s cubic-bezier(.16,1,.3,1); }
+  .opage .vid:hover .pl { transform: scale(1.08); }
+  .opage .vid .pl svg { width: 20px; height: 20px; margin-left: 3px; fill: #fff; }
+  .opage .vid iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .opage .label2 { margin: 0 0 22px; font: 400 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.55); }
+  .opage .picks { margin-top: clamp(70px, 14vh, 130px); }
+  .opage .picks .sub { margin: -10px 0 30px; font-size: clamp(18px, 1.8vw, 24px); letter-spacing: -.02em; color: rgba(255,255,255,.9); }
+  /* the audio players: a play button and a timeline, nothing else */
+  .ap { display: flex; align-items: center; gap: 18px; padding: 16px 20px 16px 14px; background: rgba(255,255,255,.045); border-radius: 18px; transition: background .4s ease; }
+  .ap:hover, .ap.playing { background: rgba(255,255,255,.075); }
+  .ap + .ap { margin-top: 10px; }
+  .ap-b { flex: none; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 12px; background: none; color: #fff; cursor: pointer; display: grid; place-items: center; transition: transform .3s cubic-bezier(.16,1,.3,1), opacity .3s ease; opacity: .9; }
+  .ap-b:hover { transform: scale(1.12); opacity: 1; }
+  .ap-b svg { width: 18px; height: 18px; fill: currentColor; stroke: currentColor; stroke-width: 1.2; stroke-linejoin: round; }
+  .ap-b .i-pause { display: none; } .ap.playing .i-pause { display: block; } .ap.playing .i-play { display: none; }
+  .ap-b .i-play { margin-left: 2px; }
+  .opage .intro { position: relative; margin-bottom: 26px; }
+  .opage .intro .yt { position: absolute; right: 0; top: 0; font: 400 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.55); text-decoration: none; transition: color .3s ease; }
+  .opage .intro .yt:hover { color: #fff; }
+  .opage .intro .label2 { margin-bottom: 14px; }
+  .opage .intro .sub { margin: 0; font-size: clamp(22px, 2.4vw, 32px); letter-spacing: -.025em; line-height: 1.15; color: #fff; }
+  .opage .stills .sub { margin: -10px 0 30px; font-size: clamp(18px, 1.8vw, 24px); letter-spacing: -.02em; color: rgba(255,255,255,.9); }
+  .ap-m { flex: 1; min-width: 0; }
+  .ap-h { margin: 0 0 2px; display: flex; align-items: baseline; gap: 14px; }
+  .ap-n { font: 400 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: .08em; color: rgba(255,255,255,.45); }
+  .ap-nm { font-size: clamp(16px, 1.4vw, 19px); letter-spacing: -.015em; color: #fff; }
+  .ap { align-items: center; }
+  .ap-t { position: relative; width: 100%; height: 28px; cursor: pointer; touch-action: none; }
+  .ap-t::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 6px; margin-top: -3px; background: rgba(255,255,255,.18); border-radius: 6px; }
+  .ap-t i { position: absolute; left: 0; top: 50%; height: 6px; width: 0; margin-top: -3px; background: #fff; border-radius: 6px; }
+  .ap-t i::after { content: ""; position: absolute; right: -7px; top: 50%; width: 14px; height: 14px; margin-top: -7px; border-radius: 50%; background: #fff; transform: scale(0); transition: transform .25s ease; }
+  .ap:hover .ap-t i::after, .ap.playing .ap-t i::after { transform: scale(1); }
+  /* the stills: pairs of wide frames and two full-width ones, revealed as they scroll into view */
+  .opage .stills { margin-top: clamp(70px, 14vh, 130px); }
+  /* frames: a full-width strip that drifts left to right, pauses under the cursor */
+  .opage .reel { width: 100vw; margin: 0 0 0 calc(50% - 50vw); overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+  .opage .track { display: flex; width: max-content; gap: 12px; padding-right: 12px; animation: reel 90s linear infinite; }
+  .opage .reel:hover .track { animation-play-state: paused; }
+  .opage .track figure { flex: none; margin: 0; height: clamp(190px, 36vh, 340px); border-radius: 6px; overflow: hidden; background: #151515; }
+  .opage .track img { display: block; height: 100%; width: auto; transition: transform 1.4s cubic-bezier(.16,1,.3,1); }
+  .opage .track figure:hover img { transform: scale(1.04); }
+  @keyframes reel { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+  @media (prefers-reduced-motion: reduce) { .opage .reel { overflow-x: auto; scrollbar-width: none; } .opage .track { animation: none; } }
+  .opage .rv { opacity: 0; transform: translateY(26px); filter: blur(7px); transition: opacity 1s ease, transform 1.2s cubic-bezier(.16,1,.3,1), filter 1s ease; transition-delay: var(--d, 0s); }
+  .opage .rv.in { opacity: 1; transform: none; filter: none; }
+  .opage .credits { margin: clamp(90px, 18vh, 170px) auto 0; width: min(88vw, 1040px); text-align: center; }
+  .opage .credits .label2 { margin-bottom: 44px; font-size: 15px; letter-spacing: .1em; }
+  .opage .logos { display: flex; align-items: center; justify-content: center; gap: clamp(36px, 7vw, 96px); flex-wrap: wrap; }
+  .opage .lg { display: block; width: auto; opacity: .88; }
+  .opage .lg.paris { height: clamp(96px, 11vw, 132px); }
+  .opage .lg.playbook { height: clamp(12px, 1.2vw, 17px); }
+  .opage .lg.spit { height: clamp(78px, 7.5vw, 98px); }
+  .opage .story { margin-top: clamp(80px, 16vh, 150px); max-width: 680px; margin-left: auto; margin-right: auto; width: min(88vw, 680px); }
+  .opage .story p { margin: 0 0 1.35em; font-size: clamp(16px, 1.35vw, 19px); line-height: 1.62; letter-spacing: -.005em; color: rgba(255,255,255,.82); }
+  .opage .story p:last-of-type { margin-bottom: 0; }
+  .opage .story .hand { margin: -12px 0 30px; font: 400 clamp(16px, 1.4vw, 19px)/1.1 "Caveat", "Bradley Hand", cursive; letter-spacing: 0; color: rgba(255,255,255,.9); transform: rotate(-2deg); transform-origin: left center; }
+
+  /* the sidebar lives on every page, the Olympics one included: it sits above it, turns white, and everything softens behind it */
+  body { transition: --ink .7s ease, --mute .7s ease; }
+  body.op-open { --ink: #fff; --mute: rgba(255,255,255,.62); }
+  /* ---- one-pager: Freek Vonk Live (photo left, colour right) ---- */
+  .opage[data-pg="cells"] .meta, .opage[data-pg="polaris"] .meta, .opage[data-pg="ronroco"] .meta { display: none; }
+  .opage[data-pg="ronroco"], .opage[data-pg="ronroco"] .more { background: #2a2208; }
+  .opage[data-pg="ronroco"] .more[data-pc="ronroco"] { display: block; position: relative; overflow: hidden; isolation: isolate; min-height: 60vh; padding: clamp(60px,12vh,140px) clamp(24px,5vw,72px); text-align: center; color: #e9a93c; }
+  .opage[data-pg="ronroco"] .more[data-pc="ronroco"]::before { content: ""; position: absolute; z-index: -1; pointer-events: none; inset: -80px; background: url(img/ron-frets.jpg) 50% 50% / cover no-repeat; filter: blur(14px); opacity: .55; }
+  .opage[data-pg="ronroco"] .more[data-pc="ronroco"] h2 { margin: 0 auto 22px; padding: 0 clamp(24px,5vw,72px); box-sizing: border-box; width: 100%; white-space: nowrap; font-family: "Losta Bonita", "Cormorant Garamond", "Cormorant", Georgia, serif; font-weight: 300; text-transform: uppercase; line-height: 1; letter-spacing: .02em; font-size: 8vw; color: #e9a93c; }
+  .opage[data-pg="ronroco"] .more[data-pc="ronroco"] p.rsub { margin: 0; font-size: 13px; letter-spacing: .24em; text-transform: uppercase; opacity: .7; }
+  .opage[data-pg="ronroco"] .ronrow { text-align: left; color: #e9d3a0; }
+  .opage[data-pg="ronroco"] .ronrow h3 { color: #e9a93c; }
+  .opage[data-pg="ronroco"] .ronrow p { text-transform: none; letter-spacing: 0; opacity: .88; font-size: clamp(15px,1.2vw,18px); }
+  .opage[data-pg="ronroco"] .ronrow .pvid { background: #1c1605; border-color: rgba(233,169,60,.28); box-shadow: 0 24px 70px rgba(0,0,0,.5); }
+  .opage[data-pg="ronroco"] .ronrow .pvid .pph { background: linear-gradient(rgba(28,22,5,.4), rgba(28,22,5,.8)), url(img/ronroco.jpg) center / cover; color: #fff; }
+  
+  .opage[data-pg="polaris"], .opage[data-pg="polaris"] .more { background: #000; }
+  .opage .polmatrix { position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .2; background: url(img/pol/matrix.png) 0 0 / 900px auto repeat; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 86%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 86%, transparent 100%); }
+  .opage .polscatter { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+  .opage .polscatter img { position: absolute; height: auto; max-width: none; mix-blend-mode: screen; filter: blur(.6px); }
+  .opage[data-pg="polaris"] .more[data-pc="polaris"] { position: relative; }
+  .opage .polrow { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 500px) minmax(280px, 380px); justify-content: center; gap: clamp(24px, 3vw, 44px); align-items: center; max-width: calc(var(--cw, 1180px) + 2 * clamp(24px, 5vw, 72px)); margin: clamp(70px, 12vh, 140px) auto 0; padding: 0 clamp(24px, 5vw, 72px); box-sizing: border-box; color: #d4ecea; }
+  .opage .polrow h3 { margin: 0 0 clamp(18px, 3vh, 28px); font-weight: 400; font-size: clamp(30px, 3.6vw, 52px); letter-spacing: -.035em; line-height: 1.02; color: #eef7f6; }
+  .opage .polrow p { margin: 0 0 1.2em; font-size: clamp(15px, 1.2vw, 18px); line-height: 1.6; opacity: .88; }
+  .opage .polrow .ptx { max-width: min(100%, 500px); }
+  .opage .polrow .ck { margin: 0 0 18px; font: 400 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: .08em; text-transform: uppercase; opacity: .6; }
+  .opage .polrow .mpb { margin-top: clamp(30px, 5vh, 48px); padding-top: 0; border-top: 0; }
+  .opage .polrow .mpl { display: flex; align-items: center; gap: clamp(28px, 3.6vw, 48px); }
+  .opage .polrow .mpl img { display: block; width: auto; opacity: .95; }
+  .opage .polrow .mpl img.sf { height: clamp(56px, 7.6vh, 70px); }
+  .opage .polrow .mpl img.bt { height: clamp(34px, 4.6vh, 44px); }
+  .opage .polrow .mpl img.gs { height: clamp(40px, 5.4vh, 52px); }
+  .opage .polrow .pvid { position: relative; align-self: stretch; min-height: 520px; width: 100%; max-width: 380px; justify-self: start; border-radius: 14px; overflow: hidden; background: #050b0c; border: 1px solid rgba(120,225,226,.22); box-shadow: 0 24px 70px rgba(0,0,0,.55), 0 0 40px rgba(60,170,175,.12); }
+  .opage .polrow .pvid video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #000; }
+  .opage .polrow .pvid video[hidden] { display: none; }
+  .opage .polrow .pvid .pph { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; background: linear-gradient(rgba(5,11,12,.35), rgba(5,11,12,.75)), url(img/polaris.jpg) center / cover; }
+  .opage .polrow .pvid .pph[hidden] { display: none; }
+  .opage .polrow .pvid .pplay { width: 68px; height: 68px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.85); position: relative; }
+  .opage .polrow .pvid .pplay::after { content: ""; position: absolute; left: 27px; top: 21px; border-left: 19px solid #fff; border-top: 12px solid transparent; border-bottom: 12px solid transparent; }
+  .opage .polrow .pvid .pt { font: 400 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: .22em; text-transform: uppercase; opacity: .7; }
+  @media (max-width: 900px) { .opage .polrow { grid-template-columns: 1fr; } .opage .polrow .pvid { justify-self: center; align-self: auto; min-height: 0; aspect-ratio: 9 / 16; } }
+  .opage .polwrap { z-index: 1; }
+  /* no blurred halo layers around the first block of Cells, Polaris and Ronroco */
+  .opage[data-pg="cells"] .more[data-pc="cells"]::before { left: 0 !important; right: 0 !important; top: 0 !important; height: 100% !important; filter: none !important; }
+  .opage[data-pg="ronroco"] .more[data-pc="ronroco"]::before { inset: 0 !important; filter: none !important; }
+  .opage .polscatter img { filter: none !important; }
+  .opage .polrow .pvid { box-shadow: 0 24px 70px rgba(0,0,0,.55) !important; }
+  .opage .polwrap { position: relative; isolation: isolate; max-width: none; margin: 0 auto; }
+  .opage .polbig { margin: 0 auto; padding: 0 clamp(24px, 5vw, 72px); box-sizing: border-box; width: 100%; white-space: nowrap; overflow: visible; text-align: center; font-family: 'Orbitron', 'Eurostile', sans-serif; font-weight: 900; text-transform: uppercase; line-height: 1; letter-spacing: .01em; font-size: 8vw; color: transparent; background: repeating-linear-gradient(to bottom, rgba(8,70,78,.34) 0, rgba(8,70,78,.34) .6px, transparent 1.8px, transparent 4px), url(img/pol-code.png) 0 0 / 300px auto repeat, linear-gradient(to bottom, rgba(255,255,255,0) 0, rgba(150,235,236,.35) 100%), url(img/pol-letter.jpg) 0 0 / 160px auto repeat; -webkit-background-clip: text; background-clip: text; -webkit-text-stroke: 1.5px rgba(120,225,226,.85); filter: drop-shadow(-2px 0 0 rgba(255,70,90,.32)) drop-shadow(2px 0 0 rgba(0,255,255,.4)) drop-shadow(0 0 16px rgba(130,225,226,.6)); position: relative; }
+  .opage[data-pg="polaris"] .more[data-pc="polaris"] { display: block; min-height: 100vh; padding: clamp(50px, 9vh, 110px) 0 clamp(80px, 14vh, 160px); overflow: hidden; }
+  .opage[data-pg="cells"], .opage[data-pg="cells"] .more { background: #2a3438; }
+  .opage[data-pg="cells"] .more[data-pc="cells"] { display: block; position: relative; overflow: hidden; isolation: isolate; padding: clamp(40px, 8vh, 90px) 0 0; min-height: 100vh; }
+  .opage[data-pg="cells"] .more[data-pc="cells"]::before { content: ""; position: absolute; z-index: -1; pointer-events: none; left: -6%; right: -6%; top: -3%; height: 136%; background: url(img/cells-discs.jpg) 50% 0 / cover no-repeat; mix-blend-mode: screen; opacity: .13; filter: blur(6px); }
+  .opage .cellsrow { display: grid; grid-template-columns: minmax(0, 500px) minmax(280px, 380px); justify-content: center; gap: clamp(24px, 3vw, 44px); align-items: center; max-width: calc(var(--cw, 980px) + 2 * clamp(24px, 5vw, 72px)); margin: clamp(60px, 11vh, 120px) auto 0; padding: 0 clamp(24px, 5vw, 72px) clamp(80px, 14vh, 150px); box-sizing: border-box; color: #e8dcc6; }
+  .opage .cellsrow .ctx { max-width: min(100%, 500px); }
+  @media (min-width: 861px) and (max-width: 1200px) { .opage .cellsrow, .opage .polrow { padding-left: 96px; } }
+  .opage .cellsrow .ck { margin: 0 0 18px; font: 400 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: .08em; text-transform: uppercase; opacity: .6; }
+  .opage .cellsrow h3 { margin: 0 0 clamp(18px, 3vh, 28px); font-weight: 400; font-size: clamp(30px, 3.6vw, 52px); letter-spacing: -.035em; line-height: 1.02; }
+  .opage .cellsrow p:not(.ck) { margin: 0 0 1.2em; max-width: none; font-size: clamp(15px, 1.2vw, 18px); line-height: 1.6; opacity: .88; }
+  .opage .cellsrow .mpb { margin-top: clamp(30px, 5vh, 48px); padding-top: 0; border-top: 0; max-width: none; }
+  .opage .cellsrow .mpb .ck { margin: 0 0 18px; }
+  .opage .cellsrow .mpl { display: flex; align-items: center; gap: clamp(28px, 3.6vw, 48px); }
+  .opage .cellsrow .mpl img { display: block; height: clamp(60px, 8.4vh, 78px); width: auto; opacity: .95; }
+  .opage .cellsrow .mpl img.bd { height: clamp(48px, 6.6vh, 62px); }
+  .opage .cellsrow .cvid { justify-self: start; width: 100%; max-width: 380px; border-radius: 18px; overflow: hidden; background: #11181b; box-shadow: 0 24px 60px rgba(0,0,0,.35); align-self: stretch; min-height: 520px; position: relative; }
+  .opage .cellsrow .cvid video { display: block; width: 100%; height: 100%; object-fit: cover; background: #000; }
+  .opage .cellsrow .cvid video[hidden] { display: none; }
+  .opage .cellsrow .cvid .cfall { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: #fff; text-decoration: none; background: linear-gradient(rgba(17,24,27,.55), rgba(17,24,27,.75)), url(img/cells.jpg) center / cover; }
+  .opage .cellsrow .cvid .cfall[hidden] { display: none; }
+  .opage .cellsrow .cvid .cplay { width: 68px; height: 68px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.85); position: relative; transition: transform .3s, background .3s; }
+  .opage .cellsrow .cvid .cplay::after { content: ""; position: absolute; left: 27px; top: 21px; border-left: 19px solid #fff; border-top: 12px solid transparent; border-bottom: 12px solid transparent; }
+  .opage .cellsrow .cvid .cfall:hover .cplay { transform: scale(1.08); background: rgba(255,255,255,.12); }
+  .opage .cellsrow .cvid .ct { font-size: 15px; letter-spacing: .14em; text-transform: uppercase; }
+  .opage .cellsrow .cvid .cs { font-size: 12px; opacity: .65; letter-spacing: .06em; }
+  @media (max-width: 900px) { .opage .cellsrow { grid-template-columns: 1fr; } .opage .cellsrow .cvid { justify-self: center; align-self: auto; aspect-ratio: 380 / 790; min-height: 0; } }
+  .opage[data-pg="cells"] .big { max-width: calc(980px + 2 * clamp(24px, 5vw, 72px)); margin: 0 auto; padding: 0 clamp(24px, 5vw, 72px); }
+  .opage .big { margin: 0; padding: 0; width: 100%; box-sizing: border-box; white-space: nowrap; overflow: hidden; text-align: center; font-weight: 500; text-transform: uppercase; line-height: 1; letter-spacing: -.035em; color: #e8dcc6; font-size: 9vw; }
+  .opage .split { display: none; }
+  .opage[data-pg="vonk"] { background: var(--vk, #0a2161); }
+  .opage[data-pg="vonk"] .hero, .opage[data-pg="vonk"] .more { display: none; }
+  .opage[data-pg="vonk"] .split[data-pc="vonk"], .opage[data-pg="hst"] .split[data-pc="hst"], .opage[data-pg="avatar"] .split[data-pc="avatar"] { display: grid; grid-template-columns: 58fr 42fr; min-height: 100vh; }
+  .opage[data-pg="hst"] .split[data-pc="hst"] { grid-template-columns: 46fr 54fr; }
+  .opage[data-pg="hst"] { background: #0b0b0d; }
+  .opage[data-pg="hst"] .hero, .opage[data-pg="hst"] .more { display: none; }
+  .opage[data-pg="avatar"] { background: #07171c; }
+  .opage[data-pg="avatar"] .hero, .opage[data-pg="avatar"] .more { display: none; }
+  .opage .split .vk-ph { position: sticky; top: 0; height: 100vh; align-self: start; overflow: hidden; background: #03102e; }
+  .opage .split .vk-ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.12); filter: blur(14px); transition: transform 1.6s cubic-bezier(.16,1,.3,1), filter 1.3s cubic-bezier(.16,1,.3,1), opacity 1.4s ease; }
+  .opage .split .vk-ph img.cur { opacity: 1; }
+  .opage.on .split .vk-ph img { transform: none; filter: none; }
+  .opage .split .tx { position: relative; overflow: hidden; isolation: isolate; display: flex; flex-direction: column; justify-content: center; padding: clamp(26px, 4.4vh, 54px) clamp(32px, 5vw, 84px); color: var(--vk-ink, #f4f6ff); }
+  .opage .split .tx::before { content: ""; position: absolute; z-index: -1; pointer-events: none; right: -26%; top: 50%; width: 112%; aspect-ratio: 1100 / 1147; transform: translateY(-48%) rotate(8deg); background: url(img/shoeprint.png) center / contain no-repeat; opacity: .07; }
+  .opage .split .tx > * { opacity: 0; transform: translateY(18px); filter: blur(6px); transition: opacity .6s ease, transform .6s ease, filter .6s ease; }
+  .opage.on .split .tx > * { opacity: 1; transform: none; filter: none; transition: opacity 1.1s ease calc(.55s + var(--k, 0) * .14s), transform 1.3s cubic-bezier(.16,1,.3,1) calc(.55s + var(--k, 0) * .14s), filter 1s ease calc(.55s + var(--k, 0) * .14s); }
+  .opage .split .tx .label2 { color: inherit; opacity: .72; margin-bottom: clamp(14px, 2.4vh, 24px); }
+  .opage .split .tx h2 { margin: 0 0 clamp(16px, 2.8vh, 28px); font-weight: 400; font-size: clamp(40px, 5.2vw, 84px); letter-spacing: -.04em; line-height: .98; }
+  .opage .split .tx h2 img { display: block; width: min(100%, 560px); height: auto; }
+  .opage .split .tx p { margin: 0 0 1.05em; max-width: 31em; font-size: clamp(14.5px, 1.15vw, 17px); line-height: 1.55; letter-spacing: -.005em; }
+  .opage .split .tx p:last-of-type { margin-bottom: 0; }
+  .opage .split .tx .credit { margin: clamp(16px, 2.6vh, 26px) 0 0; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.28); max-width: 30em; font-size: clamp(15px, 1.15vw, 17px); line-height: 1.55; opacity: .95; }
+  .opage .split .tx .credit { border-top: 0; padding-top: 0; }
+  .opage .split .tx .partners { display: flex; flex-direction: column; gap: clamp(10px, 1.8vh, 18px); margin-top: clamp(16px, 2.8vh, 28px); padding-top: 0; border-top: 0; max-width: 31em; }
+  .opage .split .tx .partners .grp { display: flex; flex-direction: column; align-items: flex-start; gap: clamp(8px, 1.4vh, 14px); }
+  .opage .split .tx .partners .lb { margin: 0; font: 400 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: .08em; text-transform: uppercase; opacity: .62;  }
+  .opage .split .tx .partners .row { display: flex; align-items: center; flex-wrap: wrap; gap: clamp(14px, 2.2vh, 20px) clamp(26px, 3vw, 40px); min-height: clamp(34px, 5vh, 44px); }
+  .opage .split .tx .partners .grp + .grp { padding-top: clamp(12px, 2vh, 20px); border-top: 0; }
+  .opage .split[data-pc="hst"] .tx::before { content: ""; position: absolute; z-index: -1; pointer-events: none; right: -30%; bottom: -14%; top: auto; width: 105%; aspect-ratio: 844 / 1075; transform: rotate(-6deg); background: url(img/violin-w.png) center / contain no-repeat; opacity: .045; }
+  .opage .split[data-pc="hst"] .tx { color: #ece6d8; background: #0b0b0d; }
+  .opage .split[data-pc="hst"] .tx h2 img { width: min(100%, 360px); }
+  .opage .split[data-pc="hst"] .partners .row img { display: block; width: auto; opacity: .95; }
+  .opage .split[data-pc="hst"] .partners .row img.ew { height: clamp(46px, 6.4vh, 58px); }
+  .opage .split[data-pc="hst"] .partners .row img.ee { height: clamp(46px, 6.4vh, 58px); }
+  .opage .split[data-pc="hst"] .tx { align-items: center; text-align: center; }
+  .opage .split[data-pc="hst"] .tx h2 img { margin: 0 auto; }
+  .opage .split[data-pc="hst"] .tx p { margin-left: auto; margin-right: auto; }
+  .opage .split[data-pc="hst"] .tx .partners, .opage .split[data-pc="hst"] .tx .partners .grp { align-items: center; }
+  .opage .split[data-pc="hst"] .tx .partners { width: 100%; }
+  .opage .split[data-pc="hst"] .tx .partners .row { justify-content: center; }
+  .opage .split[data-pc="hst"] .hstplay { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: #fff; text-decoration: none; background: linear-gradient(rgba(0,0,0,.08), rgba(0,0,0,.28)); }
+  .opage .split[data-pc="hst"] .hstplay .hp { width: 76px; height: 76px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.9); background: rgba(0,0,0,.25); backdrop-filter: blur(6px); position: relative; transition: transform .3s, background .3s; }
+  .opage .split[data-pc="hst"] .hstplay .hp::after { content: ""; position: absolute; left: 30px; top: 23px; border-left: 21px solid #fff; border-top: 13px solid transparent; border-bottom: 13px solid transparent; }
+  .opage .split[data-pc="hst"] .hstplay:hover .hp { transform: scale(1.08); background: rgba(255,255,255,.16); }
+  .opage .split[data-pc="hst"] .hstplay .ht { font: 400 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: .22em; text-transform: uppercase; text-shadow: 0 1px 8px rgba(0,0,0,.6); }
+  .opage .split[data-pc="hst"] .vk-ph.playing img { filter: blur(18px) brightness(.55); transform: scale(1.1); }
+  .opage .split[data-pc="hst"] .vk-ph.playing .hstplay { display: none; }
+  .opage .split[data-pc="hst"] .vk-ph iframe { position: absolute; z-index: 3; top: 0; bottom: 0; left: 50%; transform: translateX(-50%); width: min(100%, 440px); height: 100%; border: 0; background: #000; }
+  .opage .split[data-pc="avatar"] .vk-ph { display: flex; align-items: center; justify-content: center; background: radial-gradient(ellipse at 50% 45%, #10333b 0, #07171c 70%); }
+  .opage .split[data-pc="avatar"] .tx::before { display: none; }
+  .opage .avvid { position: relative; height: min(86vh, 900px); aspect-ratio: 9 / 16; max-width: 86%; border-radius: 18px; overflow: hidden; background: #050d10; box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 60px rgba(70,190,200,.1); border: 1px solid rgba(160,230,235,.18); }
+  .opage .avvid video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #000; }
+  .opage .avvid video[hidden], .opage .avvid .avfall[hidden] { display: none; }
+  .opage .avvid .avfall { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: #fff; text-decoration: none; background: linear-gradient(160deg, #123740, #060f12); }
+  .opage .avvid .avplay { width: 68px; height: 68px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.85); position: relative; transition: transform .3s, background .3s; }
+  .opage .avvid .avplay::after { content: ""; position: absolute; left: 27px; top: 21px; border-left: 19px solid #fff; border-top: 12px solid transparent; border-bottom: 12px solid transparent; }
+  .opage .avvid .avfall:hover .avplay { transform: scale(1.08); background: rgba(255,255,255,.12); }
+  .opage .avvid .avt { font: 400 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: .22em; text-transform: uppercase; opacity: .75; }
+  .opage .split[data-pc="avatar"] .tx { color: #e8f4f4; }
+  .opage .split[data-pc="avatar"] .tx .wm { font: 600 22px "Inter Tight", Inter, sans-serif; letter-spacing: .22em; text-transform: uppercase; color: #fff; line-height: 1; }
+  .opage .split[data-pc="avatar"] .tx .wm small { font-weight: 400; letter-spacing: .22em; opacity: .6; margin-left: 8px; }
+  .opage .split[data-pc="avatar"] .partners .row img.sf2 { display: block; width: auto; height: clamp(50px, 7vh, 64px); opacity: .95; }
+  .opage .split[data-pc="avatar"] .partners .row img.roli { height: clamp(66px, 9.5vh, 84px); }
+  .opage .lgv { display: block; width: auto; opacity: .92; }
+  .opage .lgv.sf { height: clamp(40px, 5.8vh, 52px); }
+  .opage .lgv.zp { height: clamp(28px, 4.2vh, 36px); }
+  .opage .lgv.np { height: clamp(24px, 3.6vh, 30px); }
+  .opage .lgv.af { height: clamp(16px, 2.5vh, 21px); }
+  @media (max-width: 820px) {
+    .opage[data-pg="vonk"] .split[data-pc="vonk"] { grid-template-columns: 1fr; grid-template-rows: 52vh auto; }
+    .opage[data-pg="hst"] .split[data-pc="hst"] { grid-template-columns: 1fr; grid-template-rows: 62vh auto; }
+    .opage .split[data-pc="hst"] .vk-ph { height: 62vh; }
+    .opage[data-pg="avatar"] .split[data-pc="avatar"] { grid-template-columns: 1fr; }
+    .opage .split[data-pc="avatar"] .vk-ph { height: auto; padding: 70px 0 10px; }
+    .opage .avvid { height: min(74vh, 640px); }
+    .opage .split .vk-ph { position: relative; height: 52vh; }
+    .opage .split .tx { padding: 44px clamp(26px, 7vw, 72px) 90px; max-width: 680px; margin: 0 auto; }
+  }
+  .opage .dim { position: fixed; inset: 0; z-index: 5; pointer-events: none; background: #000; opacity: 0; backdrop-filter: blur(0px); -webkit-backdrop-filter: blur(0px); transition: opacity .6s ease, backdrop-filter .6s ease, -webkit-backdrop-filter .6s ease; }
+  /* on the Olympics page the same veil + zoom as the home page does the softening, just tinted dark */
+  body.op-open .veil:not(.veil2) { background-color: rgba(0,0,0,.34); }
+  .opage .dim { display: none; }
+  .list li.has-page { cursor: pointer; }
+  /* little note above the left sidebar */
+  .hints { position: fixed; z-index: 70; left: 28px; top: 0; width: min(270px, 22vw); pointer-events: none; }
+  .hint { position: absolute; left: 0; top: 0; margin: 0; font: 400 11px/1.55 "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: .02em; color: var(--ink);
+          opacity: 0; transform: translateY(6px); filter: blur(3px); transition: opacity .25s ease, transform .25s ease, filter .25s ease; }
+  .hint.on { opacity: .8; transform: none; filter: none; transition: opacity .6s cubic-bezier(.2,.7,.2,1) .2s, transform .6s cubic-bezier(.2,.7,.2,1) .2s, filter .6s ease .2s; }
+  @media (max-width: 860px) { .hints { display: none; } }
+
+  /* minimal x: closes the menu and returns to the page you were on */
+  .closebtn { position: fixed; z-index: 71; top: 22px; left: 22px; width: 36px; height: 36px; padding: 0; border: 0; background: none; cursor: pointer;
+              color: var(--ink); opacity: 0; pointer-events: none; transition: opacity .35s ease; }
+  .closebtn svg { display: block; margin: auto; width: 14px; height: 14px; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; }
+  body.menu-open .closebtn { opacity: .55; pointer-events: auto; }
+  body.menu-open .closebtn:hover { opacity: 1; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rot, .rot .w { transition: opacity .3s; filter: none; }
+    .fade { animation: none; opacity: 1; transform: none; }
+    .side, .veil { transition-duration: .01s; }
+  }
+  @media (max-width: 640px) {
+    :root { --row: 74px; }
+    .side { width: 120px; }
+    .wheel ul { left: 16px; }
+  }
+
+  /* ---------- small and short screens ---------- */
+  .opage .hero { height: 100vh; height: 100dvh; }
+  .wheel ul { transition: top .5s cubic-bezier(.2,.7,.2,1); }
+  @media (max-width: 860px) {
+    /* the closed menu title would sit on top of the page text: park it in the bottom-left corner instead */
+    .side:not(.open) .wheel { -webkit-mask-image: none; mask-image: none; }
+    .side:not(.open) .wheel ul { top: calc(100% - 34px); }
+    .opage[data-pg="love"] .ttl { width: auto; max-width: 88vw; height: min(54vh, 500px); }
+    .opage .ttl { width: min(80vw, 980px); }
+  }
+  /* portrait phones and tablets: the lists sit under the wheel instead of beside it */
+  @media (max-width: 860px) and (min-height: 561px) {
+    .lists { left: 24px; right: 24px; top: 52%; bottom: 6vh; }
+    .list { top: 0; bottom: 0; transform: none; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none;
+            -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 88%, transparent 100%); mask-image: linear-gradient(to bottom, #000 0, #000 88%, transparent 100%); }
+    .list::-webkit-scrollbar { display: none; }
+    .list li { padding: 6px 0; }
+    .list li b { font-size: clamp(19px, 4.8vw, 26px); }
+    .list li small { font-size: 10px; }
+    body:has(.list.on) .wheel { bottom: 50%; }
+    body:has(.list.on) .wheel li { font-size: clamp(36px, 8.4vw, 58px); }
+    body:has(.list.on) { --row: 62px; }
+  }
+  /* landscape phones: keep it side by side, just smaller */
+  @media (max-width: 860px) and (max-height: 560px) {
+    :root { --row: 54px; }
+    .lists { left: 36vw; right: 5vw; }
+    .wheel li { font-size: clamp(32px, 9vh, 46px); }
+    .list li { padding: 4px 0; }
+    .list li b { font-size: 17px; }
+    .opage .hero .meta { bottom: 20px; }
+  }
+  /* tall screens: the plugin pictures are landscape, so they simply show as they are, full width, with nothing blurred above or below */
+  @media (max-aspect-ratio: 1/1) {
+    .opage[data-pg="cells"] .hero, .opage[data-pg="polaris"] .hero, .opage[data-pg="ronroco"] .hero { height: auto; min-height: 0; }
+    .opage[data-pg="cells"] .hero::before, .opage[data-pg="polaris"] .hero::before, .opage[data-pg="ronroco"] .hero::before { display: none; content: none; }
+    .opage[data-pg="cells"] img.bg, .opage[data-pg="polaris"] img.bg, .opage[data-pg="ronroco"] img.bg,
+    .opage.on[data-pg="cells"] img.bg, .opage.on[data-pg="polaris"] img.bg, .opage.on[data-pg="ronroco"] img.bg { position: relative; inset: auto; display: block; width: 100%; height: auto; object-fit: initial; -webkit-mask-image: none; mask-image: none; transform: none; }
+    .opage[data-pg="cells"] .shade, .opage[data-pg="polaris"] .shade, .opage[data-pg="ronroco"] .shade { background: linear-gradient(to top, rgba(0,0,0,.35), rgba(0,0,0,0) 30%); }
+  }
+  /* every video play button matches the audio player's: a bare rounded triangle, a touch larger */
+  .opage .vid .pl { width: 34px; height: 34px; margin: -17px 0 0 -17px; border: 0; border-radius: 0; filter: drop-shadow(0 1px 8px rgba(0,0,0,.45)); transition: transform .3s cubic-bezier(.16,1,.3,1); }
+  .opage .vid:hover .pl { transform: scale(1.12); }
+  .opage .vid .pl svg { width: 34px; height: 34px; margin: 0 0 0 3px; fill: #fff; stroke: #fff; stroke-width: 1.4; stroke-linejoin: round; }
+  .opage .cellsrow .cvid .cplay, .opage .polrow .pvid .pplay, .opage .split[data-pc="hst"] .hstplay .hp, .opage .avvid .avplay { width: 34px !important; height: 34px !important; border: 0 !important; border-radius: 0 !important; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 .8v10.4L11 6z' fill='white' stroke='white' stroke-width='1.2' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat !important; backdrop-filter: none !important; filter: drop-shadow(0 1px 8px rgba(0,0,0,.45)); margin-left: 3px; transition: transform .3s cubic-bezier(.16,1,.3,1); }
+  .opage .cellsrow .cvid .cplay::after, .opage .polrow .pvid .pplay::after, .opage .split[data-pc="hst"] .hstplay .hp::after, .opage .avvid .avplay::after { display: none !important; }
+  .opage .cellsrow .cvid .cfall:hover .cplay, .opage .polrow .pvid .pph:hover .pplay, .opage .split[data-pc="hst"] .hstplay:hover .hp, .opage .avvid .avfall:hover .avplay { transform: scale(1.12) !important; }
+
+  /* ---------- phones: a small "Menu" at the top; tap it and the page titles drop in from the top, same wheel as desktop ---------- */
+  .mtop { display: none; }
+  .wheel li.soon { cursor: default; }
+  .mgrip { display: none; }
+  .list li.ov { display: none; }
+  @media (max-width: 860px) { .list li.ov { display: block; } }
+  @media (max-width: 860px) {
+    /* the closed menu is just the current page's name, centred at the top over a soft glow; open it and it glides to the middle, the rest fan out above and below */
+    .mtop { display: block; position: fixed; z-index: 69; left: 50%; top: 0; width: 240px; height: 72px; transform: translateX(-50%); pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: opacity .35s ease; }
+    body.menu-open .mtop { opacity: 0; pointer-events: none; }
+    .side, .side.open { width: 100vw; transition: none; }
+    .wheel ul { left: 0; right: 0; }
+    .wheel li { justify-content: center; padding-right: 0; width: 100%; text-align: center; }
+    .side:not(.open) .wheel ul { top: 36px; }
+    .mgrip { display: block; position: fixed; z-index: 71; left: 0; top: 50%; width: 34px; height: 190px; margin-top: -95px; padding: 0; border: 0; background: none; cursor: pointer; opacity: 0; pointer-events: none; transform: translateX(-14px); transition: opacity .5s ease .25s, transform .6s cubic-bezier(.2,.7,.2,1) .25s; -webkit-tap-highlight-color: transparent; }
+    .mgrip i { display: block; position: absolute; left: 7px; top: 0; bottom: 0; margin: auto 0; width: 5px; height: 134px; border-radius: 3px; background: var(--ink); opacity: .85; }
+    body.mus-list .mgrip { opacity: 1; pointer-events: auto; transform: none; }
+    body:has(.list.on) .wheel { pointer-events: none !important; }
+    .side.open .wheel { pointer-events: auto; }   /* the whole screen is the wheel while it is open: swipe anywhere */
+    :root { --row: 118px; }
+    .wheel li { font-size: clamp(72px, 23.5vw, 104px); }
+    .wheel { -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 9%, #000 91%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 9%, #000 91%, transparent 100%); }
+    body:has(.list.on) .wheel { bottom: 0; }
+    body:has(.list.on) .wheel li { font-size: clamp(72px, 23.5vw, 104px); }
+    .lists { left: 40px; right: 40px; top: 0; bottom: 0; }
+    .list { top: 50%; bottom: auto; transform: translateY(-50%); overflow: visible; -webkit-mask-image: none; mask-image: none; max-height: 86vh; }
+    .list li { text-align: center; padding: 11px 0; }
+    .list li b { font-size: 24px; letter-spacing: -.03em; line-height: 1.15; }
+    .list li small { font-size: 10.5px; margin-top: 3px; }
+    .list li.ov b { font-size: 34px; }
+    .list li.ov { padding: 4px 0 16px; cursor: pointer; }
+  }
+
+  /* phones: the track pages sit closer together (the gaps were sized for a tall desktop window) */
+  @media (max-width: 860px) {
+    .opage[data-pg="olympics"] .more[data-pc="olympics"], .opage[data-pg="love"] .more[data-pc="love"] { padding: 46px 0 80px; }
+    .opage .picks, .opage .stills { margin-top: 48px; }
+    .opage .story { margin-top: 52px; }
+    .opage .end { margin-top: 60px; }
+    .opage .picks .sub, .opage .stills .sub { margin-bottom: 20px; }
+    .opage .story .credit { margin-bottom: 24px; }
+    .opage .split .tx { padding: 36px clamp(26px, 7vw, 72px) 64px; }
+  }
+  @media (max-width: 860px) { .msec .mimg { display: none; } }
+</style>
+</head>
+<body>
+
+  <div class="mtop" id="mtop" role="button" aria-label="Open menu"></div>
+  <aside class="side" id="side" aria-label="Menu" tabindex="0">
+    <div class="wheel" id="wheel">
+      <ul id="items" role="menu">
+        <li role="menuitem">home</li>
+        <li role="menuitem">music</li>
+        <li role="menuitem" class="soon" aria-disabled="true">projects</li>
+        <li role="menuitem">about</li>
+        <li role="menuitem">contact</li>
+      </ul>
+    </div>
+  </aside>
+  <div class="veil" aria-hidden="true"></div>
+  <div class="veil veil2" aria-hidden="true"></div>
+  <div class="hints" aria-hidden="true">
+    <p class="hint" data-for="1">Click a track to open it. Click Music for the overview: everything at a glance, no digging into one you know nothing about.</p>
+    <p class="hint" data-for="2">Coming soon…</p>
+  </div>
+  <button class="closebtn" id="closeBtn" type="button" aria-label="Close menu"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12"/></svg></button>
+  <button class="mgrip" id="mgrip" type="button" aria-label="Back to the menu"><i></i></button>
+  <div class="lists" aria-hidden="true">
+    <ul class="list" data-for="1" id="list-music"></ul>
+    <ul class="list" data-for="2" id="list-projects"></ul>
+  </div>
+
+  <div class="stage" aria-hidden="true">
+    <i class="ph"    style="--x:-5%;  --y:-4%;  --w:32%; --r:3 / 2; --c:#9db3bf;--d:.10s"></i>
+    <i class="ph"    style="--x:44%;  --y:6%;   --w:9%;  --r:4 / 3; --c:#b7a58b;--d:.30s"></i>
+    <i class="ph"    style="--x:60%;  --y:14%;  --w:16%; --r:3 / 2; --c:#86a39c;--d:.20s"></i>
+    <i class="ph"    style="--x:80%;  --y:-3%;  --w:28%; --r:3 / 2; --c:#c8a58a;--d:.15s"></i>
+    <i class="ph sm" style="--x:87%;  --y:42%;  --w:10%; --r:4 / 3; --c:#a3bba5;--d:.40s"></i>
+    <i class="ph"    style="--x:66%;  --y:66%;  --w:34%; --r:3 / 2; --c:#d2c8bb;--d:.25s"></i>
+    <i class="ph"    style="--x:4%;   --y:66%;  --w:22%; --r:4 / 3; --c:#b9835f;--d:.35s"></i>
+  </div>
+
+  <div class="abstage" aria-hidden="true">
+    <i class="abph" style="--x:-4%; --y:8%; --w:26%; --i:url(img/about1.jpg); --d:0.10s"></i>
+    <i class="abph" style="--x:-3%; --y:68%; --w:24%; --i:url(img/about3.jpg); --d:0.24s"></i>
+    <i class="abph" style="--x:76%; --y:3%; --w:20%; --i:url(img/about4.jpg); --d:0.31s"></i>
+    <i class="abph" style="--x:77%; --y:55%; --w:16%; --i:url(img/about6.jpg); --d:0.45s"></i>
+    <i class="abph" style="--x:78%; --y:76%; --w:26%; --i:url(img/about7.jpg); --d:0.52s"></i>
+  </div>
+
+  <div class="mus" id="mus" aria-hidden="true">
+    <div class="mbg">
+      <video muted loop playsinline preload="none" poster="img/music-bg.jpg" src="img/music-bg.mp4"></video>
+      <div class="mshade"></div>
+    </div>
+    <div class="mhero">
+      <h1 class="mttl">When words can’t express a certain feeling, sound continues.</h1>
+      <div class="mscroll" aria-hidden="true">scroll<i></i></div>
+    </div>
+    <div class="msec">
+      <div class="mcol">
+      <div class="txt rv">
+        <p class="hand" aria-label="Hey, listen.">Hey, <span class="rw" aria-hidden="true"><span class="w on">listen</span><span class="w">feel</span><span class="w">imagine</span><span class="w">remember</span></span>.</p>
+        <p class="lead">I score films, ads and live shows, and work with some of the sound companies composers rely on.</p>
+        <p>Whatever the format, I&rsquo;m after the same thing: the feeling a scene can&rsquo;t quite say out loud. Sometimes a brief asks for it. Sometimes it turns up with no reason at all, and those tend to be the pieces I&rsquo;m proudest of.</p>
+      </div>
+      <div class="proc rv">
+        <p class="pl">My process is simple. I <span class="nw"><button class="pw on" type="button" data-i="0">listen</button>,</span> <span class="nw"><button class="pw" type="button" data-i="1">sketch</button>,</span> <span class="nw"><button class="pw" type="button" data-i="2">shape</button></span> and <span class="nw"><button class="pw" type="button" data-i="3"><span class="cwb">cut</span><span class="cwt" aria-hidden="true">cut</span><span class="cwu" aria-hidden="true">cut</span></button>.</span></p>
+        <div class="pd" aria-live="polite">
+          <span class="on">Before I touch an instrument, I just sit with the story. I read the brief, watch the picture on loop and talk with the people behind it, until I can feel what they&rsquo;re really trying to say. Most of the music is already hiding in there.</span>
+          <span>Then I go to the piano and work fast and rough, while it&rsquo;s still a feeling and not yet a decision. Half of it is terrible, and that&rsquo;s fine. I&rsquo;m only hunting for the one small idea that gives me goosebumps.</span>
+          <span>This is where it turns into a world. I arrange, record real players when I can, and design the sound around it until it feels like a place you could walk into, not a file you press play on.</span>
+          <span>I walk away, sometimes for a whole day, and come back with fresh ears. Then I take out everything that doesn&rsquo;t serve the feeling, even the bits I&rsquo;m secretly in love with. What&rsquo;s left is the music.</span>
+        </div>
+      </div>
+      </div>
+      <figure class="mimg rv"><img src="img/music-setup.jpg" alt="My keyboard, controller and synth, mid-take" loading="lazy" decoding="async"></figure>
+    </div>
+    <div class="mfav">
+      <h2 class="hand rv">Some of my favourite tracks, whether for clients, or personal.</h2>
+      <p class="msub rv">Some of my best tracks were written in the middle of nowhere, for no one, shaped only by whatever inspiration happened to be flowing through me that day. Delve into some of my favourite picks.</p>
+      <ol class="tl">
+          <li class="mp ap rv" data-src="audio/ember.mp3"><button class="ap-b" type="button" aria-label="Play"><span class="i-play"><svg viewBox="0 0 12 12"><path d="M2 .8v10.4L11 6z"/></svg></span><span class="i-pause"><svg viewBox="0 0 12 12"><path d="M2 1h3.2v10H2zM6.8 1H10v10H6.8z"/></svg></span></button><div class="ap-m"><p class="ap-h"><span class="ap-n">01</span><span class="ap-nm">Ember</span><span class="mdu">1:48</span></p><div class="ap-t"><i></i></div></div></li>
+          <li class="mp ap rv" data-src="audio/vast.mp3"><button class="ap-b" type="button" aria-label="Play"><span class="i-play"><svg viewBox="0 0 12 12"><path d="M2 .8v10.4L11 6z"/></svg></span><span class="i-pause"><svg viewBox="0 0 12 12"><path d="M2 1h3.2v10H2zM6.8 1H10v10H6.8z"/></svg></span></button><div class="ap-m"><p class="ap-h"><span class="ap-n">02</span><span class="ap-nm">Vast</span><span class="mdu">1:01</span></p><div class="ap-t"><i></i></div></div></li>
+          <li class="mp ap rv" data-src="audio/drift.mp3"><button class="ap-b" type="button" aria-label="Play"><span class="i-play"><svg viewBox="0 0 12 12"><path d="M2 .8v10.4L11 6z"/></svg></span><span class="i-pause"><svg viewBox="0 0 12 12"><path d="M2 1h3.2v10H2zM6.8 1H10v10H6.8z"/></svg></span></button><div class="ap-m"><p class="ap-h"><span class="ap-n">03</span><span class="ap-nm">Drift</span><span class="mdu">2:16</span></p><div class="ap-t"><i></i></div></div></li>
+          <li class="mp ap rv" data-src="audio/pulse.mp3"><button class="ap-b" type="button" aria-label="Play"><span class="i-play"><svg viewBox="0 0 12 12"><path d="M2 .8v10.4L11 6z"/></svg></span><span class="i-pause"><svg viewBox="0 0 12 12"><path d="M2 1h3.2v10H2zM6.8 1H10v10H6.8z"/></svg></span></button><div class="ap-m"><p class="ap-h"><span class="ap-n">04</span><span class="ap-nm">Pulse</span><span class="mdu">1:08</span></p><div class="ap-t"><i></i></div></div></li>
+          <li class="mp ap rv" data-src="audio/feathered.mp3"><button class="ap-b" type="button" aria-label="Play"><span class="i-play"><svg viewBox="0 0 12 12"><path d="M2 .8v10.4L11 6z"/></svg></span><span class="i-pause"><svg viewBox="0 0 12 12"><path d="M2 1h3.2v10H2zM6.8 1H10v10H6.8z"/></svg></span></button><div class="ap-m"><p class="ap-h"><span class="ap-n">05</span><span class="ap-nm">Feathered</span><span class="mdu">2:05</span></p><div class="ap-t"><i></i></div></div></li>
+      </ol>
+    </div>
+    <div class="mband">
+      <div class="mh">
+        <h3>Working with some of the biggest names in music, worldwide.</h3>
+      </div>
+      <div class="mq"><div class="mt"><img src="img/logo-paris.png" alt="Olympics" style="--h:62px" loading="lazy"><img src="img/logo-spitfire-w.png" alt="Spitfire Audio" style="--h:58px" loading="lazy"><img src="img/logo-eastwest-w.png" alt="EastWest Sounds" style="--h:52px" loading="lazy"><span class="wm">Orchestral Tools</span><span class="wm">Sonarworks</span><span class="wm">WeAreNovation</span><span class="wm">Sennheiser</span><img src="img/logo-expressivee-w.png" alt="Expressive E" style="--h:54px" loading="lazy"><img src="img/logo-roli.png" alt="ROLI" style="--h:54px" loading="lazy"><img src="img/logo-playbook.png" alt="Playbook Creative" style="--h:20px" loading="lazy"><img src="img/logo-afas.png" alt="AFAS Live" style="--h:40px" loading="lazy"><img src="img/logo-npo.png" alt="NPO" style="--h:46px" loading="lazy"><img src="img/logo-studiofreek.png" alt="Studio Freek" style="--h:54px" loading="lazy"><img src="img/logo-gustavo.png" alt="Gustavo Santaolalla" style="--h:40px" loading="lazy"><img src="img/logo-zapp.png" alt="Zapp" style="--h:50px" loading="lazy"><img src="img/logo-paris.png" alt="" style="--h:62px" loading="lazy" aria-hidden="true"><img src="img/logo-spitfire-w.png" alt="" style="--h:58px" loading="lazy" aria-hidden="true"><img src="img/logo-eastwest-w.png" alt="" style="--h:52px" loading="lazy" aria-hidden="true"><span class="wm" aria-hidden="true">Orchestral Tools</span><span class="wm" aria-hidden="true">Sonarworks</span><span class="wm" aria-hidden="true">WeAreNovation</span><span class="wm" aria-hidden="true">Sennheiser</span><img src="img/logo-expressivee-w.png" alt="" style="--h:54px" loading="lazy" aria-hidden="true"><img src="img/logo-roli.png" alt="" style="--h:54px" loading="lazy" aria-hidden="true"><img src="img/logo-playbook.png" alt="" style="--h:20px" loading="lazy" aria-hidden="true"><img src="img/logo-afas.png" alt="" style="--h:40px" loading="lazy" aria-hidden="true"><img src="img/logo-npo.png" alt="" style="--h:46px" loading="lazy" aria-hidden="true"><img src="img/logo-studiofreek.png" alt="" style="--h:54px" loading="lazy" aria-hidden="true"><img src="img/logo-gustavo.png" alt="" style="--h:40px" loading="lazy" aria-hidden="true"><img src="img/logo-zapp.png" alt="" style="--h:50px" loading="lazy" aria-hidden="true"></div></div>
+    </div>
+  </div>
+  <main>
+    <section class="page on" data-page="0">
+    <h1 class="fade" aria-label="I'm Rubén, a full-time tinkerer who creates experiences through music, film, software, communities, content, talent.">
+      <span aria-hidden="true">I’m Rubén, a <span style="white-space:nowrap">full-time</span> tinkerer who creates experiences through<br><span class="rot" id="rot"><span class="w on">music</span><span class="w">film</span><span class="w">software</span><span class="w">communities</span><span class="w">content</span><span class="w">talent</span></span>.</span>
+    </h1>
+    </section>
+    <section class="page" data-page="1"></section>
+    <section class="page" data-page="2"><p class="label">projects</p><h2>Coming soon.</h2></section>
+    <section class="page" data-page="3">
+    <div class="about">
+      <p class="hi" aria-label="Hey! Hallo! Hola!"><span class="w on">Hey!</span><span class="w">Hallo!</span><span class="w">Hola!</span></p>
+      <p class="lead">I&rsquo;m Rub&eacute;n, a full-time composer, based in the Netherlands, originally from Costa Rica.</p>
+      <p>Music has had a hold on me since I was a kid. Even then I knew it was what I wanted to build my life around, a feeling I never managed to shake. Sound can say what words can&rsquo;t, and I&rsquo;ve been chasing that ever since.</p>
+      <p>Along the way I picked up a bunch of skills, from digital design and website creation to filmmaking and content creation, all with one goal: making my music stand out. Great music deserves more than a file name, so I learned to shape the whole experience around it.</p>
+      <p>That curiosity led me to found The Composer Guide, an institute built to help the next generation of composers find their footing faster than I did. <a class="alink" href="#" data-guide>Read more here.</a></p>
+      <p>These days, with 100+ ads, short films and live shows behind me, I get to give almost any story, in almost any format, a musical thread that pulls its audience in. From <a class="alink" href="#" data-open="olympics">the Olympics short film</a>, to <a class="alink" href="#" data-open="vonk">Freek Vonk&rsquo;s live show</a>, to <a class="alink" href="#" data-open="love">the Made with Love short film</a>, the approach stays the same: find the feeling, then make it audible.</p>
+    </div>
+  </section>
+    <section class="page" data-page="4">
+            <div class="contacts">
+        <div class="person"><h2>Blake Fields<span> Relations Manager</span></h2><a href="mailto:blake@rbncreates.com">blake@rbncreates.com</a></div>
+        <div class="person"><h2>Hellen Portman<span> Press</span></h2><a href="mailto:press@rbncreates.com">press@rbncreates.com</a></div>
+      </div>
+    </section>
+  </main>
+  <div class="opage" id="opage" data-pg="olympics" aria-hidden="true" tabindex="-1">
+    <section class="hero">
+      <img id="opImg" class="bg" alt="">
+      <div class="shade"></div>
+      <img class="ttl" id="opTtl" alt="">
+      <div class="meta"><h3 id="opTitle"></h3><p id="opSub"></p></div>
+      <p class="sc">scroll</p>
+    </section>
+    <section class="more" data-pc="cells">
+      <h2 class="big rv" id="cellsBig">Sounds that inspire</h2>
+      <div class="cellsrow">
+        <div class="ctx rv">
+          <h3>The magic of Cells</h3>
+          <p>Cells is a library born from a collaboration between Spitfire Audio and &Oacute;lafur Arnalds, the Icelandic multi-instrumentalist and producer from Mosfellsb&aelig;r. He is known for weaving strings and piano together with loops and beats, a sound that drifts from ambient and electronic to atmospheric pop. In Cells, that whole world becomes something you can play.</p>
+          <p>When Spitfire reached out to me about this project, I knew right away it was something special. Part cinematic toolkit, part genuinely new kind of instrument, it has no real boundaries as a tool. One moment it takes you out into the harsh conditions of Iceland, felt entirely through sound. The next, it sits close beside you and says something small, quiet and tender.</p>
+          <p>This video shows how I used it: a composition, and the film I built around it. Press play and see where Cells took me.</p>
+          <div class="mpb">
+            <p class="ck">Made possible by</p>
+            <div class="mpl"><img src="img/logo-spitfire.png" alt="Spitfire Audio" loading="lazy"><img class="bd" src="img/logo-birds.png" alt="Birds" loading="lazy"></div>
+          </div>
+        </div>
+        <div class="cvid rv" id="cvid">
+          <video id="cvVideo" controls playsinline preload="metadata" poster="img/cells.jpg" hidden>
+            <source src="img/cells-reel.mp4" type="video/mp4">
+          </video>
+          <a class="cfall" id="cvFall" aria-label="Watch the film on Instagram" href="https://www.instagram.com/reel/DDW_52MN_Ad/" target="_blank" rel="noopener">
+            <span class="cplay" aria-hidden="true"></span>
+            
+            
+          </a>
+        </div>
+      </div>
+    </section>
+    <section class="more" data-pc="ronroco"><h2 id="ronBig">Whispers that inspire</h2>
+      <div class="polrow ronrow" id="ronRow">
+        <div class="ptx rv">
+          <h3>The sound of Ronroco</h3>
+          <p>Step into the personal sound world of Gustavo Santaolalla. For media composers chasing authentic, evocative textures to score drama, tension and wide-open landscapes, or producers who want an acoustic character you simply can&rsquo;t find anywhere else, this library captures the voice of the multi award-winning composer&rsquo;s ronroco.</p>
+          <p>You&rsquo;ve heard it in his scores for The Last of Us, The Motorcycle Diaries and Babel, and on his seminal solo album Ronroco. This isn&rsquo;t just a collection of sounds. It&rsquo;s a deeply personal connection, carefully translated into something you can play.</p>
+          <p>As a composer I&rsquo;m always chasing sounds that feel lived-in rather than programmed, and this one does exactly that. It&rsquo;s earned a permanent place in my own template.</p>
+          <div class="mpb">
+            <p class="ck">Made possible by</p>
+            <div class="mpl"><img class="sf" src="img/logo-spitfire-w.png" alt="Spitfire Audio" loading="lazy"><img class="gs" src="img/logo-gustavo.png" alt="Gustavo Santaolalla" loading="lazy"></div>
+          </div>
+        </div>
+        <div class="pvid rv" id="ronVid">
+          <video id="ronVideo" controls playsinline preload="metadata" poster="img/ronroco.jpg" hidden>
+            <source src="img/ronroco-video.mp4" type="video/mp4">
+          </video>
+          <a class="pph" id="ronPh" aria-label="Watch the film on Instagram" href="https://www.instagram.com/reel/DXwjUQvCjzm/" target="_blank" rel="noopener" style="text-decoration:none;color:#fff"><span class="pplay" aria-hidden="true"></span></a>
+        </div>
+      </div>
+</section>
+    <section class="more" data-pc="polaris">
+      <div class="polmatrix" aria-hidden="true"></div>
+      <div class="polscatter" aria-hidden="true">
+        <img src="img/pol/lines.png" alt="" loading="lazy" style="left:4%;top:6%;width:22vw;opacity:0.34;transform:rotate(-4deg);--d:0.00s">
+        <img src="img/pol/code.png" alt="" loading="lazy" style="left:74%;top:4%;width:12vw;opacity:0.32;transform:rotate(0deg);--d:0.35s">
+        <img src="img/pol/planet.png" alt="" loading="lazy" style="left:84%;top:36%;width:9vw;opacity:0.5;transform:rotate(12deg);--d:0.70s">
+        <img src="img/pol/air.png" alt="" loading="lazy" style="left:13%;top:50%;width:10vw;opacity:0.55;transform:rotate(0deg);--d:1.05s">
+        <img src="img/pol/lattice.png" alt="" loading="lazy" style="left:60%;top:56%;width:15vw;opacity:0.3;transform:rotate(0deg);--d:1.40s">
+        <img src="img/pol/hex.png" alt="" loading="lazy" style="left:30%;top:78%;width:6vw;opacity:0.55;transform:rotate(-8deg);--d:1.75s">
+        <img src="img/pol/dial-grid.png" alt="" loading="lazy" style="left:6%;top:70%;width:14vw;opacity:0.3;transform:rotate(0deg);--d:2.10s">
+        <img src="img/pol/ship.png" alt="" loading="lazy" style="left:50%;top:34%;width:6vw;opacity:0.5;transform:rotate(18deg);--d:2.45s">
+        <img src="img/pol/dials.png" alt="" loading="lazy" style="left:90%;top:72%;width:7vw;opacity:0.36;transform:rotate(0deg);--d:2.80s">
+        <img src="img/pol/planet.png" alt="" loading="lazy" style="left:40%;top:14%;width:5vw;opacity:0.4;transform:rotate(-20deg);--d:3.15s">
+        <img src="img/pol/hex.png" alt="" loading="lazy" style="left:70%;top:84%;width:5vw;opacity:0.42;transform:rotate(10deg);--d:3.50s">
+        <img src="img/pol/air.png" alt="" loading="lazy" style="left:58%;top:90%;width:8vw;opacity:0.45;transform:rotate(0deg);--d:3.85s">
+        <img src="img/pol/lines.png" alt="" loading="lazy" style="left:44%;top:66%;width:16vw;opacity:0.2;transform:rotate(180deg);--d:4.20s">
+        <img src="img/pol/code.png" alt="" loading="lazy" style="left:24%;top:24%;width:9vw;opacity:0.22;transform:rotate(0deg);--d:4.55s">
+      </div>
+      <div class="polwrap rv"><h2 class="polbig" id="polBig">Feel the music</h2></div>
+      <div class="polrow">
+        <div class="ptx rv">
+          <h3>The sound of Polaris</h3>
+          <p>Whether you&rsquo;re a tweakhead who lives inside the settings, or a composer on the clock who just wants the right preset, Polaris has you covered. It&rsquo;s built from three worlds: an organic string orchestra, classic synths, and vintage resampling, where sounds get bent and manipulated through tape, VHS and more.</p>
+          <p>The eDNA engine is where it gets fun. You play and pair two sound sources at once, drawn from an incredible 129 articulations. Layer them, blend them, and shape them with FX, gates and the new granular machine until you land on a sound that&rsquo;s completely your own.</p>
+          <p>When Spitfire came to me with this campaign, it was clear right away that Polaris would become a heavy hitter in my own libraries. It&rsquo;s a true icon of the cinematic synth revolution.</p>
+          <div class="mpb">
+            <p class="ck">Made possible by</p>
+            <div class="mpl"><img class="sf" src="img/logo-spitfire-w.png" alt="Spitfire Audio" loading="lazy"><img class="bt" src="img/logo-bt.png" alt="BT" loading="lazy"></div>
+          </div>
+        </div>
+        <div class="pvid rv" id="polVid">
+          <video id="polVideo" controls playsinline preload="metadata" poster="img/polaris.jpg" hidden>
+            <source src="img/polaris-video.mp4" type="video/mp4">
+          </video>
+          <a class="pph" id="polPh" aria-label="Watch the film on Instagram" href="https://www.instagram.com/p/DY15yE4ihfC/" target="_blank" rel="noopener" style="text-decoration:none;color:#fff"><span class="pplay" aria-hidden="true"></span></a>
+        </div>
+      </div>
+    </section>
+    <section class="split" data-pc="vonk">
+      <div class="vk-ph" id="vkPh">
+        <img class="cur" src="img/vonk.jpg" style="object-position:64% 50%" alt="Freek Vonk on stage with a snake raised above his head, facing the crowd">
+        <img src="img/vonk-3.jpg" style="object-position:34% 50%" alt="Freek Vonk showing a large monitor lizard to the audience" loading="lazy">
+        <img src="img/vonk-4.jpg" style="object-position:50% 50%" alt="Freek Vonk on a stage with dinosaur skeletons in front of a packed arena" loading="lazy">
+        <img src="img/vonk-2.jpg" style="object-position:30% 50%" alt="Freek Vonk in the audience holding a small lizard" loading="lazy">
+      </div>
+      <div class="tx">
+        <h2 style="--k:1"><img src="img/vonk-title.png" alt="Rovers in de Rimboe"></h2>
+        <p style="--k:2">Rovers in de Rimboe is a brand-new, unforgettable experience for young and old, taking you on an adventurous journey through the astonishing world of nature.</p>
+        <p style="--k:3">On stage, Freek tells the stories of his expeditions around the world and the remarkable animals he has met this past year. From deep oceans to dense jungles, he brings it all to life with an infectious enthusiasm that inspires everyone in the room.</p>
+        <p style="--k:4">Breathtaking footage of his encounters brings the magic of nature even closer. Thrilling, funny and full of things to learn, it is a show for all ages.</p>
+        <p class="credit" style="--k:5">One of the tracks heard during the live shows was composed by Ruben Camacho.</p>
+        <div class="partners" style="--k:6">
+          <div class="grp"><p class="lb">In collaboration with</p><div class="row"><img class="lgv sf" src="img/logo-studiofreek.png" alt="Studio Freek"></div></div>
+          <div class="grp"><p class="lb">As seen on</p><div class="row"><img class="lgv zp" src="img/logo-zapp.png" alt="Zapp"><img class="lgv np" src="img/logo-npo.png" alt="NPO"><img class="lgv af" src="img/logo-afas.png" alt="AFAS Live"></div></div>
+        </div>
+      </div>
+    </section>
+    <section class="split" data-pc="hst">
+      <div class="vk-ph">
+        <img class="cur" src="img/hst.jpg" style="object-position:50% 24%" alt="Ruben at the keys, with the Hollywood Scoring Tools interface in Opus floating above his hand">
+        <a class="hstplay" id="hstPlay" href="https://www.instagram.com/reel/DgFu01ki3Qx/" target="_blank" rel="noopener" aria-label="Watch the film on Instagram"><span class="hp" aria-hidden="true"></span></a>
+      </div>
+      <div class="tx">
+        <h2 style="--k:1"><img src="img/hst-tools.png" alt="Hollywood Scoring Tools"></h2>
+        <p style="--k:2">Every Score in Hollywood Scoring Tools is the work of nine composers: more than 1,300 finished arrangements, fully orchestrated, with every part already written. Nothing here is a random pile of sounds. Each orchestral layer, synth texture, performance control and effect is there because it works musically, shaped by people who know what deadlines, storytelling and emotional impact feel like.</p>
+        <p style="--k:3">Then it becomes yours. The notes you play make it your own, and you can go much further: swap the instrument in any slot, change its pattern, set its Min and Max dynamics, and use the mod wheel to bring more instruments in. Once it feels right, save it as a User Score and grow your own collection.</p>
+        <p style="--k:4">As a composer, that&rsquo;s exactly how I like to work: start from something that already sounds finished, then bend it until it sounds like me.</p>
+        <div class="partners" style="--k:5">
+          <div class="grp"><p class="lb">Made possible by</p><div class="row"><img class="ew" src="img/logo-eastwest-w.png" alt="EastWest Sounds"><img class="ee" src="img/logo-expressivee-w.png" alt="Expressive E"></div></div>
+        </div>
+      </div>
+    </section>
+    <section class="more" data-pc="olympics">
+      <div class="col">
+        <div class="intro"><p class="label2">The film</p><p class="sub">Watch the story of Howard Shu</p></div>
+        <button class="vid" id="opVid" type="button" aria-label="Play the film" style="background-image:url(img/olympics.jpg)" data-embed="https://www.youtube-nocookie.com/embed/Vr7kKUPgEE0?autoplay=1&rel=0&modestbranding=1"><span class="pl"><svg viewBox="0 0 20 20"><path d="M3 1.5v17L18 10z"/></svg></span></button>
+        <div class="picks">
+          <p class="label2">Top picks</p>
+          <p class="sub">Three favourite moments from the score</p>
+          <div class="ap" data-src="audio/a-kid-from-oc.mp3"><button class="ap-b" type="button" aria-label="Play"><span class="i-play"><svg viewBox="0 0 12 12"><path d="M2 .8v10.4L11 6z"/></svg></span><span class="i-pause"><svg viewBox="0 0 12 12"><path d="M2 1h3.2v10H2zM6.8 1H10v10H6.8z"/></svg></span></button><div class="ap-m"><p class="ap-h"><span class="ap-n">01</span><span class="ap-nm">A kid from OC</span></p><div class="ap-t"><i></i></div></div></div>
+          <div class="ap" data-src="audio/its-an-obsession.mp3"><button class="ap-b" type="button" aria-label="Play"><span class="i-play"><svg viewBox="0 0 12 12"><path d="M2 .8v10.4L11 6z"/></svg></span><span class="i-pause"><svg viewBox="0 0 12 12"><path d="M2 1h3.2v10H2zM6.8 1H10v10H6.8z"/></svg></span></button><div class="ap-m"><p class="ap-h"><span class="ap-n">02</span><span class="ap-nm">It’s an obsession</span></p><div class="ap-t"><i></i></div></div></div>
+          <div class="ap" data-src="audio/fork-in-the-road.mp3"><button class="ap-b" type="button" aria-label="Play"><span class="i-play"><svg viewBox="0 0 12 12"><path d="M2 .8v10.4L11 6z"/></svg></span><span class="i-pause"><svg viewBox="0 0 12 12"><path d="M2 1h3.2v10H2zM6.8 1H10v10H6.8z"/></svg></span></button><div class="ap-m"><p class="ap-h"><span class="ap-n">03</span><span class="ap-nm">Fork in the road</span></p><div class="ap-t"><i></i></div></div></div>
+        </div>
+        <div class="stills">
+          <p class="label2">Stills</p>
+          <p class="sub">Frames from the film</p>
+          <div class="reel rv"><div class="track"><figure><img src="img/gal-01.jpg" alt="" decoding="async"></figure><figure><img src="img/gal-02.jpg" alt="" decoding="async"></figure><figure><img src="img/gal-03.jpg" alt="" decoding="async"></figure><figure><img src="img/gal-04.jpg" alt="" decoding="async"></figure><figure><img src="img/gal-05.jpg" alt="" decoding="async"></figure><figure><img src="img/gal-06.jpg" alt="" decoding="async"></figure><figure><img src="img/gal-07.jpg" alt="" decoding="async"></figure><figure><img src="img/gal-08.jpg" alt="" decoding="async"></figure><figure><img src="img/gal-01.jpg" alt="" aria-hidden="true" decoding="async"></figure><figure><img src="img/gal-02.jpg" alt="" aria-hidden="true" decoding="async"></figure><figure><img src="img/gal-03.jpg" alt="" aria-hidden="true" decoding="async"></figure><figure><img src="img/gal-04.jpg" alt="" aria-hidden="true" decoding="async"></figure><figure><img src="img/gal-05.jpg" alt="" aria-hidden="true" decoding="async"></figure><figure><img src="img/gal-06.jpg" alt="" aria-hidden="true" decoding="async"></figure><figure><img src="img/gal-07.jpg" alt="" aria-hidden="true" decoding="async"></figure><figure><img src="img/gal-08.jpg" alt="" aria-hidden="true" decoding="async"></figure></div></div>
+        </div>
+      </div>
+      <div class="story">
+        <p class="label2">The story behind the film</p>
+        <p class="hand">through the words of Howard Shu</p>
+      <p>As my international badminton career winds down. I look back and reflect on the 27 years of dream chasing both on and off the court. The road has been long and difficult but I wouldn’t have had it any other way. I wanted to share the challenges, triumphs, and relentless pursuit of my dreams. Because I know many of you out there are doing the same.</p>
+      <p>Just because you don’t see someone that looks like you, just because it hasn’t been done, just because others tell you it’s impossible. Is all the more reason to travel the road not taken. I believe this applies to all walks of life.</p>
+      <p>As an Asian American playing sports, never in a million years could I have imagined the experiences Badminton has given me. But the reality of it is, not all sports are created equal and we can only strive to push our sport above and beyond. Aware of this reality and yearning for more, I pursued a career in management consulting. I truly believe that the choice between passion and profession is not a binary decision. I am most proud of trailblazing a new path that allowed me to embrace both. There will always be an inevitable sacrifice to find the balance but I promise, it is worth it.</p>
+      <p>Embrace the beauty in the struggle. Know that life is not always a straight line. And remember to lead with grace.</p>
+      <p>I share my journey in hopes to inspire those of you who might be facing similar crossroads or challenges in life. My story is a testament that courage, ambition, and resilience pave the way to your dreams.</p>
+      </div>
+      <div class="credits">
+        <p class="label2">Made possible by</p>
+        <div class="logos">
+          <img class="lg paris" src="img/logo-paris.png" alt="Paris 2024" loading="lazy" decoding="async">
+          <img class="lg playbook" src="img/logo-playbook.png" alt="Playbook Creative" loading="lazy" decoding="async">
+          <img class="lg spit" src="img/logo-spitfire.png" alt="Spitfire Audio" loading="lazy" decoding="async">
+        </div>
+      </div>
+    </section>
+    <section class="more" data-pc="love">
+      <div class="col">
+        <div class="intro"><p class="label2">The film</p><p class="sub">Made with love</p></div>
+        <button class="vid" id="mwlVid" type="button" aria-label="Play the film" style="background-image:url(img/mwl-poster.jpg)" data-embed="https://player.vimeo.com/video/1222400394?h=255af382ea&autoplay=1&title=0&byline=0&portrait=0"><span class="pl"><svg viewBox="0 0 20 20"><path d="M3 1.5v17L18 10z"/></svg></span></button>
+        <div class="picks">
+          <p class="label2">Top picks</p>
+          <p class="sub">Two pieces from the score</p>
+          <div class="ap" data-src="audio/a-flavorful-memory.mp3"><button class="ap-b" type="button" aria-label="Play"><span class="i-play"><svg viewBox="0 0 12 12"><path d="M2 .8v10.4L11 6z"/></svg></span><span class="i-pause"><svg viewBox="0 0 12 12"><path d="M2 1h3.2v10H2zM6.8 1H10v10H6.8z"/></svg></span></button><div class="ap-m"><p class="ap-h"><span class="ap-n">01</span><span class="ap-nm">A flavorful memory</span></p><div class="ap-t"><i></i></div></div></div>
+          <div class="ap" data-src="audio/nostalgic-preparation-3.mp3"><button class="ap-b" type="button" aria-label="Play"><span class="i-play"><svg viewBox="0 0 12 12"><path d="M2 .8v10.4L11 6z"/></svg></span><span class="i-pause"><svg viewBox="0 0 12 12"><path d="M2 1h3.2v10H2zM6.8 1H10v10H6.8z"/></svg></span></button><div class="ap-m"><p class="ap-h"><span class="ap-n">02</span><span class="ap-nm">Nostalgic preparation</span></p><div class="ap-t"><i></i></div></div></div>
+        </div>
+        <div class="stills">
+          <p class="label2">Stills</p>
+          <p class="sub">Frames from the film</p>
+          <div class="reel rv"><div class="track" style="animation-duration:105s"><figure><img src="img/mwl-01.jpg" alt="" decoding="async"></figure><figure><img src="img/mwl-02.jpg" alt="" decoding="async"></figure><figure><img src="img/mwl-03.jpg" alt="" decoding="async"></figure><figure><img src="img/mwl-04.jpg" alt="" decoding="async"></figure><figure><img src="img/mwl-05.jpg" alt="" decoding="async"></figure><figure><img src="img/mwl-01.jpg" alt="" decoding="async"></figure><figure><img src="img/mwl-02.jpg" alt="" decoding="async"></figure><figure><img src="img/mwl-03.jpg" alt="" decoding="async"></figure><figure><img src="img/mwl-04.jpg" alt="" decoding="async"></figure><figure><img src="img/mwl-05.jpg" alt="" decoding="async"></figure><figure><img src="img/mwl-01.jpg" alt="" aria-hidden="true" decoding="async"></figure><figure><img src="img/mwl-02.jpg" alt="" aria-hidden="true" decoding="async"></figure><figure><img src="img/mwl-03.jpg" alt="" aria-hidden="true" decoding="async"></figure><figure><img src="img/mwl-04.jpg" alt="" aria-hidden="true" decoding="async"></figure><figure><img src="img/mwl-05.jpg" alt="" aria-hidden="true" decoding="async"></figure><figure><img src="img/mwl-01.jpg" alt="" aria-hidden="true" decoding="async"></figure><figure><img src="img/mwl-02.jpg" alt="" aria-hidden="true" decoding="async"></figure><figure><img src="img/mwl-03.jpg" alt="" aria-hidden="true" decoding="async"></figure><figure><img src="img/mwl-04.jpg" alt="" aria-hidden="true" decoding="async"></figure><figure><img src="img/mwl-05.jpg" alt="" aria-hidden="true" decoding="async"></figure></div></div>
+        </div>
+      </div>
+      <div class="story">
+        <p class="label2">The story behind the film</p>
+        <p class="credit">Directed by Nigel J. Kim · Starring Kurt Yue</p>
+        <p>Made with Love is a short film about what food says when words don’t come, and how close a shared meal can bring us to the people we love.</p>
+        <p>It follows a father, played by Kurt Yue, whom you might know from Cobra Kai on Netflix and Marvel’s Black Widow, through one quiet evening in his kitchen. A knife, a carrot, a mushroom scored with a small star. It looks like dinner. It carries a good deal more, because every ingredient holds flavour, and something heavier too.</p>
+        <p>A photograph sits on the table. The kitchen is warm and a little too still. Nobody explains anything, and nobody has to. The film lets the small things do the talking and trusts you to feel the rest.</p>
+        <p>Slowly, he finds that all of it, the care, the weight, the hours spent getting it right, can be translated into something new: a new kind of love.</p>
+        <p>It’s a small film about a big idea. Love doesn’t disappear when life changes shape. It gets cooked down, passed across the table, and handed on. Best watched with someone close, and maybe a little hungry.</p>
+      </div>
+      <div class="end rv"><img src="img/mwl-jeongseong.png" alt="정성" loading="lazy" decoding="async"></div>
+    </section>
+    <div class="dim"></div>
+  </div>
+  <button class="shuffle fade" id="shuffle" type="button"><span>scroll to shuffle</span></button>
+
+<script>
+(() => {
+  /* ---------- side wheel ---------- */
+  const side = document.getElementById('side');
+  const wheel = document.getElementById('wheel');
+  const items = [...document.querySelectorAll('#items li')];
+  const N = items.length;
+  let pos = 0, target = 0, cur = 0, o = 0, lq = 0, lqT = 0, vz = 0, dragging = false, snapT = 0, openFlag = false;
+  const mobile = () => matchMedia('(max-width:640px)').matches;
+  const phone = () => matchMedia('(max-width:860px)').matches;
+  let musOpen = false;   // phones: Music's list is only shown after a tap on Music
+  let rowS = 0;   // phones: the wheel's row height follows the screen, and tightens while Music's list is showing
+  const row = () => phone() && rowS ? rowS : (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--row')) || 98);
+  const wrapOff = (d) => { d = ((d % N) + N) % N; return d > N / 2 ? d - N : d; };   // shortest signed offset on the loop
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const ease = t => t * t * (3 - 2 * t);
+
+  /* ---------- right-hand lists: edit these ---------- */
+  const LISTS = {   // [title, very short description, date]
+    1: [   // Music: [title, collaborator, date]; leave the date '' until you want one shown
+      ['Olympics', 'ft. Howard Shu & Playbook Creative', '', 'img/olympics.jpg', 'img/olympics-title.png', 'olympics'],
+      ['Made with love', 'A short film by Nigel J. Kim', '', 'img/mwl-bg.jpg', 'img/mwl-title.png', 'love'],
+      ['Freek Vonk Live', 'ft. Studio Freek', '', 'img/vonk.jpg', '', 'vonk'],
+      ['Olafur Arnalds Cells', 'ft. Spitfire Audio', '', 'img/cells.jpg', '', 'cells'],
+      ['Polaris & Solar', 'ft. Spitfire Audio', '', 'img/polaris.jpg', '', 'polaris'],
+      ['Ronrocco', 'by Gustavo Santaolalla ft. Spitfire Audio', '', 'img/ronroco.jpg', '', 'ronroco'],
+      ['Hollywood Scoring Tools', 'ft. EastWest Sounds', '', 'img/hst.jpg', '', 'hst']
+    ],
+    2: [   // Projects: [title, short description, date]; leave a field '' to hide it
+      ['The Composer Guide', '', ''],
+      ['Kespi', '', ''],
+      ['Boardit', '', ''],
+      ['Sounds on Pianobook', '', ''],
+      ['Crescendo', '', ''],
+      ['Media for the universe', 'ft. Melodysheep', ''],
+      ['Textural Sax', 'ft. Fracture Sounds', ''],
+      ['Story Samples', 'Samples that carry inspiration', ''],
+      ['Screens Made Portable', 'ft. Espresso Displays', '']
+    ]
+  };
+  const hintEls = { 1: document.querySelector('.hint[data-for="1"]'), 2: document.querySelector('.hint[data-for="2"]') };
+  const listEls = { 1: document.getElementById('list-music'), 2: document.getElementById('list-projects') };
+  Object.keys(LISTS).forEach(k => {
+    listEls[k].innerHTML = LISTS[k].map((r, i) => `<li style="--i:${i}"${r[3] ? ` class="has-page" data-img="${r[3]}" data-pg="${r[5] || 'olympics'}"${r[4] ? ` data-title="${r[4]}"` : ''}` : ''}><b>${r[0]}</b><small>${[r[1], r[2]].filter(Boolean).join(' · ')}</small></li>`).join('');
+  });
+
+
+  listEls[1].insertAdjacentHTML('afterbegin', '<li class="ov" style="--i:0"><b>Overview</b></li>');   // phones only (css hides it on desktop)
+  listEls[1].querySelector('.ov').addEventListener('click', () => { if (typeof opOpen !== 'undefined' && opOpen) closeOp(); cur = 1; showPage(1); open(false); });
+
+  /* ---------- track pages: click a track with a still and its page opens over everything ---------- */
+  const opage = document.getElementById('opage'), opImg = document.getElementById('opImg');
+  const opTtl = document.getElementById('opTtl');
+  const opTitle = document.getElementById('opTitle'), opSub = document.getElementById('opSub');
+  let opOpen = false, opSwitching = false;
+  document.querySelectorAll('.list li.has-page').forEach(li => {
+    const pre = new Image(); pre.src = li.dataset.img; if (li.dataset.title) { const p2 = new Image(); p2.src = li.dataset.title; }
+    li.addEventListener('click', () => {
+      if (opSwitching) return;
+      const fill = () => {
+        opage.dataset.pg = li.dataset.pg;
+        opImg.src = li.dataset.img;
+        opage.style.setProperty('--hero-img', 'url(' + li.dataset.img + ')');
+        opTitle.textContent = li.querySelector('b').textContent;
+        opSub.textContent = li.querySelector('small').textContent.trim();
+        // The big title stays hidden until its own image has loaded and decoded. Before, the page's sizing rules
+        // switched instantly while the old (or still empty) image lingered, so the title could flash at the wrong
+        // size and position on the side or top, especially on a slower connection.
+        opTtl.classList.remove('rdy');
+        if (li.dataset.title) {
+          const want = li.dataset.title, show = () => { if (opTtl.getAttribute('src') === want) opTtl.classList.add('rdy'); };
+          if (opTtl.getAttribute('src') === want && opTtl.complete && opTtl.naturalWidth) show();
+          else {
+            opTtl.onload = () => { (opTtl.decode ? opTtl.decode() : Promise.resolve()).catch(() => {}).then(show); };
+            opTtl.onerror = show;
+            opTtl.src = want;
+          }
+        }
+        opage.classList.toggle('has-ttl', !!li.dataset.title);
+        opage.setAttribute('aria-hidden', 'false');
+        void opage.offsetWidth;
+        cur = 1; showPage(1);                               // the sidebar reads 'Music' while this page is open
+        setTimeout(() => { if (opOpen) document.body.classList.add('op-open'); }, 650);   // the sidebar only turns white once the page has arrived
+        opage.scrollTop = 0;
+        opage.classList.add('on');
+        try { opage.focus({ preventScroll: true }); } catch (_) {}
+        setTimeout(() => open(false), 350);               // the sidebar tucks away underneath
+      };
+      if (opOpen) {                                         // a page is already open: fade it out, then bring in the one picked
+        if (opage.dataset.pg === li.dataset.pg && opTitle.textContent === li.querySelector('b').textContent) { open(false); return; }
+        opSwitching = true;
+        stopAll();
+        document.body.classList.remove('op-open');
+        opage.classList.remove('on');
+        setTimeout(() => { resetVid(); opage.scrollTop = 0; fill(); opSwitching = false; }, 560);
+        return;
+      }
+      opOpen = true;
+      fill();
+    });
+  });
+  const closeOp = () => { if (!opOpen || opSwitching) return; opOpen = false; document.body.classList.remove('op-open'); opage.classList.remove('on'); opage.setAttribute('aria-hidden', 'true'); stopAll(); setTimeout(() => { if (!opOpen) { opage.scrollTop = 0; resetVid(); } }, 800); };
+  // picking anything in the sidebar leaves the track page
+  items.forEach(el => el.addEventListener('click', () => { if (opOpen && openFlag && moved <= 6) closeOp(); }));
+  // nothing underneath may react while it is open (the home collage listens on the window)
+  ['wheel', 'touchmove'].forEach(ev => opage.addEventListener(ev, e => e.stopPropagation(), { passive: true }));      // it scrolls by itself; the collage must not hear it
+  addEventListener('keydown', e => {
+    if (!opOpen) return;
+    e.stopImmediatePropagation();
+    if (e.key === 'Escape') closeOp();
+  }, true);
+
+
+  /* ---------- Freek Vonk page: the photos on the left change every 5 seconds ---------- */
+  (() => {
+    const ph = document.getElementById('vkPh'); if (!ph) return;
+    const pics = [...ph.querySelectorAll('img')]; let k = 0, timer = null;
+    const show = n => { pics[k].classList.remove('cur'); k = n; pics[k].classList.add('cur'); };
+    const start = () => { if (timer || reduce0) return; pics.forEach(p => { p.loading = 'eager'; }); timer = setInterval(() => show((k + 1) % pics.length), 5000); };
+    const stop = () => { clearInterval(timer); timer = null; };
+    const reduce0 = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    new MutationObserver(() => {
+      if (opage.classList.contains('on') && opage.dataset.pg === 'vonk') start();
+      else { stop(); setTimeout(() => { if (!opage.classList.contains('on')) show(0); }, 900); }
+    }).observe(opage, { attributes: true, attributeFilter: ['class'] });
+  })();
+
+  const igEmbed = (v, ph, url, title) => {
+    // Instagram's embed only works on the real domain; the artifact viewer blocks it, so it keeps the link card there.
+    const live = /(^|\.)rbncreates\.com$/i.test(location.hostname);
+    v.hidden = true;
+    if (live && !v.parentNode.querySelector('iframe')) {
+      const ifr = document.createElement('iframe');
+      ifr.src = url; ifr.title = title; ifr.allowFullscreen = true; ifr.scrolling = 'no';
+      ifr.setAttribute('frameborder', '0'); ifr.referrerPolicy = 'strict-origin-when-cross-origin';
+      ifr.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0;background:#000';
+      v.parentNode.appendChild(ifr); ph.hidden = true;
+    } else if (!live) ph.hidden = false;
+  };
+  (() => {
+    const v = document.getElementById('polVideo'), ph = document.getElementById('polPh');
+    if (!v || !ph) return;
+    v.addEventListener('loadedmetadata', () => { v.hidden = false; ph.hidden = true; });
+    v.querySelector('source').addEventListener('error', () => igEmbed(v, ph, 'https://www.instagram.com/p/DY15yE4ihfC/embed/', 'Polaris on Instagram'));
+    new MutationObserver(() => { if (!opage.classList.contains('on')) v.pause(); }).observe(opage, { attributes: true, attributeFilter: ['class'] });
+  })();
+  (() => {
+    const a = document.getElementById('hstPlay'); if (!a) return;
+    const ph = a.parentNode;
+    a.addEventListener('click', e => {
+      // Instagram's embed only works on the real domain; elsewhere the link opens Instagram.
+      if (!/(^|\.)rbncreates\.com$/i.test(location.hostname)) return;
+      e.preventDefault();
+      if (ph.querySelector('iframe')) return;
+      const ifr = document.createElement('iframe');
+      ifr.src = 'https://www.instagram.com/reel/DgFu01ki3Qx/embed/'; ifr.title = 'Hollywood Scoring Tools on Instagram';
+      ifr.allowFullscreen = true; ifr.scrolling = 'no'; ifr.setAttribute('frameborder', '0'); ifr.referrerPolicy = 'strict-origin-when-cross-origin';
+      ph.appendChild(ifr); ph.classList.add('playing');
+    });
+    new MutationObserver(() => { if (!opage.classList.contains('on')) { const f = ph.querySelector('iframe'); if (f) f.remove(); ph.classList.remove('playing'); } }).observe(opage, { attributes: true, attributeFilter: ['class'] });
+  })();
+  /* ---------- Ronroco page: big line runs the full width ---------- */
+  (() => {
+    const h = document.getElementById('ronBig'); if (!h) return;
+    const fit = () => {
+      if (!h.offsetParent) return;
+      const cs = getComputedStyle(h), avail = h.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      h.style.fontSize = '100px';
+      const r = document.createRange(); r.selectNodeContents(h);
+      const w = r.getBoundingClientRect().width;
+      if (w > 0) h.style.fontSize = (100 * avail / w) + 'px';
+      const row = document.getElementById('ronRow'), r2 = document.createRange(); r2.selectNodeContents(h); const w2 = r2.getBoundingClientRect().width; if (row && w2 > 0) row.style.setProperty('--cw', w2 + 'px');
+    };
+    new MutationObserver(() => { if (opage.classList.contains('on') && opage.dataset.pg === 'ronroco') { fit(); setTimeout(fit, 400); } })
+      .observe(opage, { attributes: true, attributeFilter: ['class'] });
+    addEventListener('resize', fit);
+  })();
+  (() => {
+    const v = document.getElementById('ronVideo'), ph = document.getElementById('ronPh'); if (!v) return;
+    v.querySelector('source').addEventListener('error', () => igEmbed(v, ph, 'https://www.instagram.com/reel/DXwjUQvCjzm/embed/', 'Ronroco on Instagram'));
+    v.addEventListener('loadedmetadata', () => { v.hidden = false; ph.hidden = true; });
+    new MutationObserver(() => { if (!opage.classList.contains('on')) v.pause(); }).observe(opage, { attributes: true, attributeFilter: ['class'] });
+  })();
+  /* ---------- Polaris page: the big line is sized to run the full width, like Cells ---------- */
+  (() => {
+    const h = document.getElementById('polBig'); if (!h) return;
+    const fit = () => {
+      if (!h.offsetParent) return;
+      const cs = getComputedStyle(h), avail = h.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      h.style.fontSize = '100px';
+      const r = document.createRange(); r.selectNodeContents(h);
+      const w = r.getBoundingClientRect().width;
+      if (w > 0) h.style.fontSize = (100 * avail / w) + 'px';
+      const row = document.querySelector('.polrow');
+      if (row) { const r2 = document.createRange(); r2.selectNodeContents(h); const w2 = r2.getBoundingClientRect().width; if (w2 > 0) row.style.setProperty('--cw', w2 + 'px'); }
+    };
+    new MutationObserver(() => { if (opage.classList.contains('on') && opage.dataset.pg === 'polaris') { fit(); setTimeout(fit, 400); } })
+      .observe(opage, { attributes: true, attributeFilter: ['class'] });
+    addEventListener('resize', fit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  })();
+
+  /* ---------- Cells page: the big line is sized to run the full width of the page ---------- */
+  (() => {
+    const h = document.getElementById('cellsBig'); if (!h) return;
+    const fit = () => {
+      if (!h.offsetParent) return;
+      const cs = getComputedStyle(h), avail = h.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      h.style.fontSize = '100px';
+      const r = document.createRange(); r.selectNodeContents(h);
+      const w = r.getBoundingClientRect().width;
+      if (w > 0) h.style.fontSize = (100 * avail / w) + 'px';
+      const row = document.querySelector('.cellsrow');
+      if (row) { const r2 = document.createRange(); r2.selectNodeContents(h); const w2 = r2.getBoundingClientRect().width; if (w2 > 0) row.style.setProperty('--cw', w2 + 'px'); }
+    };
+    new MutationObserver(() => { if (opage.classList.contains('on') && opage.dataset.pg === 'cells') { fit(); setTimeout(fit, 400); } })
+      .observe(opage, { attributes: true, attributeFilter: ['class'] });
+    addEventListener('resize', fit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  })();
+
+  /* ---------- the film (loads only when played) and the three audio players ---------- */
+  const vids = [...document.querySelectorAll('.opage .vid')];
+  vids.forEach(vid => {
+    vid._html = vid.innerHTML;
+    vid.addEventListener('click', () => {
+      if (vid.querySelector('iframe')) return;
+      const f = document.createElement('iframe');
+      f.src = vid.dataset.embed;
+      f.referrerPolicy = 'strict-origin-when-cross-origin'; f.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media'; f.allowFullscreen = true; f.title = 'The film';
+      vid.innerHTML = ''; vid.appendChild(f); vid.style.cursor = 'default';
+    });
+  });
+  const resetVid = () => vids.forEach(v => { v.innerHTML = v._html; v.style.cursor = ''; });
+  const aps = [...document.querySelectorAll('.ap')];
+  (() => {
+    const v = document.getElementById('cvVideo'), f = document.getElementById('cvFall');
+    if (!v || !f) return;
+    const src = v.querySelector('source');
+    v.addEventListener('loadedmetadata', () => { v.hidden = false; f.hidden = true; });
+    src.addEventListener('error', () => {
+      v.hidden = true;
+      // Instagram's embed only works on the real domain; the artifact viewer blocks it, so it keeps the link card there.
+      const live = /(^|\.)rbncreates\.com$/i.test(location.hostname);
+      if (live && !document.getElementById('cvIg')) {
+        const ifr = document.createElement('iframe');
+        ifr.id = 'cvIg'; ifr.src = 'https://www.instagram.com/reel/DDW_52MN_Ad/embed/';
+        ifr.title = 'Ólafur Arnalds Cells on Instagram'; ifr.allowFullscreen = true; ifr.scrolling = 'no';
+        ifr.setAttribute('frameborder', '0'); ifr.referrerPolicy = 'strict-origin-when-cross-origin';
+        ifr.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0;background:#11181b';
+        v.parentNode.appendChild(ifr); f.hidden = true;
+      } else if (!live) f.hidden = false;
+    });
+    new MutationObserver(() => { if (!opage.classList.contains('on')) v.pause(); }).observe(opage, { attributes: true, attributeFilter: ['class'] });
+  })();
+  const stopAll = () => aps.forEach(a => a.stopAudio && a.stopAudio());
+  aps.forEach(ap => {
+    const btn = ap.querySelector('.ap-b'), bar = ap.querySelector('.ap-t'), fill = bar.querySelector('i');
+    let au = null;
+    const audio = () => {
+      if (!au && ap.dataset.src) {
+        au = new Audio(ap.dataset.src); au.preload = 'metadata';
+        au.addEventListener('timeupdate', () => { fill.style.width = (au.duration ? au.currentTime / au.duration * 100 : 0) + '%'; });
+        au.addEventListener('ended', () => { ap.classList.remove('playing'); fill.style.width = '0'; au.currentTime = 0; });
+      }
+      return au;
+    };
+    ap.stopAudio = () => { if (au) au.pause(); ap.classList.remove('playing'); };
+    btn.addEventListener('click', () => {
+      const a = audio(); if (!a) return;                    // no file yet: nothing to play
+      if (a.paused) { aps.forEach(o => o !== ap && o.stopAudio()); a.play(); ap.classList.add('playing'); }
+      else ap.stopAudio();
+    });
+    const seek = e => {
+      const a = audio(); const r = bar.getBoundingClientRect();
+      const f = Math.min(Math.max((e.clientX - r.left) / r.width, 0), 1);
+      fill.style.width = f * 100 + '%';
+      if (a && a.duration) a.currentTime = f * a.duration;
+    };
+    let down = false;
+    bar.addEventListener('pointerdown', e => { down = true; bar.setPointerCapture(e.pointerId); seek(e); });
+    bar.addEventListener('pointermove', e => { if (down) seek(e); });
+    bar.addEventListener('pointerup', () => { down = false; });
+    bar.addEventListener('pointercancel', () => { down = false; });
+  });
+
+
+  // reveal the stills as they scroll into view (the page itself is the scroller)
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const rvs = [...document.querySelectorAll('.opage .rv')];
+  if ('IntersectionObserver' in window && !reduce) {
+    const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { root: opage, threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    rvs.forEach(el => io.observe(el));
+  } else rvs.forEach(el => el.classList.add('in'));
+
+  // the note is centred on the top list item
+  function alignHint(k) {
+    const li = listEls[k].querySelector('li:not(.ov)'), h = hintEls[k]; if (!li) return;
+    const r = li.getBoundingClientRect();
+    h.style.top = Math.round(r.top + r.height / 2 - h.offsetHeight / 2) + 'px';
+  }
+  addEventListener('resize', () => Object.keys(listEls).forEach(alignHint));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => Object.keys(listEls).forEach(alignHint));
+  Object.keys(listEls).forEach(alignHint);
+
+  // cinematic push-in + chromatic split, all riding one smooth value so entering and leaving mirror each other
+  const stageEl = document.querySelector('.stage'), mainEl = document.querySelector('main');
+  const veilEls = [...document.querySelectorAll('.veil')], opageEl = document.getElementById('opage');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function fx() {
+    const v = Math.min(Math.max(vz, 0), 1);
+    veilEls.forEach(el => { el.style.opacity = v; });
+    if (calm) return;
+    if (v < 0.002) { stageEl.style.transform = mainEl.style.transform = opageEl.style.transform = ''; return; }
+    stageEl.style.transform = `scale(${1 + 0.3 * v})`;
+    mainEl.style.transform = `scale(${1 + 0.14 * v})`;
+    opageEl.style.transform = `scale(${1 + 0.14 * v})`;
+  }
+
+  function render() {
+    if (phone()) { const want = Math.min(118, Math.round(innerHeight * 0.145)); rowS = rowS ? rowS + (want - rowS) * 0.14 : want; if (Math.abs(want - rowS) < 0.4) rowS = want; document.body.style.setProperty('--row', rowS.toFixed(1) + 'px'); } else if (rowS) { rowS = 0; document.body.style.removeProperty('--row'); }
+    const R = row(), big = parseFloat(getComputedStyle(items[0]).fontSize) || 56;
+    const small = (phone() ? 17 : 16) / big;          // collapsed size = the small title
+    const e = ease(o);
+    items.forEach((el, i) => {
+      const d = wrapOff(i - pos), a = Math.abs(d);
+      const k = Math.min(a, 1);                         // 0 at the chosen item, 1 once a full step away
+      const q = ease(lq), sh = lerp(1, 0.8, q);          // while a list is showing the wheel tucks a little to the left
+      const y = d * R * lerp(0.45, 0.64, e) * lerp(1, 0.9, q);
+      const x = (1 - k) * 12 * e;                       // the chosen one nudges right
+      const open_sc = 1 - k * 0.3 - Math.min(Math.max(a - 1, 0), 1) * 0.08;   // chosen is biggest, shrinks smoothly as it moves away
+      const sc = lerp(small, open_sc, e) * sh;
+      const op_open = a < 1 ? 1 - a * 0.45 : Math.max(0, 0.55 - (a - 1) * 0.45);
+      const vis = phone() ? Math.max(0, 1 - a * 2) * (1 - e) + (a < 0.5 ? e : ease(Math.min(Math.max((e - 0.6) / 0.4, 0), 1)))   // phones: the chosen title glides to the middle first, then the others appear around it
+                                 : e + (1 - e) * Math.max(0, 1 - a * 2);   // closed: only the chosen one shows
+      el.style.transform = phone() ? `translate3d(${(-q * innerWidth * 1.15).toFixed(1)}px, ${y}px, 0) scale(${sc})` : `translate3d(${x * sh - 14 * q}px, ${y}px, 0) scale(${sc})`;
+      el.style.transformOrigin = phone() ? 'center center' : 'left center';
+      el.style.opacity = op_open * vis * (i === 2 ? .32 : 1);
+      el.style.pointerEvents = (i === 2 || a > 2.2 || (o < 0.5 && a > 0.5)) ? 'none' : 'auto';
+    });
+    const sel = ((Math.round(pos) % N) + N) % N;       // the item the wheel is resting on
+    if (phone() && Math.round(target) !== 1) musOpen = false;   // judged on where the wheel is heading, so a tap that is still gliding onto Music keeps it
+    Object.keys(listEls).forEach(k => { const on = phone() ? (musOpen && sel === 1 && +k === 1 && o > 0.6) : (o > 0.6 && sel === +k); if (on && !listEls[k].classList.contains('on')) alignHint(k); listEls[k].classList.toggle('on', on); hintEls[k].classList.toggle('on', on); });
+    document.body.classList.toggle('mus-list', phone() && musOpen && sel === 1 && o > 0.6);
+    fx();
+    lqT = (phone() ? (musOpen && sel === 1 && o > 0.6) : (o > 0.6 && (sel === 1 || sel === 2) && !mobile() && matchMedia('(min-width:861px)').matches)) ? 1 : 0;
+  }
+
+
+  /* music: the line is written out by hand, word by word, over ~5s, with small breaths between phrases */
+  const musWrite = (() => {
+    const h = document.querySelector('#mus .mttl'); if (!h) return () => {};
+    const groups = [['When', 'words'], ['can’t', 'express', 'a'], ['certain', 'feeling,'], ['sound', 'continues.']];
+    h.setAttribute('aria-label', groups.map(g => g.join(' ')).join(' '));
+    h.innerHTML = groups.map(g => g.map(w => `<span class="w" aria-hidden="true">${w}</span>`).join(' ')).join(' ');
+    const ws = [...h.querySelectorAll('.w')], TOTAL = 3, PAUSE = 0.25;
+    const letters = groups.flat().reduce((n, w) => n + w.length, 0), per = (TOTAL - PAUSE * (groups.length - 1)) / letters;
+    return () => {
+      h.classList.remove('go');
+      let t = 0.2, k = 0;
+      groups.forEach((g, gi) => { g.forEach(w => { const d = w.length * per; ws[k].style.setProperty('--t', t.toFixed(2) + 's'); ws[k].style.setProperty('--d', d.toFixed(2) + 's'); t += d; k++; }); t += PAUSE; });
+      void h.offsetWidth; requestAnimationFrame(() => h.classList.add('go'));
+    };
+  })();
+
+  /* music: scrolling the page below the film */
+  (() => {
+    const m = document.getElementById('mus'); if (!m) return;
+    const band = m.querySelector('.mfav');
+    m.addEventListener('scroll', () => document.body.classList.toggle('mus-light', m.scrollTop > innerHeight * 0.62 && (!band || band.getBoundingClientRect().top > innerHeight * 0.5)), { passive: true });
+    const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in2'); io.unobserve(e.target); } }), { root: m, threshold: .12, rootMargin: '0px 0px -6% 0px' }) : null;
+    m.querySelectorAll('.rv').forEach((el, i) => { if (io) io.observe(el); else el.classList.add('in2'); });
+    { const pw = [...m.querySelectorAll('.pw')], pd = [...m.querySelectorAll('.pd > span')]; let cur = 0, touched = false;
+      const go = k => { cur = k; pw.forEach((e, n) => e.classList.toggle('on', n === k)); pd.forEach((e, n) => e.classList.toggle('on', n === k)); };
+      pw.forEach((b, n) => { b.addEventListener('mouseenter', e => { touched = true; go(n); window.__musFx && window.__musFx(n, e); }); b.addEventListener('click', e => { touched = true; go(n); window.__musFx && window.__musFx(n, e); }); });
+      setInterval(() => { if (touched || !document.body.classList.contains('on-music')) return; const r = m.querySelector('.proc').getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) go((cur + 1) % pw.length); }, 3800); }
+    { const phs = [...m.querySelectorAll('.mph .ph')]; let tk = false;
+      const par = () => { tk = false; const mid = innerHeight / 2; phs.forEach(p => { const r = p.getBoundingClientRect(), py = parseFloat(p.style.getPropertyValue('--py')) || 0; const c = r.top - py + r.height / 2; p.style.setProperty('--py', ((c - mid) * (parseFloat(p.dataset.s) || 0)).toFixed(1) + 'px'); }); };
+      m.addEventListener('scroll', () => { if (!tk) { tk = true; requestAnimationFrame(par); } }, { passive: true }); addEventListener('resize', par);
+      const io2 = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in2'); io2.unobserve(e.target); } }), { root: m, threshold: .15 }) : null;
+      phs.forEach(p => { if (io2) io2.observe(p); else p.classList.add('in2'); }); }
+    m.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => { const li = document.querySelector('.list li.has-page[data-pg="' + b.dataset.open + '"]'); if (li) li.click(); }));
+  })();
+  /* music: the word after "Hey," cycles listen / feel / imagine / remember, 3.5s each */
+  (() => { const rws = [...document.querySelectorAll('#mus .hand .rw')]; if (!rws.length) return; let k = 0;
+    const fitRw = () => rws.forEach(rw => { const w = rw.querySelectorAll('.w')[k]; if (w) rw.style.width = w.offsetWidth + 'px'; });   // both words (heading + process line) change together
+    fitRw(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitRw); addEventListener('resize', fitRw);
+    setInterval(() => { rws.forEach(rw => { const ws = rw.querySelectorAll('.w'); ws.forEach((w, n) => w.classList.toggle('on', n === (k + 1) % ws.length)); }); k = (k + 1) % 4; fitRw(); }, 3500); })();
+  /* music: what the four process words do when you touch them */
+  (() => {
+    const sec = document.querySelector('#mus .msec'); if (!sec) return;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, NS = 'http://www.w3.org/2000/svg';
+    const split = root => { const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), nodes = []; while (tw.nextNode()) nodes.push(tw.currentNode);
+      nodes.forEach(n => { if (!n.nodeValue.trim() || (n.parentNode.closest && n.parentNode.closest('.cwt,.cwu'))) return; const f = document.createDocumentFragment();
+        n.nodeValue.split(/(\s+)/).forEach(p => { if (!p) return; if (/^\s+$/.test(p)) { f.appendChild(document.createTextNode(' ')); return; }
+          const w = document.createElement('span'); w.className = 'wd'; [...p].forEach(c => { const s = document.createElement('span'); s.className = 'ch'; s.textContent = c; w.appendChild(s); }); f.appendChild(w); });
+        n.parentNode.replaceChild(f, n); }); };
+    sec.querySelectorAll('.txt p:not(.hand), .pl, .pd > span').forEach(split);
+    const live = (sel) => [...sec.querySelectorAll(sel)].filter(c => { const p = c.closest('.pd > span'); return !p || p.classList.contains('on'); });
+    let raf = 0, timers = [], sk = null, lastT = 0, lastN = -1;
+    const later = (f, ms) => timers.push(setTimeout(f, ms));
+    const stop = () => { cancelAnimationFrame(raf); timers.forEach(clearTimeout); timers = [];
+      sec.querySelectorAll('.ch').forEach(c => { c.style.transition = ''; c.style.transform = ''; });
+      sec.querySelectorAll('.pw').forEach(b => b.classList.remove('cutting', 'cut2'));
+    };
+
+    // listen: one ripple, born at the cursor, visible only as the letters it passes through (a push out, then a pull back)
+    const ripple = e => { const ox = e.clientX, oy = e.clientY; if (ox == null) return;
+      const cs = live('.ch').map(c => { const r = c.getBoundingClientRect(), fs = parseFloat(getComputedStyle(c).fontSize) || 17; return { c, x: r.left + r.width / 2, y: r.top + r.height / 2, a: Math.min(12, Math.max(4.5, fs * .27)) }; }).filter(o => o.y > -120 && o.y < innerHeight + 120);
+      cs.forEach(o => { const dx = o.x - ox, dy = o.y - oy, d = Math.hypot(dx, dy) || 1; o.d = d; o.ux = dx / d; o.uy = dy / d; });
+      const V = 700, W = 105, T = 2.5, t0 = performance.now();
+      const tick = now => { const t = (now - t0) / 1000;
+        if (t > T) { cs.forEach(o => { o.c.style.transform = ''; }); return; }
+        const R = V * t, at = Math.min(1, t / .5), life = Math.pow(1 - t / T, 1.5) * at * at * (3 - 2 * at);   // eases in over the first half second, so it swells rather than snaps
+        cs.forEach(o => { const x = (o.d - R) / W, k = o.a * -x * Math.exp(-x * x) * 2.3 * life / (1 + o.d / 800); o.c.style.transform = `translate3d(${(o.ux * k).toFixed(2)}px,${(o.uy * k).toFixed(2)}px,0)`; });
+        raf = requestAnimationFrame(tick); };
+      raf = requestAnimationFrame(tick); };
+
+    // cut: the word splits in half, the halves slide apart for a few seconds, then close again
+    const cut = btn => { btn.classList.add('cutting'); later(() => btn.classList.add('cut2'), 120);
+      later(() => btn.classList.remove('cut2'), 3500); later(() => btn.classList.remove('cutting'), 4300); };
+
+    window.__musFx = (n, e) => { if (reduce) return; const now = performance.now(); if (n === lastN && now - lastT < 700) return; lastT = now; lastN = n; stop();
+      if (n === 0) ripple(e); else if (n === 3) cut(sec.querySelector('.pw[data-i="3"]')); };
+  })();
+  const pages = [...document.querySelectorAll('.page')];
+  function showPage(i) {
+    if (i === 2) return;   // Projects is not open yet: nothing can send you there
+    cur = i; if (!openFlag) target = Math.round(target + wrapOff(i - target));   // the sidebar title always names the page you are on, also when a link in a page sent you here
+    pages.forEach((p, k) => p.classList.toggle('on', k === i));
+    document.body.classList.toggle('not-home', i !== 0);
+    document.body.classList.toggle('on-about', i === 3);
+    { const was = document.body.classList.contains('on-music'); document.body.classList.toggle('on-music', i === 1); if (i === 1 && !was) { const mm = document.getElementById('mus'); if (mm) mm.scrollTop = 0; document.body.classList.remove('mus-light'); musWrite(); } }
+    { const mv = document.querySelector('#mus video'); if (mv) { if (i === 1) { if (mv.preload === 'none') { mv.preload = 'auto'; mv.load(); } const pr = mv.play(); if (pr && pr.catch) pr.catch(() => {}); } else mv.pause(); } }
+    document.title = (i ? items[i].textContent + ' — ' : '') + 'rbncreates';
+  }
+
+  function open(v) {
+    if (v === openFlag) return;
+    openFlag = v;
+    side.classList.toggle('open', v); document.body.classList.toggle('menu-open', v);
+    if (!v) { musOpen = false; target = Math.round(target + wrapOff(cur - target)); }   // back to the page you are on
+  }
+
+  // hover opens it; leaving closes it
+  // only the words themselves count as "the sidebar": drifting off them toward the page closes it (after a beat, so a stray gap doesn't flicker it)
+  let closeT = 0, holdUntil = 0;
+  const scheduleClose = () => {
+    clearTimeout(closeT);
+    closeT = setTimeout(() => {
+      if (dragging) return;
+      if (performance.now() < holdUntil) { scheduleClose(); return; }     // you are scrolling the wheel from the list: stay open
+      open(false);
+    }, 320);
+  };
+  side.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !phone()) { clearTimeout(closeT); open(true); } });
+  // on desktop the sidebar stays open until the x (or Escape / picking a page): drifting off the words does nothing
+  // keyboard
+  side.addEventListener('focus', () => { if (!phone()) open(true); });   // on phones a tap focuses it too, which would open and then immediately select
+  // the right-hand list and the x belong to the menu too: hovering them keeps it open
+  const listsEl = document.querySelector('.lists'), closeBtn = document.getElementById('closeBtn');
+  [listsEl, closeBtn].forEach(el => {
+    el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !phone()) clearTimeout(closeT); });
+  });
+  closeBtn.addEventListener('click', () => open(false));
+  document.addEventListener('pointerdown', e => { if (phone() && openFlag && !side.contains(e.target) && !e.target.closest('.lists, .closebtn, .mgrip, .mtop')) open(false); });
+  addEventListener('keydown', e => {
+    if (e.key === 'Escape') open(false);
+    if (!openFlag) return;
+    if (e.key === 'ArrowDown') { target = Math.round(target) + 1; e.preventDefault(); }
+    if (e.key === 'ArrowUp')   { target = Math.round(target) - 1; e.preventDefault(); }
+  });
+
+  // rotate with the scroll wheel (it settles on the nearest item)
+  const onWheel = e => {
+    e.preventDefault();
+    if (e.currentTarget !== side) holdUntil = performance.now() + 1500;
+    target += (e.deltaY + e.deltaX) / 220;
+    clearTimeout(snapT); snapT = setTimeout(() => { target = Math.round(target); }, 140);
+  };
+  side.addEventListener('wheel', onWheel, { passive: false });
+  document.querySelector('.lists').addEventListener('wheel', onWheel, { passive: false });
+
+  // drag to rotate
+  let startY = 0, startTarget = 0, moved = 0, pid = 0, captured = false;
+  wheel.addEventListener('pointerdown', e => {
+    dragging = true; moved = 0; startY = e.clientY; startTarget = target; wheel.classList.add('drag');
+    pid = e.pointerId; captured = false;
+  });
+  wheel.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    moved = Math.max(moved, Math.abs(e.clientY - startY));
+    if (!captured && moved > 6) { captured = true; try { wheel.setPointerCapture(pid); } catch (_) {} }   // only capture once it is a real drag, so taps still click
+    target = startTarget - (e.clientY - startY) / (row() * 1.18);
+  });
+  const endDrag = () => { if (!dragging) return; dragging = false; wheel.classList.remove('drag'); target = Math.round(target); };
+  wheel.addEventListener('pointerup', endDrag);
+  wheel.addEventListener('pointercancel', endDrag);
+
+  // click an item: bring it to the centre; click the centred one to "go" there (closes for now)
+  items.forEach((el, i) => el.addEventListener('click', () => {
+    if (moved > 6) return;
+    if (!openFlag) { open(true); return; }                 // touch: tap the small title to open
+    if (phone() && i === 1) { if (musOpen && Math.round(target) === 1) musOpen = false; else { target = Math.round(target + wrapOff(1 - target)); musOpen = true; } return; }   // phones: tap Music to slide the wheel left and open its list; tap again to close it
+    cur = i; showPage(i); open(false); return;
+  }));
+
+
+  /* ---------- phones: the "Menu" label opens the wheel; tapping Music rests the wheel on it so its list unfolds underneath, tapping it again opens the overview ---------- */
+  /* phones: the small bracket on the left (or a swipe to the right) brings the wheel back from Music's list */
+  document.getElementById('mgrip').addEventListener('click', () => { musOpen = false; });
+  document.getElementById('mtop').addEventListener('click', () => { if (phone() && !openFlag) open(true); });   // the whole top strip opens the menu, not just the tiny title
+  { let sx = 0, sy = 0, tracking = false;
+    document.addEventListener('pointerdown', e => { tracking = phone() && musOpen; sx = e.clientX; sy = e.clientY; });
+    document.addEventListener('pointerup', e => { if (tracking && musOpen && e.clientX - sx > 56 && Math.abs(e.clientY - sy) < (e.clientX - sx) * 0.8) musOpen = false; tracking = false; });
+    document.addEventListener('touchstart', e => { const t = e.touches[0]; if (t) { sx = t.clientX; sy = t.clientY; tracking = phone() && musOpen; } }, { passive: true });
+    document.addEventListener('touchend', e => { const t = e.changedTouches[0]; if (tracking && t && musOpen && t.clientX - sx > 56 && Math.abs(t.clientY - sy) < (t.clientX - sx) * 0.8) musOpen = false; tracking = false; }, { passive: true }); }
+
+  let last = performance.now();
+  function tick(now) {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    // critically damped follow, so it glides and settles
+    const k = 1 - Math.pow(0.0005, dt);
+    pos += (target - pos) * k;
+    o += ((openFlag ? 1 : 0) - o) * (1 - Math.pow(0.0004, dt));
+    if (Math.abs((openFlag ? 1 : 0) - o) < 0.001) o = openFlag ? 1 : 0;
+    if (Math.abs(target - pos) < 0.0005) pos = target;
+    vz += (o - vz) * (1 - Math.pow(0.00008, dt)); if (Math.abs(o - vz) < 0.0005) vz = o;   // second, slower follow: gentle start and landing
+    lq += (lqT - lq) * (1 - Math.pow(0.004, dt)); if (Math.abs(lqT - lq) < 0.001) lq = lqT;
+    render();
+    requestAnimationFrame(tick);
+  }
+  render(); requestAnimationFrame(tick);
+
+  /* ---------- rotating word ---------- */
+  const rot = document.getElementById('rot');
+  const words = [...rot.querySelectorAll('.w')];
+  let i = 0;
+
+  let fitT = 0;
+  function fit(soft) {
+    clearTimeout(fitT);
+    const w = words[i].offsetWidth, cur = parseFloat(rot.style.width) || 0;
+    if (!soft || w >= cur) { rot.style.transition = 'none'; rot.style.width = w + 'px'; }   // wider: open up first so the new word never lands on the full stop
+    else fitT = setTimeout(() => { rot.style.transition = ''; rot.style.width = w + 'px'; }, 420);   // narrower: wait until the old word has faded
+  }
+  fit();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fit());
+  addEventListener('resize', () => fit());
+
+  setInterval(() => {
+    words[i].classList.remove('on');
+    i = (i + 1) % words.length;
+    words[i].classList.add('on');
+    fit(true);
+  }, 3000);
+  /* about: photos may cross the text; the text turns white wherever a photo is under it */
+  (() => {
+    const stage = document.querySelector('.abstage'), src = document.querySelector('.page[data-page="3"] .about');
+    if (!stage || !src) return;
+    const photos = [...stage.querySelectorAll('.abph')];
+    const clips = photos.map(p => { const c = document.createElement('div'); c.className = 'abclip'; const cl = src.cloneNode(true); cl.setAttribute('aria-hidden', 'true'); cl.querySelectorAll('a').forEach(a => a.removeAttribute('href')); c.appendChild(cl); p.appendChild(c); return { p, c, cl, key: '' }; });
+    const srcW = [...src.querySelectorAll('.hi .w')];
+    const tick = () => {
+      if (document.body.classList.contains('on-about')) {
+        const r = src.getBoundingClientRect(), st = src.scrollTop;
+        clips.forEach(o => {
+          const pr = o.p.getBoundingClientRect();
+          const hit = pr.right > r.left && pr.left < r.right && pr.bottom > r.top && pr.top < r.bottom;
+          o.c.style.display = hit ? '' : 'none'; if (!hit) return;
+          const k = [pr.left, pr.top, r.left, r.top, r.width, r.height, st].map(v => v.toFixed(1)).join();
+          if (k !== o.key) { o.key = k; o.c.style.left = (r.left - pr.left) + 'px'; o.c.style.top = (r.top - pr.top) + 'px'; o.c.style.width = r.width + 'px'; o.c.style.height = r.height + 'px'; o.cl.style.width = r.width + 'px'; o.cl.style.transform = 'translateY(' + (-st) + 'px)'; }
+          const w = o.cl.querySelectorAll('.hi .w'); srcW.forEach((x, i) => { if (w[i] && w[i].className !== x.className) w[i].className = x.className; });
+        });
+      }
+      requestAnimationFrame(tick);
+    };
+    tick();
+  })();
+  /* about greeting */
+  (() => { const ws = [...document.querySelectorAll('.page[data-page="3"] .about .hi .w')]; let k = 0;
+    setInterval(() => { if (!ws[0].offsetParent) return; ws[k].classList.remove('on'); k = (k + 1) % ws.length; ws[k].classList.add('on'); }, 2600); })();
+  /* about page: links that open a track page or the project list */
+  document.querySelectorAll('.about .alink[data-open]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    const li = document.querySelector('.list li.has-page[data-pg="' + a.dataset.open + '"]'); if (li) li.click();
+  }));
+  document.querySelectorAll('.about .alink[data-guide]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); }));   // Projects is closed for now
+})();
+
+  /* ---------- collage: 7 random photos out of 33; scroll (or tap "shuffle") flips every frame to a new photo ---------- */
+  // focus = vertical focal point (%) so portrait shots crop around the subject
+  const focus = { 20:55, 21:60, 22:55, 23:52, 24:50, 25:50, 26:57, 27:55, 28:45, 29:55, 30:55, 31:45, 32:45, 33:40, 34:50, 35:55, 36:45 };
+  const all = Array.from({ length: 36 }, (_, k) => k + 1).filter(n => n !== 7 && n !== 32 && n !== 6).map(n => ({ src: 'img/p' + String(n).padStart(2, '0') + '.jpg', y: focus[n] || 35 }));
+  const shuf = a => { for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
+  let deck = shuf(all.slice());
+  const shown = new Set();
+  function nextPhoto() {
+    for (let i = 0; i < 200; i++) {
+      if (!deck.length) deck = shuf(all.slice());
+      const p = deck.pop(); if (!shown.has(p.src)) return p;      // never one that is on screen right now
+    }
+    return all[0];
+  }
+  const paint = (face, ph) => { face.style.backgroundImage = 'url(' + ph.src + ')'; face.style.backgroundPosition = '50% ' + ph.y + '%'; };
+  const take = () => { const p = nextPhoto(); const im = new Image(); im.src = p.src; return p; };
+  // every frame remembers the photos it has shown (seq) so scrolling back flips to the previous one
+  const frames = [...document.querySelectorAll('.stage .ph')].map(el => {
+    const fl = document.createElement('div'); fl.className = 'fl';
+    const f = document.createElement('div'); f.className = 'face';
+    const bk = document.createElement('div'); bk.className = 'face b';
+    fl.append(f, bk); el.append(fl);
+    const ph = take(); paint(f, ph); shown.add(ph.src);
+    return { fl, faces: [f, bk], seq: { 0: ph }, pos: 0, angle: 0, target: 0, rate: 0.07 + Math.random() * 0.08, mix: 0.85 + Math.random() * 0.3 };
+  });
+  const faceFor = k => ((k % 2) + 2) % 2;
+  const isHome = () => !document.body.classList.contains('not-home');
+  // scroll-driven, but ONE flip per scroll gesture, down = forward to a new photo, up = back to the previous one.
+  // The cards turn as far and as fast as you scroll, capped at a single half-turn, then settle. A new flip starts once the scroll
+  // has paused, or as soon as you scroll again harder / the other way (so trackpad momentum never blocks you).
+  let settleT = 0, inGesture = false, gStart = 0, lastD = 0, dir = 1;
+  function endGesture() {
+    clearTimeout(settleT);
+    if (inGesture) frames.forEach(fr => {
+      if (fr.locked) return;
+      if (Math.abs(fr.target - fr.base * 180) > 1) {
+        fr.target = (fr.base + dir) * 180;
+        shown.delete(fr.seq[fr.pos].src); fr.pos = fr.base + dir; shown.add(fr.seq[fr.pos].src);
+      }
+    });
+    inGesture = false;
+  }
+  function begin(d) {
+    if (frames.some(fr => Math.abs(fr.angle - fr.target) > 60)) return false;     // still arriving from the last flip: wait a beat
+    dir = d > 0 ? 1 : -1; gStart = performance.now();
+    frames.forEach(fr => {
+      fr.base = Math.round(fr.target / 180);
+      const n = fr.base + dir;
+      fr.locked = false;
+      if (!fr.seq[n]) { if (dir < 0) { fr.locked = true; return; } fr.seq[n] = take(); }   // nothing earlier to go back to
+      paint(fr.faces[faceFor(n)], fr.seq[n]);                                         // the hidden side shows the neighbouring photo
+    });
+    inGesture = !frames.every(fr => fr.locked);
+    return inGesture;
+  }
+  function push(d) {
+    if (!inGesture && !begin(d)) return;
+    frames.forEach(fr => {
+      if (fr.locked) return;
+      const lim = (fr.base + dir) * 180, t = fr.target + d * fr.mix;
+      fr.target = dir > 0 ? Math.min(t, lim) : Math.max(t, lim);
+      if ((dir > 0 && fr.target < fr.base * 180) || (dir < 0 && fr.target > fr.base * 180)) fr.target = fr.base * 180;
+    });
+    clearTimeout(settleT); settleT = setTimeout(endGesture, 130);
+  }
+  function step(d) { if (!isHome()) return; if (inGesture) endGesture(); push(d * 3); endGesture(); }   // button / arrow keys: one whole flip
+  function spin() {
+    frames.forEach(fr => {
+      if (Math.abs(fr.target - fr.angle) > 0.05) {
+        fr.angle += (fr.target - fr.angle) * fr.rate;
+        fr.fl.style.transform = 'rotateY(' + fr.angle.toFixed(2) + 'deg)';
+      }
+    });
+    requestAnimationFrame(spin);
+  }
+  requestAnimationFrame(spin);
+  document.getElementById('shuffle').addEventListener('click', () => step(100));
+  addEventListener('wheel', e => {
+    if (document.body.classList.contains('menu-open') || !e.deltaY || !isHome()) return;    // the sidebar keeps its own wheel
+    const d = Math.sign(e.deltaY), a = Math.abs(e.deltaY);
+    if (inGesture) {
+      const capped = frames.every(fr => fr.locked || Math.abs(fr.target - fr.base * 180) >= 179.5);
+      const fresh = d !== dir || (performance.now() - gStart > 350 && a > lastD * 1.3 + 3);
+      if (capped && fresh) endGesture();
+      else if (d !== dir) return;                    // can't turn back mid-flip
+    }
+    lastD = a;
+    push(d * Math.min(a, 120) * 0.6);
+  }, { passive: true });
+  let ty = null;
+  addEventListener('touchstart', e => { ty = e.touches[0].clientY; }, { passive: true });
+  addEventListener('touchend', () => { if (inGesture) { clearTimeout(settleT); settleT = setTimeout(endGesture, 60); } }, { passive: true });
+  addEventListener('touchmove', e => {
+    if (ty === null || !isHome()) return;
+    const y = e.touches[0].clientY, d = ty - y; ty = y;
+    if (!d) return;
+    if (inGesture && Math.sign(d) !== dir) return;
+    push(d * 1.2);
+  }, { passive: true });
+  addEventListener('keydown', e => {
+    if (document.body.classList.contains('menu-open')) return;
+    if (e.key === 'ArrowDown' || e.key === 'PageDown') step(100);
+    if (e.key === 'ArrowUp' || e.key === 'PageUp') step(-100);
+  });
+</script>
+</body>
+</html>
