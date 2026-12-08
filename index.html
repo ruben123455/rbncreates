@@ -1670,8 +1670,16 @@
     }
     return all[0];
   }
-  const paint = (face, ph) => { face.style.backgroundImage = 'url(' + ph.src + ')'; face.style.backgroundPosition = '50% ' + ph.y + '%'; };
-  const take = () => { const p = nextPhoto(); const im = new Image(); im.src = p.src; return p; };
+  const okUrl = {};   // src -> url that actually loaded (after a retry)
+  const paint = (face, ph) => { face.dataset.src = ph.src; face.style.backgroundImage = 'url(' + (okUrl[ph.src] || ph.src) + ')'; face.style.backgroundPosition = '50% ' + ph.y + '%'; };
+  const take = () => { const p = nextPhoto(); retryLoad(p.src, u => { okUrl[p.src] = u; document.querySelectorAll('.stage .face').forEach(f => { if (f.dataset.src === p.src) f.style.backgroundImage = 'url(' + u + ')'; }); }); return p; };
+  // load a picture; if the network drops it, try again a few times (cache-busted) and report the url that worked
+  function retryLoad(src, ok, n) {
+    n = n || 0; const im = new Image(); const u = n ? src + '?r=' + n : src;
+    im.onload = () => { if (n) ok(u); };
+    im.onerror = () => { if (n < 4) setTimeout(() => retryLoad(src, ok, n + 1), 500 * (n + 1)); };
+    im.src = u;
+  }
   // every frame remembers the photos it has shown (seq) so scrolling back flips to the previous one
   const frames = [...document.querySelectorAll('.stage .ph')].map(el => {
     const fl = document.createElement('div'); fl.className = 'fl';
@@ -1762,6 +1770,10 @@
   });
 
 
+  /* any <img> that fails (dropped request, busy connection) is retried a few times, and a sweep catches silent failures */
+  const reimg = i => { const n = +(i.dataset.rt || 0); if (n >= 4 || !i.getAttribute('src')) return; i.dataset.rt = n + 1; const base = i.getAttribute('src').split('?')[0]; setTimeout(() => { i.loading = 'eager'; i.src = base + '?r=' + (n + 1); }, 400 * (n + 1)); };
+  addEventListener('error', e => { if (e.target && e.target.tagName === 'IMG' && !e.target.closest('.mband')) reimg(e.target); }, true);
+  [2500, 5000, 9000, 15000].forEach(t => setTimeout(() => document.querySelectorAll('img[src]').forEach(i => { if (i.complete && !i.naturalWidth && !i.closest('.mband')) reimg(i); }), t));
   /* the other pages' pictures wait until home has painted, then load in the background (or at once if you start using the site) */
   function unlockPics(root) {
     root = root || document;
