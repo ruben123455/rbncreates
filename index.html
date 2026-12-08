@@ -748,6 +748,9 @@
     .opage .split .tx { padding: 36px clamp(26px, 7vw, 72px) 64px; }
   }
   @media (max-width: 860px) { .msec .mimg { display: none; } }
+
+  /* while the sidebar is open nothing behind it may scroll */
+  body.menu-open .mus, body.menu-open .opage, body.menu-open .about { overflow: hidden !important; }
 </style>
 </head>
 <body>
@@ -788,16 +791,16 @@
   </div>
 
   <div class="abstage" aria-hidden="true">
-    <i class="abph" style="--x:-4%; --y:8%; --w:26%; --i:url(img/about1.jpg); --d:0.10s"></i>
-    <i class="abph" style="--x:-3%; --y:68%; --w:24%; --i:url(img/about3.jpg); --d:0.24s"></i>
-    <i class="abph" style="--x:76%; --y:3%; --w:20%; --i:url(img/about4.jpg); --d:0.31s"></i>
-    <i class="abph" style="--x:77%; --y:55%; --w:16%; --i:url(img/about6.jpg); --d:0.45s"></i>
-    <i class="abph" style="--x:78%; --y:76%; --w:26%; --i:url(img/about7.jpg); --d:0.52s"></i>
+    <i class="abph" data-bg="img/about1.jpg" style="--x:-4%; --y:8%; --w:26%; --d:0.10s"></i>
+    <i class="abph" data-bg="img/about3.jpg" style="--x:-3%; --y:68%; --w:24%; --d:0.24s"></i>
+    <i class="abph" data-bg="img/about4.jpg" style="--x:76%; --y:3%; --w:20%; --d:0.31s"></i>
+    <i class="abph" data-bg="img/about6.jpg" style="--x:77%; --y:55%; --w:16%; --d:0.45s"></i>
+    <i class="abph" data-bg="img/about7.jpg" style="--x:78%; --y:76%; --w:26%; --d:0.52s"></i>
   </div>
 
   <div class="mus" id="mus" aria-hidden="true">
     <div class="mbg">
-      <video muted loop playsinline preload="none" poster="img/music-bg.jpg" src="img/music-bg.mp4"></video>
+      <video muted loop playsinline preload="none" data-poster="img/music-bg.jpg" src="img/music-bg.mp4"></video>
       <div class="mshade"></div>
     </div>
     <div class="mhero">
@@ -821,7 +824,7 @@
         </div>
       </div>
       </div>
-      <figure class="mimg rv"><img src="img/music-setup.jpg" alt="My keyboard, controller and synth, mid-take" loading="lazy" decoding="async"></figure>
+      <figure class="mimg rv"><img data-src="img/music-setup.jpg" alt="My keyboard, controller and synth, mid-take" loading="lazy" decoding="async"></figure>
     </div>
     <div class="mfav">
       <h2 class="hand rv">Some of my favourite tracks, whether for clients, or personal.</h2>
@@ -838,7 +841,7 @@
       <div class="mh">
         <h3>Working with some of the biggest names in music, worldwide.</h3>
       </div>
-      <div class="mq"><div class="mt"><img src="img/logo-paris.png" alt="Olympics" style="--h:62px" loading="lazy"><img src="img/logo-spitfire-w.png" alt="Spitfire Audio" style="--h:58px" loading="lazy"><img src="img/logo-eastwest-w.png" alt="EastWest Sounds" style="--h:52px" loading="lazy"><span class="wm">Orchestral Tools</span><span class="wm">Sonarworks</span><span class="wm">WeAreNovation</span><span class="wm">Sennheiser</span><img src="img/logo-expressivee-w.png" alt="Expressive E" style="--h:54px" loading="lazy"><img src="img/logo-roli.png" alt="ROLI" style="--h:54px" loading="lazy"><img src="img/logo-playbook.png" alt="Playbook Creative" style="--h:20px" loading="lazy"><img src="img/logo-afas.png" alt="AFAS Live" style="--h:40px" loading="lazy"><img src="img/logo-npo.png" alt="NPO" style="--h:46px" loading="lazy"><img src="img/logo-studiofreek.png" alt="Studio Freek" style="--h:54px" loading="lazy"><img src="img/logo-gustavo.png" alt="Gustavo Santaolalla" style="--h:40px" loading="lazy"><img src="img/logo-zapp.png" alt="Zapp" style="--h:50px" loading="lazy"><img src="img/logo-paris.png" alt="" style="--h:62px" loading="lazy" aria-hidden="true"><img src="img/logo-spitfire-w.png" alt="" style="--h:58px" loading="lazy" aria-hidden="true"><img src="img/logo-eastwest-w.png" alt="" style="--h:52px" loading="lazy" aria-hidden="true"><span class="wm" aria-hidden="true">Orchestral Tools</span><span class="wm" aria-hidden="true">Sonarworks</span><span class="wm" aria-hidden="true">WeAreNovation</span><span class="wm" aria-hidden="true">Sennheiser</span><img src="img/logo-expressivee-w.png" alt="" style="--h:54px" loading="lazy" aria-hidden="true"><img src="img/logo-roli.png" alt="" style="--h:54px" loading="lazy" aria-hidden="true"><img src="img/logo-playbook.png" alt="" style="--h:20px" loading="lazy" aria-hidden="true"><img src="img/logo-afas.png" alt="" style="--h:40px" loading="lazy" aria-hidden="true"><img src="img/logo-npo.png" alt="" style="--h:46px" loading="lazy" aria-hidden="true"><img src="img/logo-studiofreek.png" alt="" style="--h:54px" loading="lazy" aria-hidden="true"><img src="img/logo-gustavo.png" alt="" style="--h:40px" loading="lazy" aria-hidden="true"><img src="img/logo-zapp.png" alt="" style="--h:50px" loading="lazy" aria-hidden="true"></div></div>
+      <div class="mq"><div class="mt"><img data-src="img/logo-paris.png" alt="Olympics" style="--h:62px" loading="lazy"><img data-src="img/logo-spitfire-w.png" alt="Spitfire Audio" style="--h:58px" loading="lazy"><img data-src="img/logo-eastwest-w.png" alt="EastWest Sounds" style="--h:52px" loading="lazy"><span class="wm">Orchestral Tools</span><span class="wm">Sonarworks</span><span class="wm">WeAreNovation</span><span class="wm">Sennheiser</span><img data-src="img/logo-expressivee-w.png" alt="Expressive E" style="--h:54px" loading="lazy"><img data-src="img/logo-roli.png" alt="ROLI" style="--h:54px" loading="lazy"><img data-src="img/logo-playbook.png" alt="Playbook Creative" style="--h:20px" loading="lazy"><img data-src="img/logo-afas.png" alt="AFAS Live" style="--h:40px" loading="lazy"><img data-src="img/logo-npo.png" alt="NPO" style="--h:46px" loading="lazy"><img data-src="img/logo-studiofreek.png" alt="Studio Freek" style="--h:54px" loading="lazy"><img data-src="img/logo-gustavo.png" alt="Gustavo Santaolalla" style="--h:40px" loading="lazy"><img data-src="img/logo-zapp.png" alt="Zapp" style="--h:50px" loading="lazy"><img data-src="img/logo-paris.png" alt="" style="--h:62px" loading="lazy" aria-hidden="true"><img data-src="img/logo-spitfire-w.png" alt="" style="--h:58px" loading="lazy" aria-hidden="true"><img data-src="img/logo-eastwest-w.png" alt="" style="--h:52px" loading="lazy" aria-hidden="true"><span class="wm" aria-hidden="true">Orchestral Tools</span><span class="wm" aria-hidden="true">Sonarworks</span><span class="wm" aria-hidden="true">WeAreNovation</span><span class="wm" aria-hidden="true">Sennheiser</span><img data-src="img/logo-expressivee-w.png" alt="" style="--h:54px" loading="lazy" aria-hidden="true"><img data-src="img/logo-roli.png" alt="" style="--h:54px" loading="lazy" aria-hidden="true"><img data-src="img/logo-playbook.png" alt="" style="--h:20px" loading="lazy" aria-hidden="true"><img data-src="img/logo-afas.png" alt="" style="--h:40px" loading="lazy" aria-hidden="true"><img data-src="img/logo-npo.png" alt="" style="--h:46px" loading="lazy" aria-hidden="true"><img data-src="img/logo-studiofreek.png" alt="" style="--h:54px" loading="lazy" aria-hidden="true"><img data-src="img/logo-gustavo.png" alt="" style="--h:40px" loading="lazy" aria-hidden="true"><img data-src="img/logo-zapp.png" alt="" style="--h:50px" loading="lazy" aria-hidden="true"></div></div>
     </div>
   </div>
   <main>
@@ -884,11 +887,11 @@
           <p>This video shows how I used it: a composition, and the film I built around it. Press play and see where Cells took me.</p>
           <div class="mpb">
             <p class="ck">Made possible by</p>
-            <div class="mpl"><img src="img/logo-spitfire.png" alt="Spitfire Audio" loading="lazy"><img class="bd" src="img/logo-birds.png" alt="Birds" loading="lazy"></div>
+            <div class="mpl"><img data-src="img/logo-spitfire.png" alt="Spitfire Audio" loading="lazy"><img class="bd" data-src="img/logo-birds.png" alt="Birds" loading="lazy"></div>
           </div>
         </div>
         <div class="cvid rv" id="cvid">
-          <video id="cvVideo" controls playsinline preload="metadata" poster="img/cells.jpg" hidden>
+          <video id="cvVideo" controls playsinline preload="metadata" data-poster="img/cells.jpg" hidden>
             <source src="img/cells-reel.mp4" type="video/mp4">
           </video>
           <a class="cfall" id="cvFall" aria-label="Watch the film on Instagram" href="https://www.instagram.com/reel/DDW_52MN_Ad/" target="_blank" rel="noopener">
@@ -908,11 +911,11 @@
           <p>As a composer I&rsquo;m always chasing sounds that feel lived-in rather than programmed, and this one does exactly that. It&rsquo;s earned a permanent place in my own template.</p>
           <div class="mpb">
             <p class="ck">Made possible by</p>
-            <div class="mpl"><img class="sf" src="img/logo-spitfire-w.png" alt="Spitfire Audio" loading="lazy"><img class="gs" src="img/logo-gustavo.png" alt="Gustavo Santaolalla" loading="lazy"></div>
+            <div class="mpl"><img class="sf" data-src="img/logo-spitfire-w.png" alt="Spitfire Audio" loading="lazy"><img class="gs" data-src="img/logo-gustavo.png" alt="Gustavo Santaolalla" loading="lazy"></div>
           </div>
         </div>
         <div class="pvid rv" id="ronVid">
-          <video id="ronVideo" controls playsinline preload="metadata" poster="img/ronroco.jpg" hidden>
+          <video id="ronVideo" controls playsinline preload="metadata" data-poster="img/ronroco.jpg" hidden>
             <source src="img/ronroco-video.mp4" type="video/mp4">
           </video>
           <a class="pph" id="ronPh" aria-label="Watch the film on Instagram" href="https://www.instagram.com/reel/DXwjUQvCjzm/" target="_blank" rel="noopener" style="text-decoration:none;color:#fff"><span class="pplay" aria-hidden="true"></span></a>
@@ -922,20 +925,20 @@
     <section class="more" data-pc="polaris">
       <div class="polmatrix" aria-hidden="true"></div>
       <div class="polscatter" aria-hidden="true">
-        <img src="img/pol/lines.png" alt="" loading="lazy" style="left:4%;top:6%;width:22vw;opacity:0.34;transform:rotate(-4deg);--d:0.00s">
-        <img src="img/pol/code.png" alt="" loading="lazy" style="left:74%;top:4%;width:12vw;opacity:0.32;transform:rotate(0deg);--d:0.35s">
-        <img src="img/pol/planet.png" alt="" loading="lazy" style="left:84%;top:36%;width:9vw;opacity:0.5;transform:rotate(12deg);--d:0.70s">
-        <img src="img/pol/air.png" alt="" loading="lazy" style="left:13%;top:50%;width:10vw;opacity:0.55;transform:rotate(0deg);--d:1.05s">
-        <img src="img/pol/lattice.png" alt="" loading="lazy" style="left:60%;top:56%;width:15vw;opacity:0.3;transform:rotate(0deg);--d:1.40s">
-        <img src="img/pol/hex.png" alt="" loading="lazy" style="left:30%;top:78%;width:6vw;opacity:0.55;transform:rotate(-8deg);--d:1.75s">
-        <img src="img/pol/dial-grid.png" alt="" loading="lazy" style="left:6%;top:70%;width:14vw;opacity:0.3;transform:rotate(0deg);--d:2.10s">
-        <img src="img/pol/ship.png" alt="" loading="lazy" style="left:50%;top:34%;width:6vw;opacity:0.5;transform:rotate(18deg);--d:2.45s">
-        <img src="img/pol/dials.png" alt="" loading="lazy" style="left:90%;top:72%;width:7vw;opacity:0.36;transform:rotate(0deg);--d:2.80s">
-        <img src="img/pol/planet.png" alt="" loading="lazy" style="left:40%;top:14%;width:5vw;opacity:0.4;transform:rotate(-20deg);--d:3.15s">
-        <img src="img/pol/hex.png" alt="" loading="lazy" style="left:70%;top:84%;width:5vw;opacity:0.42;transform:rotate(10deg);--d:3.50s">
-        <img src="img/pol/air.png" alt="" loading="lazy" style="left:58%;top:90%;width:8vw;opacity:0.45;transform:rotate(0deg);--d:3.85s">
-        <img src="img/pol/lines.png" alt="" loading="lazy" style="left:44%;top:66%;width:16vw;opacity:0.2;transform:rotate(180deg);--d:4.20s">
-        <img src="img/pol/code.png" alt="" loading="lazy" style="left:24%;top:24%;width:9vw;opacity:0.22;transform:rotate(0deg);--d:4.55s">
+        <img data-src="img/pol/lines.png" alt="" loading="lazy" style="left:4%;top:6%;width:22vw;opacity:0.34;transform:rotate(-4deg);--d:0.00s">
+        <img data-src="img/pol/code.png" alt="" loading="lazy" style="left:74%;top:4%;width:12vw;opacity:0.32;transform:rotate(0deg);--d:0.35s">
+        <img data-src="img/pol/planet.png" alt="" loading="lazy" style="left:84%;top:36%;width:9vw;opacity:0.5;transform:rotate(12deg);--d:0.70s">
+        <img data-src="img/pol/air.png" alt="" loading="lazy" style="left:13%;top:50%;width:10vw;opacity:0.55;transform:rotate(0deg);--d:1.05s">
+        <img data-src="img/pol/lattice.png" alt="" loading="lazy" style="left:60%;top:56%;width:15vw;opacity:0.3;transform:rotate(0deg);--d:1.40s">
+        <img data-src="img/pol/hex.png" alt="" loading="lazy" style="left:30%;top:78%;width:6vw;opacity:0.55;transform:rotate(-8deg);--d:1.75s">
+        <img data-src="img/pol/dial-grid.png" alt="" loading="lazy" style="left:6%;top:70%;width:14vw;opacity:0.3;transform:rotate(0deg);--d:2.10s">
+        <img data-src="img/pol/ship.png" alt="" loading="lazy" style="left:50%;top:34%;width:6vw;opacity:0.5;transform:rotate(18deg);--d:2.45s">
+        <img data-src="img/pol/dials.png" alt="" loading="lazy" style="left:90%;top:72%;width:7vw;opacity:0.36;transform:rotate(0deg);--d:2.80s">
+        <img data-src="img/pol/planet.png" alt="" loading="lazy" style="left:40%;top:14%;width:5vw;opacity:0.4;transform:rotate(-20deg);--d:3.15s">
+        <img data-src="img/pol/hex.png" alt="" loading="lazy" style="left:70%;top:84%;width:5vw;opacity:0.42;transform:rotate(10deg);--d:3.50s">
+        <img data-src="img/pol/air.png" alt="" loading="lazy" style="left:58%;top:90%;width:8vw;opacity:0.45;transform:rotate(0deg);--d:3.85s">
+        <img data-src="img/pol/lines.png" alt="" loading="lazy" style="left:44%;top:66%;width:16vw;opacity:0.2;transform:rotate(180deg);--d:4.20s">
+        <img data-src="img/pol/code.png" alt="" loading="lazy" style="left:24%;top:24%;width:9vw;opacity:0.22;transform:rotate(0deg);--d:4.55s">
       </div>
       <div class="polwrap rv"><h2 class="polbig" id="polBig">Feel the music</h2></div>
       <div class="polrow">
@@ -946,11 +949,11 @@
           <p>When Spitfire came to me with this campaign, it was clear right away that Polaris would become a heavy hitter in my own libraries. It&rsquo;s a true icon of the cinematic synth revolution.</p>
           <div class="mpb">
             <p class="ck">Made possible by</p>
-            <div class="mpl"><img class="sf" src="img/logo-spitfire-w.png" alt="Spitfire Audio" loading="lazy"><img class="bt" src="img/logo-bt.png" alt="BT" loading="lazy"></div>
+            <div class="mpl"><img class="sf" data-src="img/logo-spitfire-w.png" alt="Spitfire Audio" loading="lazy"><img class="bt" data-src="img/logo-bt.png" alt="BT" loading="lazy"></div>
           </div>
         </div>
         <div class="pvid rv" id="polVid">
-          <video id="polVideo" controls playsinline preload="metadata" poster="img/polaris.jpg" hidden>
+          <video id="polVideo" controls playsinline preload="metadata" data-poster="img/polaris.jpg" hidden>
             <source src="img/polaris-video.mp4" type="video/mp4">
           </video>
           <a class="pph" id="polPh" aria-label="Watch the film on Instagram" href="https://www.instagram.com/p/DY15yE4ihfC/" target="_blank" rel="noopener" style="text-decoration:none;color:#fff"><span class="pplay" aria-hidden="true"></span></a>
@@ -959,42 +962,42 @@
     </section>
     <section class="split" data-pc="vonk">
       <div class="vk-ph" id="vkPh">
-        <img class="cur" src="img/vonk.jpg" style="object-position:64% 50%" alt="Freek Vonk on stage with a snake raised above his head, facing the crowd">
-        <img src="img/vonk-3.jpg" style="object-position:34% 50%" alt="Freek Vonk showing a large monitor lizard to the audience" loading="lazy">
-        <img src="img/vonk-4.jpg" style="object-position:50% 50%" alt="Freek Vonk on a stage with dinosaur skeletons in front of a packed arena" loading="lazy">
-        <img src="img/vonk-2.jpg" style="object-position:30% 50%" alt="Freek Vonk in the audience holding a small lizard" loading="lazy">
+        <img class="cur" data-src="img/vonk.jpg" style="object-position:64% 50%" alt="Freek Vonk on stage with a snake raised above his head, facing the crowd" loading="lazy">
+        <img data-src="img/vonk-3.jpg" style="object-position:34% 50%" alt="Freek Vonk showing a large monitor lizard to the audience" loading="lazy">
+        <img data-src="img/vonk-4.jpg" style="object-position:50% 50%" alt="Freek Vonk on a stage with dinosaur skeletons in front of a packed arena" loading="lazy">
+        <img data-src="img/vonk-2.jpg" style="object-position:30% 50%" alt="Freek Vonk in the audience holding a small lizard" loading="lazy">
       </div>
       <div class="tx">
-        <h2 style="--k:1"><img src="img/vonk-title.png" alt="Rovers in de Rimboe"></h2>
+        <h2 style="--k:1"><img data-src="img/vonk-title.png" alt="Rovers in de Rimboe" loading="lazy"></h2>
         <p style="--k:2">Rovers in de Rimboe is a brand-new, unforgettable experience for young and old, taking you on an adventurous journey through the astonishing world of nature.</p>
         <p style="--k:3">On stage, Freek tells the stories of his expeditions around the world and the remarkable animals he has met this past year. From deep oceans to dense jungles, he brings it all to life with an infectious enthusiasm that inspires everyone in the room.</p>
         <p style="--k:4">Breathtaking footage of his encounters brings the magic of nature even closer. Thrilling, funny and full of things to learn, it is a show for all ages.</p>
         <p class="credit" style="--k:5">One of the tracks heard during the live shows was composed by Ruben Camacho.</p>
         <div class="partners" style="--k:6">
-          <div class="grp"><p class="lb">In collaboration with</p><div class="row"><img class="lgv sf" src="img/logo-studiofreek.png" alt="Studio Freek"></div></div>
-          <div class="grp"><p class="lb">As seen on</p><div class="row"><img class="lgv zp" src="img/logo-zapp.png" alt="Zapp"><img class="lgv np" src="img/logo-npo.png" alt="NPO"><img class="lgv af" src="img/logo-afas.png" alt="AFAS Live"></div></div>
+          <div class="grp"><p class="lb">In collaboration with</p><div class="row"><img class="lgv sf" data-src="img/logo-studiofreek.png" alt="Studio Freek" loading="lazy"></div></div>
+          <div class="grp"><p class="lb">As seen on</p><div class="row"><img class="lgv zp" data-src="img/logo-zapp.png" alt="Zapp" loading="lazy"><img class="lgv np" data-src="img/logo-npo.png" alt="NPO" loading="lazy"><img class="lgv af" data-src="img/logo-afas.png" alt="AFAS Live" loading="lazy"></div></div>
         </div>
       </div>
     </section>
     <section class="split" data-pc="hst">
       <div class="vk-ph">
-        <img class="cur" src="img/hst.jpg" style="object-position:50% 24%" alt="Ruben at the keys, with the Hollywood Scoring Tools interface in Opus floating above his hand">
+        <img class="cur" data-src="img/hst.jpg" style="object-position:50% 24%" alt="Ruben at the keys, with the Hollywood Scoring Tools interface in Opus floating above his hand" loading="lazy">
         <a class="hstplay" id="hstPlay" href="https://www.instagram.com/reel/DgFu01ki3Qx/" target="_blank" rel="noopener" aria-label="Watch the film on Instagram"><span class="hp" aria-hidden="true"></span></a>
       </div>
       <div class="tx">
-        <h2 style="--k:1"><img src="img/hst-tools.png" alt="Hollywood Scoring Tools"></h2>
+        <h2 style="--k:1"><img data-src="img/hst-tools.png" alt="Hollywood Scoring Tools" loading="lazy"></h2>
         <p style="--k:2">Every Score in Hollywood Scoring Tools is the work of nine composers: more than 1,300 finished arrangements, fully orchestrated, with every part already written. Nothing here is a random pile of sounds. Each orchestral layer, synth texture, performance control and effect is there because it works musically, shaped by people who know what deadlines, storytelling and emotional impact feel like.</p>
         <p style="--k:3">Then it becomes yours. The notes you play make it your own, and you can go much further: swap the instrument in any slot, change its pattern, set its Min and Max dynamics, and use the mod wheel to bring more instruments in. Once it feels right, save it as a User Score and grow your own collection.</p>
         <p style="--k:4">As a composer, that&rsquo;s exactly how I like to work: start from something that already sounds finished, then bend it until it sounds like me.</p>
         <div class="partners" style="--k:5">
-          <div class="grp"><p class="lb">Made possible by</p><div class="row"><img class="ew" src="img/logo-eastwest-w.png" alt="EastWest Sounds"><img class="ee" src="img/logo-expressivee-w.png" alt="Expressive E"></div></div>
+          <div class="grp"><p class="lb">Made possible by</p><div class="row"><img class="ew" data-src="img/logo-eastwest-w.png" alt="EastWest Sounds" loading="lazy"><img class="ee" data-src="img/logo-expressivee-w.png" alt="Expressive E" loading="lazy"></div></div>
         </div>
       </div>
     </section>
     <section class="more" data-pc="olympics">
       <div class="col">
         <div class="intro"><p class="label2">The film</p><p class="sub">Watch the story of Howard Shu</p></div>
-        <button class="vid" id="opVid" type="button" aria-label="Play the film" style="background-image:url(img/olympics.jpg)" data-embed="https://www.youtube-nocookie.com/embed/Vr7kKUPgEE0?autoplay=1&rel=0&modestbranding=1"><span class="pl"><svg viewBox="0 0 20 20"><path d="M3 1.5v17L18 10z"/></svg></span></button>
+        <button class="vid" id="opVid" type="button" aria-label="Play the film" data-bgimg="img/olympics.jpg" data-embed="https://www.youtube-nocookie.com/embed/Vr7kKUPgEE0?autoplay=1&rel=0&modestbranding=1"><span class="pl"><svg viewBox="0 0 20 20"><path d="M3 1.5v17L18 10z"/></svg></span></button>
         <div class="picks">
           <p class="label2">Top picks</p>
           <p class="sub">Three favourite moments from the score</p>
@@ -1005,7 +1008,7 @@
         <div class="stills">
           <p class="label2">Stills</p>
           <p class="sub">Frames from the film</p>
-          <div class="reel rv"><div class="track"><figure><img src="img/gal-01.jpg" alt="" decoding="async"></figure><figure><img src="img/gal-02.jpg" alt="" decoding="async"></figure><figure><img src="img/gal-03.jpg" alt="" decoding="async"></figure><figure><img src="img/gal-04.jpg" alt="" decoding="async"></figure><figure><img src="img/gal-05.jpg" alt="" decoding="async"></figure><figure><img src="img/gal-06.jpg" alt="" decoding="async"></figure><figure><img src="img/gal-07.jpg" alt="" decoding="async"></figure><figure><img src="img/gal-08.jpg" alt="" decoding="async"></figure><figure><img src="img/gal-01.jpg" alt="" aria-hidden="true" decoding="async"></figure><figure><img src="img/gal-02.jpg" alt="" aria-hidden="true" decoding="async"></figure><figure><img src="img/gal-03.jpg" alt="" aria-hidden="true" decoding="async"></figure><figure><img src="img/gal-04.jpg" alt="" aria-hidden="true" decoding="async"></figure><figure><img src="img/gal-05.jpg" alt="" aria-hidden="true" decoding="async"></figure><figure><img src="img/gal-06.jpg" alt="" aria-hidden="true" decoding="async"></figure><figure><img src="img/gal-07.jpg" alt="" aria-hidden="true" decoding="async"></figure><figure><img src="img/gal-08.jpg" alt="" aria-hidden="true" decoding="async"></figure></div></div>
+          <div class="reel rv"><div class="track"><figure><img data-src="img/gal-01.jpg" alt="" decoding="async" loading="lazy"></figure><figure><img data-src="img/gal-02.jpg" alt="" decoding="async" loading="lazy"></figure><figure><img data-src="img/gal-03.jpg" alt="" decoding="async" loading="lazy"></figure><figure><img data-src="img/gal-04.jpg" alt="" decoding="async" loading="lazy"></figure><figure><img data-src="img/gal-05.jpg" alt="" decoding="async" loading="lazy"></figure><figure><img data-src="img/gal-06.jpg" alt="" decoding="async" loading="lazy"></figure><figure><img data-src="img/gal-07.jpg" alt="" decoding="async" loading="lazy"></figure><figure><img data-src="img/gal-08.jpg" alt="" decoding="async" loading="lazy"></figure><figure><img data-src="img/gal-01.jpg" alt="" aria-hidden="true" decoding="async" loading="lazy"></figure><figure><img data-src="img/gal-02.jpg" alt="" aria-hidden="true" decoding="async" loading="lazy"></figure><figure><img data-src="img/gal-03.jpg" alt="" aria-hidden="true" decoding="async" loading="lazy"></figure><figure><img data-src="img/gal-04.jpg" alt="" aria-hidden="true" decoding="async" loading="lazy"></figure><figure><img data-src="img/gal-05.jpg" alt="" aria-hidden="true" decoding="async" loading="lazy"></figure><figure><img data-src="img/gal-06.jpg" alt="" aria-hidden="true" decoding="async" loading="lazy"></figure><figure><img data-src="img/gal-07.jpg" alt="" aria-hidden="true" decoding="async" loading="lazy"></figure><figure><img data-src="img/gal-08.jpg" alt="" aria-hidden="true" decoding="async" loading="lazy"></figure></div></div>
         </div>
       </div>
       <div class="story">
@@ -1020,16 +1023,16 @@
       <div class="credits">
         <p class="label2">Made possible by</p>
         <div class="logos">
-          <img class="lg paris" src="img/logo-paris.png" alt="Paris 2024" loading="lazy" decoding="async">
-          <img class="lg playbook" src="img/logo-playbook.png" alt="Playbook Creative" loading="lazy" decoding="async">
-          <img class="lg spit" src="img/logo-spitfire.png" alt="Spitfire Audio" loading="lazy" decoding="async">
+          <img class="lg paris" data-src="img/logo-paris.png" alt="Paris 2024" loading="lazy" decoding="async">
+          <img class="lg playbook" data-src="img/logo-playbook.png" alt="Playbook Creative" loading="lazy" decoding="async">
+          <img class="lg spit" data-src="img/logo-spitfire.png" alt="Spitfire Audio" loading="lazy" decoding="async">
         </div>
       </div>
     </section>
     <section class="more" data-pc="love">
       <div class="col">
         <div class="intro"><p class="label2">The film</p><p class="sub">Made with love</p></div>
-        <button class="vid" id="mwlVid" type="button" aria-label="Play the film" style="background-image:url(img/mwl-poster.jpg)" data-embed="https://player.vimeo.com/video/1222400394?h=255af382ea&autoplay=1&title=0&byline=0&portrait=0"><span class="pl"><svg viewBox="0 0 20 20"><path d="M3 1.5v17L18 10z"/></svg></span></button>
+        <button class="vid" id="mwlVid" type="button" aria-label="Play the film" data-bgimg="img/mwl-poster.jpg" data-embed="https://player.vimeo.com/video/1222400394?h=255af382ea&autoplay=1&title=0&byline=0&portrait=0"><span class="pl"><svg viewBox="0 0 20 20"><path d="M3 1.5v17L18 10z"/></svg></span></button>
         <div class="picks">
           <p class="label2">Top picks</p>
           <p class="sub">Two pieces from the score</p>
@@ -1039,7 +1042,7 @@
         <div class="stills">
           <p class="label2">Stills</p>
           <p class="sub">Frames from the film</p>
-          <div class="reel rv"><div class="track" style="animation-duration:105s"><figure><img src="img/mwl-01.jpg" alt="" decoding="async"></figure><figure><img src="img/mwl-02.jpg" alt="" decoding="async"></figure><figure><img src="img/mwl-03.jpg" alt="" decoding="async"></figure><figure><img src="img/mwl-04.jpg" alt="" decoding="async"></figure><figure><img src="img/mwl-05.jpg" alt="" decoding="async"></figure><figure><img src="img/mwl-01.jpg" alt="" decoding="async"></figure><figure><img src="img/mwl-02.jpg" alt="" decoding="async"></figure><figure><img src="img/mwl-03.jpg" alt="" decoding="async"></figure><figure><img src="img/mwl-04.jpg" alt="" decoding="async"></figure><figure><img src="img/mwl-05.jpg" alt="" decoding="async"></figure><figure><img src="img/mwl-01.jpg" alt="" aria-hidden="true" decoding="async"></figure><figure><img src="img/mwl-02.jpg" alt="" aria-hidden="true" decoding="async"></figure><figure><img src="img/mwl-03.jpg" alt="" aria-hidden="true" decoding="async"></figure><figure><img src="img/mwl-04.jpg" alt="" aria-hidden="true" decoding="async"></figure><figure><img src="img/mwl-05.jpg" alt="" aria-hidden="true" decoding="async"></figure><figure><img src="img/mwl-01.jpg" alt="" aria-hidden="true" decoding="async"></figure><figure><img src="img/mwl-02.jpg" alt="" aria-hidden="true" decoding="async"></figure><figure><img src="img/mwl-03.jpg" alt="" aria-hidden="true" decoding="async"></figure><figure><img src="img/mwl-04.jpg" alt="" aria-hidden="true" decoding="async"></figure><figure><img src="img/mwl-05.jpg" alt="" aria-hidden="true" decoding="async"></figure></div></div>
+          <div class="reel rv"><div class="track" style="animation-duration:105s"><figure><img data-src="img/mwl-01.jpg" alt="" decoding="async" loading="lazy"></figure><figure><img data-src="img/mwl-02.jpg" alt="" decoding="async" loading="lazy"></figure><figure><img data-src="img/mwl-03.jpg" alt="" decoding="async" loading="lazy"></figure><figure><img data-src="img/mwl-04.jpg" alt="" decoding="async" loading="lazy"></figure><figure><img data-src="img/mwl-05.jpg" alt="" decoding="async" loading="lazy"></figure><figure><img data-src="img/mwl-01.jpg" alt="" decoding="async" loading="lazy"></figure><figure><img data-src="img/mwl-02.jpg" alt="" decoding="async" loading="lazy"></figure><figure><img data-src="img/mwl-03.jpg" alt="" decoding="async" loading="lazy"></figure><figure><img data-src="img/mwl-04.jpg" alt="" decoding="async" loading="lazy"></figure><figure><img data-src="img/mwl-05.jpg" alt="" decoding="async" loading="lazy"></figure><figure><img data-src="img/mwl-01.jpg" alt="" aria-hidden="true" decoding="async" loading="lazy"></figure><figure><img data-src="img/mwl-02.jpg" alt="" aria-hidden="true" decoding="async" loading="lazy"></figure><figure><img data-src="img/mwl-03.jpg" alt="" aria-hidden="true" decoding="async" loading="lazy"></figure><figure><img data-src="img/mwl-04.jpg" alt="" aria-hidden="true" decoding="async" loading="lazy"></figure><figure><img data-src="img/mwl-05.jpg" alt="" aria-hidden="true" decoding="async" loading="lazy"></figure><figure><img data-src="img/mwl-01.jpg" alt="" aria-hidden="true" decoding="async" loading="lazy"></figure><figure><img data-src="img/mwl-02.jpg" alt="" aria-hidden="true" decoding="async" loading="lazy"></figure><figure><img data-src="img/mwl-03.jpg" alt="" aria-hidden="true" decoding="async" loading="lazy"></figure><figure><img data-src="img/mwl-04.jpg" alt="" aria-hidden="true" decoding="async" loading="lazy"></figure><figure><img data-src="img/mwl-05.jpg" alt="" aria-hidden="true" decoding="async" loading="lazy"></figure></div></div>
         </div>
       </div>
       <div class="story">
@@ -1051,7 +1054,7 @@
         <p>Slowly, he finds that all of it, the care, the weight, the hours spent getting it right, can be translated into something new: a new kind of love.</p>
         <p>It’s a small film about a big idea. Love doesn’t disappear when life changes shape. It gets cooked down, passed across the table, and handed on. Best watched with someone close, and maybe a little hungry.</p>
       </div>
-      <div class="end rv"><img src="img/mwl-jeongseong.png" alt="정성" loading="lazy" decoding="async"></div>
+      <div class="end rv"><img data-src="img/mwl-jeongseong.png" alt="정성" loading="lazy" decoding="async"></div>
     </section>
     <div class="dim"></div>
   </div>
@@ -1113,7 +1116,7 @@
   const opTitle = document.getElementById('opTitle'), opSub = document.getElementById('opSub');
   let opOpen = false, opSwitching = false;
   document.querySelectorAll('.list li.has-page').forEach(li => {
-    const pre = new Image(); pre.src = li.dataset.img; if (li.dataset.title) { const p2 = new Image(); p2.src = li.dataset.title; }
+    (window.__heroPre = window.__heroPre || []).push(li.dataset.img); if (li.dataset.title) window.__heroPre.push(li.dataset.title);   // warmed up after home has painted (unlockPics)
     li.addEventListener('click', () => {
       if (opSwitching) return;
       const fill = () => {
@@ -1290,7 +1293,7 @@
       vid.innerHTML = ''; vid.appendChild(f); vid.style.cursor = 'default';
     });
   });
-  const resetVid = () => vids.forEach(v => { v.innerHTML = v._html; v.style.cursor = ''; });
+  const resetVid = () => { vids.forEach(v => { v.innerHTML = v._html; v.style.cursor = ''; }); if (typeof unlockPics === 'function') unlockPics(); };
   const aps = [...document.querySelectorAll('.ap')];
   (() => {
     const v = document.getElementById('cvVideo'), f = document.getElementById('cvFall');
@@ -1538,6 +1541,11 @@
     clearTimeout(snapT); snapT = setTimeout(() => { target = Math.round(target); }, 140);
   };
   side.addEventListener('wheel', onWheel, { passive: false });
+  // a wheel anywhere else while it is open turns the menu instead of scrolling the page behind it
+  addEventListener('wheel', e => {
+    if (!openFlag || phone() || e.target.closest('.side, .lists')) return;
+    onWheel(e);
+  }, { passive: false, capture: true });
   document.querySelector('.lists').addEventListener('wheel', onWheel, { passive: false });
 
   // drag to rotate
@@ -1751,6 +1759,24 @@
     if (e.key === 'ArrowDown' || e.key === 'PageDown') step(100);
     if (e.key === 'ArrowUp' || e.key === 'PageUp') step(-100);
   });
+
+
+  /* the other pages' pictures wait until home has painted, then load in the background (or at once if you start using the site) */
+  function unlockPics(root) {
+    root = root || document;
+    (window.__heroPre || []).splice(0).forEach(u => { const im = new Image(); im.src = u; });
+    root.querySelectorAll('img[data-src]').forEach(i => { i.src = i.dataset.src; i.removeAttribute('data-src'); });
+    root.querySelectorAll('video[data-poster]').forEach(v => { v.poster = v.dataset.poster; v.removeAttribute('data-poster'); });
+    root.querySelectorAll('[data-bg]').forEach(e => { e.style.setProperty('--i', 'url(' + e.dataset.bg + ')'); e.removeAttribute('data-bg'); });
+    root.querySelectorAll('[data-bgimg]').forEach(e => { e.style.backgroundImage = 'url(' + e.dataset.bgimg + ')'; e.removeAttribute('data-bgimg'); });
+  }
+  (() => {
+    let done = false; const go = () => { if (done) return; done = true; (window.requestIdleCallback || (f => setTimeout(f, 0)))(() => unlockPics(), { timeout: 1500 }); };
+    addEventListener('load', () => setTimeout(go, 700));
+    let moT = 0;   // pictures that scripts add later (cloned strips etc.) get the same treatment once the first unlock has run
+    new MutationObserver(() => { if (!done) return; clearTimeout(moT); moT = setTimeout(() => unlockPics(), 150); }).observe(document.body, { childList: true, subtree: true });
+    ['pointerdown', 'wheel', 'keydown', 'touchstart'].forEach(ev => addEventListener(ev, () => { done = true; unlockPics(); }, { once: true, passive: true }));
+  })();
 </script>
 </body>
 </html>
