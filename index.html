@@ -1769,6 +1769,14 @@
   });
 
 
+  /* the three film slots: show the real video as soon as it can play, even if it loaded before the listeners existed (cached / fast loads) */
+  [['cvVideo', 'cvFall'], ['ronVideo', 'ronPh'], ['polVideo', 'polPh']].forEach(([vi, pi]) => {
+    const v = document.getElementById(vi), p = document.getElementById(pi); if (!v || !p) return;
+    const show = () => { if (v.readyState >= 1 && !v.error) { v.hidden = false; p.hidden = true; const ig = v.parentNode.querySelector('iframe'); if (ig) ig.remove(); } };
+    ['loadedmetadata', 'loadeddata', 'canplay'].forEach(ev => v.addEventListener(ev, show));
+    show(); [300, 1200, 3000].forEach(t => setTimeout(show, t));
+    new MutationObserver(() => { if (opage.classList.contains('on')) { if (v.networkState === 3 || v.error) v.load(); show(); } }).observe(opage, { attributes: true, attributeFilter: ['class'] });
+  });
   /* any <img> that fails (dropped request, busy connection) is retried a few times, and a sweep catches silent failures */
   const reimg = i => { const n = +(i.dataset.rt || 0); if (n >= 4 || !i.getAttribute('src')) return; i.dataset.rt = n + 1; const base = i.getAttribute('src').split('?')[0]; setTimeout(() => { i.loading = 'eager'; i.src = base + '?r=' + (n + 1); }, 400 * (n + 1)); };
   addEventListener('error', e => { if (e.target && e.target.tagName === 'IMG' && !e.target.closest('.mband')) reimg(e.target); }, true);
