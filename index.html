@@ -14,8 +14,8 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://rbncreates.com/#ruben", "name": "Ruben Camacho", "alternateName": ["Rubén Camacho", "rbncreates", "rubenofficialmusic"], "url": "https://rbncreates.com/", "image": "https://rbncreates.com/og.jpg", "jobTitle": "Composer for film and media", "description": "Ruben Camacho is a media composer based in the Netherlands, originally from Costa Rica, and the founder of The Composer Guide.", "homeLocation": {"@type": "Country", "name": "Netherlands"}, "knowsAbout": ["Film scoring", "Media composition", "Orchestral and cinematic music", "Music production", "Sample libraries"], "alumniOf": {"@type": "CollegeOrUniversity", "name": "SAE Institute"}, "sameAs": ["https://rubenofficialmusic.carrd.co/", "https://thecomposerguide.com/"]}, {"@type": "WebSite", "@id": "https://rbncreates.com/#website", "url": "https://rbncreates.com/", "name": "Ruben Camacho", "alternateName": "rbncreates", "inLanguage": "en", "publisher": {"@id": "https://rbncreates.com/#ruben"}}, {"@type": "ProfilePage", "@id": "https://rbncreates.com/#page", "url": "https://rbncreates.com/", "name": "Ruben Camacho — composer for film & media", "mainEntity": {"@id": "https://rbncreates.com/#ruben"}, "isPartOf": {"@id": "https://rbncreates.com/#website"}, "dateModified": "2026-12-14"}, {"@type": "Organization", "@id": "https://rbncreates.com/composer-guide/#org", "name": "The Composer Guide", "url": "https://thecomposerguide.com/", "founder": {"@id": "https://rbncreates.com/#ruben"}}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&family=IBM+Plex+Mono:wght@400&family=Caveat:wght@400&family=Orbitron:wght@800;900&family=Cormorant+Garamond:wght@300;400&display=swap">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&family=IBM+Plex+Mono:wght@400&family=Caveat:wght@400&family=Orbitron:wght@800;900&family=Cormorant+Garamond:wght@300;400&display=swap"></noscript>
+<link rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'" href="https://fonts.googleapis.com/css2?family=VT323&family=Inter+Tight:wght@400;500&family=IBM+Plex+Mono:wght@400&family=Caveat:wght@400&family=Orbitron:wght@800;900&family=Cormorant+Garamond:wght@300;400&display=swap">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&family=Inter+Tight:wght@400;500&family=IBM+Plex+Mono:wght@400&family=Caveat:wght@400&family=Orbitron:wght@800;900&family=Cormorant+Garamond:wght@300;400&display=swap"></noscript>
 <style>
   @property --ink  { syntax: '<color>'; inherits: true; initial-value: #0d0d0d; }
   @property --mute { syntax: '<color>'; inherits: true; initial-value: #7a7a7a; }
@@ -367,7 +367,7 @@
                 transition: opacity .55s cubic-bezier(.2,.7,.2,1), transform .55s cubic-bezier(.2,.7,.2,1), filter .55s ease;
                 transition-delay: calc(var(--i) * 45ms + 140ms); }
   /* projects are not ready yet: the list stays softly out of focus and untouchable */
-  .list[data-for="2"].on li { filter: blur(2.4px); opacity: .8; pointer-events: none; user-select: none; }
+  .list[data-for="2"].on li:not(.has-page) { filter: blur(2.4px); opacity: .8; pointer-events: none; user-select: none; }
 
   /* ---------- a track page: the still fills the screen (fades in out of a zoom blur); scroll for the film, the top picks and the story ---------- */
   .opage { position: fixed; inset: 0; z-index: 60; background: #0b0b0b; color: #fff; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; outline: none;
@@ -556,6 +556,44 @@
   @media (max-width: 900px) { .opage .cellsrow { grid-template-columns: 1fr; } .opage .cellsrow .cvid { justify-self: center; align-self: auto; aspect-ratio: 380 / 790; min-height: 0; } }
   .opage[data-pg="cells"] .big { max-width: calc(980px + 2 * clamp(24px, 5vw, 72px)); margin: 0 auto; padding: 0 clamp(24px, 5vw, 72px); }
   .opage .big { margin: 0; padding: 0; width: 100%; box-sizing: border-box; white-space: nowrap; overflow: hidden; text-align: center; font-weight: 500; text-transform: uppercase; line-height: 1; letter-spacing: -.035em; color: #e8dcc6; font-size: 9vw; }
+
+  /* ---------- Kespi: a product page in the style of kespidemo.carrd.co (VT323 headings, system body, pill buttons) ---------- */
+  .opage .kp { display: none; }
+  .opage[data-pg="kespi"] { background: #fff; color: #000; }
+  .opage[data-pg="kespi"] .hero, .opage[data-pg="kespi"] .more { display: none; }
+  .opage[data-pg="kespi"] .kp { display: block; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  body.op-open:has(#opage[data-pg="kespi"]) { --ink: #000; --mute: rgba(0,0,0,.5); }
+  body.op-open:has(#opage[data-pg="kespi"]) .veil:not(.veil2) { background-color: transparent; }
+  .kp h1, .kp h2 { font-family: "VT323", monospace; font-weight: 400; margin: 0; line-height: 1; }
+  .kp .in { max-width: 820px; margin: 0 auto; padding: 0 28px; text-align: center; box-sizing: border-box; }
+  .kp .top { padding: clamp(70px, 12vh, 130px) 0 40px; }
+  .kp .top h1 { font-size: clamp(76px, 15vw, 150px); letter-spacing: .02em; }
+  .kp .top h2 { font: 700 clamp(22px, 3.2vw, 30px)/1.25 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; margin: 18px 0 14px; }
+  .kp p { font-size: clamp(17px, 1.9vw, 21px); line-height: 1.55; margin: 0 0 18px; }
+  .kp .btns { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin: 28px 0 0; }
+  .kp .btn { display: inline-block; font-weight: 700; font-size: 17px; line-height: 1; padding: 12px 22px; border-radius: 52px; text-decoration: none; cursor: pointer; transition: transform .2s ease, filter .2s ease; }
+  .kp .btn:hover { transform: translateY(-2px); filter: brightness(1.12); }
+  .kp .g { background: #26422c; color: #9cb89d; } .kp .b { background: #3b4b75; color: #a5b3d6; } .kp .r { background: rgba(140,31,31,.74); color: #ffd9d9; }
+  .kp .shot { max-width: 1100px; margin: 20px auto 0; padding: 0 20px; box-sizing: border-box; }
+  .kp .shot img { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 30px 80px rgba(0,0,0,.18); background: #212722; aspect-ratio: 1619 / 971; }
+  .kp .what { padding: clamp(70px, 12vh, 120px) 0 clamp(60px, 10vh, 100px); }
+  .kp .what h1 { font-size: clamp(44px, 7vw, 58px); margin-bottom: 18px; }
+  .kp .feat { padding: clamp(56px, 10vh, 100px) 0; color: #fff; }
+  .kp .feat h1 { font-size: clamp(44px, 7vw, 58px); margin-bottom: 14px; }
+  .kp .f1 { background: #212722; } .kp .f2 { background: #26422c; } .kp .f3 { background: #3b4b75; } .kp .f4 { background: #1d2a21; } .kp .f5 { background: #000; }
+  .kp .buy { padding: clamp(70px, 12vh, 120px) 0; background: #f4f4f1; }
+  .kp .buy h1 { font-size: clamp(44px, 7vw, 58px); margin-bottom: 10px; }
+  .kp .price { font-family: "VT323", monospace; font-size: clamp(90px, 16vw, 140px); line-height: 1; margin: 8px 0 0; }
+  .kp .price small { display: block; font: 700 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; letter-spacing: .04em; opacity: .55; margin-top: 4px; text-transform: uppercase; }
+  .kp .try { padding: clamp(60px, 10vh, 100px) 0 40px; }
+  .kp .try h1, .kp .langs h1, .kp .knoba h1 { font-size: clamp(44px, 7vw, 58px); margin-bottom: 14px; }
+  .kp .langs { padding: 30px 0 60px; }
+  .kp .langs .row { display: flex; flex-wrap: wrap; gap: 22px; justify-content: center; align-items: center; margin-top: 16px; }
+  .kp .langs .row img { display: block; height: 72px; width: auto; }
+  .kp .knoba { padding: clamp(60px, 10vh, 100px) 0; background: #3b4b75; color: #fff; }
+  .kp .knoba .btn.g { background: #26422c; }
+  .kp .made { padding: 36px 0 90px; font-weight: 700; }
+  .kp .made a { color: inherit; }
   .opage .split { display: none; }
   .opage[data-pg="vonk"] { background: var(--vk, #0a2161); }
   .opage[data-pg="vonk"] .hero, .opage[data-pg="vonk"] .more { display: none; }
@@ -864,6 +902,48 @@
       <div class="meta"><h3 id="opTitle"></h3><p id="opSub"></p></div>
       <p class="sc">scroll</p>
     </section>
+    <section class="kp" data-pc="kespi">
+      <div class="top"><div class="in">
+        <h1>Kespi_</h1>
+        <h2>Pro sample libraries, minus the nerdy part.</h2>
+        <p>Kespi gives your scattered samples a home. It&rsquo;s a visual sample library designer for composers, simplicity first, with all the features to make your sounds come alive.</p>
+        <div class="btns"><a class="btn g" href="#kbuy" data-kjump>Get Kespi &middot; &euro;49</a><a class="btn b" href="#klearn" data-kjump>Learn more</a><a class="btn r" href="#kknoba" data-kjump>Knoba</a></div>
+      </div></div>
+      <div class="shot"><img src="https://kespidemo.carrd.co/assets/images/image06.jpg" width="1619" height="971" alt="The Kespi sample library designer" decoding="async"></div>
+      <div class="what" id="klearn"><div class="in">
+        <h1>What is Kespi?</h1>
+        <p><b>Where pro-level sample libraries meet composers who&rsquo;d rather create than code.</b></p>
+        <p>If you&rsquo;ve ever recorded a sound you loved, a found object, an odd instrument, something you sampled yourself, and wished you could turn it into a playable, professional library, this is for you. You do it all through a visual interface. No scripting, no manuals, no learning a sampler&rsquo;s native coding language.</p>
+        <p>Seasoned Kontakt/Decent Sampler developers are welcome to use it too. But it&rsquo;s built with composers in mind: the people with the sounds and the ideas, who just want an intuitive way to shape them into something they can actually play.</p>
+      </div></div>
+      <div class="feat f1"><div class="in"><h1>Drag and play</h1><p>Drag and drop the controls you want, ADSR, LFO, mic position sliders, and shape your library exactly as you envision it. With Drag and Play, your sample library is ready in minutes.</p></div></div>
+      <div class="feat f2"><div class="in"><h1>Function templates</h1><p>Need something more advanced, like an LFO? Kespi comes with ready-made templates. Drop one in, adapt it to your liking, and play.</p></div></div>
+      <div class="feat f3"><div class="in"><h1>Layers</h1><p>Kespi&rsquo;s Layers panel keeps your knobs, sliders, and controls organized, just like the design tools you already know. No chaos, just seamless creating.</p></div></div>
+      <div class="feat f4"><div class="in"><h1>Website app</h1><p>No installers, no extra apps, no clutter. Kespi runs 100% in your browser.</p></div></div>
+      <div class="feat f5"><div class="in"><h1>Oh, and it has dark mode</h1><p>We know creatives. We know long hours. Ease the strain on your eyes and go dark.</p></div></div>
+      <div class="what"><div class="in"><p>Now to be fully clear, Kespi is by no means trying to replace developers, in a world where people fear getting replaced by digital intelligence. Kespi is here simply to be a tool, and to allow composers into a broader world of sound design.</p></div></div>
+      <div class="buy" id="kbuy"><div class="in">
+        <h1>Get Kespi</h1>
+        <p>Turn your sounds into fully playable libraries.</p>
+        <div class="price">&euro;49<small>one-time purchase &middot; no subscription</small></div>
+        <div class="btns"><a class="btn g" href="https://workspace.kespi.eu/" target="_blank" rel="noopener">Buy Kespi &middot; &euro;49</a></div>
+      </div></div>
+      <div class="try"><div class="in">
+        <h1>Try Kespi</h1>
+        <p>Kespi is here. Turn your sounds into fully playable libraries.</p>
+        <div class="btns"><a class="btn g" href="https://kespi.basucamacho.workers.dev/" target="_blank" rel="noopener">Start creating</a></div>
+      </div></div>
+      <div class="langs"><div class="in">
+        <h1>Supported Languages</h1>
+        <div class="row"><img src="https://kespidemo.carrd.co/assets/images/image03.jpg" alt="" loading="lazy"><img src="https://kespidemo.carrd.co/assets/images/image04.png" alt="" loading="lazy"><img src="https://kespidemo.carrd.co/assets/images/image05.png" alt="" loading="lazy"></div>
+      </div></div>
+      <div class="knoba" id="kknoba"><div class="in">
+        <h1>Knoba</h1>
+        <p>Make your UI visuals within a few clicks. A free tool for making knobs, sliders and buttons for sample libraries.</p>
+        <div class="btns"><a class="btn g" href="https://knoba.basucamacho.workers.dev/" target="_blank" rel="noopener">Start designing</a></div>
+      </div></div>
+      <div class="made"><div class="in">Made by <a href="https://www.instagram.com/rbncreates/" target="_blank" rel="noopener">@rbncreates</a></div></div>
+    </section>
     <section class="more" data-pc="cells">
       <h2 class="big rv" id="cellsBig">Sounds that inspire</h2>
       <div class="cellsrow">
@@ -1061,7 +1141,7 @@
     ],
     2: [   // Projects: [title, short description, date]; leave a field '' to hide it
       ['The Composer Guide', '', ''],
-      ['Kespi', '', ''],
+      ['Kespi', 'Visual sample library designer', '€49', 'img/kespi.png', '', 'kespi'],
       ['Boardit', '', ''],
       ['Sounds on Pianobook', '', ''],
       ['Crescendo', '', ''],
@@ -1112,7 +1192,7 @@
         opage.classList.toggle('has-ttl', !!li.dataset.title);
         opage.setAttribute('aria-hidden', 'false');
         void opage.offsetWidth;
-        cur = 1; showPage(1);                               // the sidebar reads 'Music' while this page is open
+        { const pn = +(li.parentElement.dataset.for) || 1; cur = pn; showPage(pn); }   // the sidebar reads 'Music' (or 'Projects') while this page is open
         setTimeout(() => { if (opOpen) document.body.classList.add('op-open'); }, 650);   // the sidebar only turns white once the page has arrived
         opage.scrollTop = 0;
         opage.classList.add('on');
@@ -1131,6 +1211,8 @@
       fill();
     });
   });
+
+  document.querySelectorAll('[data-kjump]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const t = opage.querySelector(a.getAttribute('href')); if (t) opage.scrollTo({ top: t.offsetTop, behavior: 'smooth' }); }));
   const closeOp = () => { if (!opOpen || opSwitching) return; opOpen = false; setTimeout(() => { if (!opOpen) document.body.classList.remove('op-open'); }, 450); opage.classList.remove('on'); opage.setAttribute('aria-hidden', 'true'); stopAll(); setTimeout(() => { if (!opOpen) { opage.scrollTop = 0; resetVid(); } }, 800); };
   // picking anything in the sidebar leaves the track page
   items.forEach(el => el.addEventListener('click', () => { if (opOpen && openFlag && moved <= 6) closeOp(); }));
