@@ -14,8 +14,8 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://rbncreates.com/#ruben", "name": "Ruben Camacho", "alternateName": ["Rubén Camacho", "rbncreates", "rubenofficialmusic"], "url": "https://rbncreates.com/", "image": "https://rbncreates.com/og.jpg", "jobTitle": "Composer for film and media", "description": "Ruben Camacho is a media composer based in the Netherlands, originally from Costa Rica, and the founder of The Composer Guide.", "homeLocation": {"@type": "Country", "name": "Netherlands"}, "knowsAbout": ["Film scoring", "Media composition", "Orchestral and cinematic music", "Music production", "Sample libraries"], "alumniOf": {"@type": "CollegeOrUniversity", "name": "SAE Institute"}, "sameAs": ["https://rubenofficialmusic.carrd.co/", "https://thecomposerguide.com/"]}, {"@type": "WebSite", "@id": "https://rbncreates.com/#website", "url": "https://rbncreates.com/", "name": "Ruben Camacho", "alternateName": "rbncreates", "inLanguage": "en", "publisher": {"@id": "https://rbncreates.com/#ruben"}}, {"@type": "ProfilePage", "@id": "https://rbncreates.com/#page", "url": "https://rbncreates.com/", "name": "Ruben Camacho — composer for film & media", "mainEntity": {"@id": "https://rbncreates.com/#ruben"}, "isPartOf": {"@id": "https://rbncreates.com/#website"}, "dateModified": "2026-12-14"}, {"@type": "Organization", "@id": "https://rbncreates.com/composer-guide/#org", "name": "The Composer Guide", "url": "https://thecomposerguide.com/", "founder": {"@id": "https://rbncreates.com/#ruben"}}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'" href="https://fonts.googleapis.com/css2?family=VT323&family=Inter+Tight:wght@400;500&family=IBM+Plex+Mono:wght@400&family=Caveat:wght@400&family=Orbitron:wght@800;900&family=Cormorant+Garamond:wght@300;400&display=swap">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&family=Inter+Tight:wght@400;500&family=IBM+Plex+Mono:wght@400&family=Caveat:wght@400&family=Orbitron:wght@800;900&family=Cormorant+Garamond:wght@300;400&display=swap"></noscript>
+<link rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'" href="https://fonts.googleapis.com/css2?family=VT323&family=Inter:wght@300;400;500;800&family=Geist+Mono:wght@400;500&family=Inter+Tight:wght@400;500&family=IBM+Plex+Mono:wght@400&family=Caveat:wght@400&family=Orbitron:wght@800;900&family=Cormorant+Garamond:wght@300;400&display=swap">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&family=Inter:wght@300;400;500;800&family=Geist+Mono:wght@400;500&family=Inter+Tight:wght@400;500&family=IBM+Plex+Mono:wght@400&family=Caveat:wght@400&family=Orbitron:wght@800;900&family=Cormorant+Garamond:wght@300;400&display=swap"></noscript>
 <style>
   @property --ink  { syntax: '<color>'; inherits: true; initial-value: #0d0d0d; }
   @property --mute { syntax: '<color>'; inherits: true; initial-value: #7a7a7a; }
@@ -557,43 +557,111 @@
   .opage[data-pg="cells"] .big { max-width: calc(980px + 2 * clamp(24px, 5vw, 72px)); margin: 0 auto; padding: 0 clamp(24px, 5vw, 72px); }
   .opage .big { margin: 0; padding: 0; width: 100%; box-sizing: border-box; white-space: nowrap; overflow: hidden; text-align: center; font-weight: 500; text-transform: uppercase; line-height: 1; letter-spacing: -.035em; color: #e8dcc6; font-size: 9vw; }
 
-  /* ---------- Kespi: a product page in the style of kespidemo.carrd.co (VT323 headings, system body, pill buttons) ---------- */
+  /* ---------- Kespi: a product page (light, lowercase, floating mac windows, alternating feature rows) ---------- */
   .opage .kp { display: none; }
-  .opage[data-pg="kespi"] { background: #fff; color: #000; }
+  .opage[data-pg="kespi"] { background: #f5f5f5; color: #0a0a0a; }
   .opage[data-pg="kespi"] .hero, .opage[data-pg="kespi"] .more { display: none; }
-  .opage[data-pg="kespi"] .kp { display: block; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  .opage[data-pg="kespi"] .kp { display: block; font-family: "Inter", "Helvetica Neue", Arial, sans-serif; text-transform: lowercase; overflow: hidden; }
   body.op-open:has(#opage[data-pg="kespi"]) { --ink: #000; --mute: rgba(0,0,0,.5); }
   body.op-open:has(#opage[data-pg="kespi"]) .veil:not(.veil2) { background-color: transparent; }
-  .kp h1, .kp h2 { font-family: "VT323", monospace; font-weight: 400; margin: 0; line-height: 1; }
-  .kp .in { max-width: 820px; margin: 0 auto; padding: 0 28px; text-align: center; box-sizing: border-box; }
-  .kp .top { padding: clamp(70px, 12vh, 130px) 0 40px; }
-  .kp .top h1 { font-size: clamp(76px, 15vw, 150px); letter-spacing: .02em; }
-  .kp .top h2 { font: 700 clamp(22px, 3.2vw, 30px)/1.25 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; margin: 18px 0 14px; }
-  .kp p { font-size: clamp(17px, 1.9vw, 21px); line-height: 1.55; margin: 0 0 18px; }
-  .kp .btns { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin: 28px 0 0; }
-  .kp .btn { display: inline-block; font-weight: 700; font-size: 17px; line-height: 1; padding: 12px 22px; border-radius: 52px; text-decoration: none; cursor: pointer; transition: transform .2s ease, filter .2s ease; }
-  .kp .btn:hover { transform: translateY(-2px); filter: brightness(1.12); }
-  .kp .g { background: #26422c; color: #9cb89d; } .kp .b { background: #3b4b75; color: #a5b3d6; } .kp .r { background: rgba(140,31,31,.74); color: #ffd9d9; }
-  .kp .shot { max-width: 1100px; margin: 20px auto 0; padding: 0 20px; box-sizing: border-box; }
-  .kp .shot img { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 30px 80px rgba(0,0,0,.18); background: #212722; aspect-ratio: 1619 / 971; }
-  .kp .what { padding: clamp(70px, 12vh, 120px) 0 clamp(60px, 10vh, 100px); }
-  .kp .what h1 { font-size: clamp(44px, 7vw, 58px); margin-bottom: 18px; }
-  .kp .feat { padding: clamp(56px, 10vh, 100px) 0; color: #fff; }
-  .kp .feat h1 { font-size: clamp(44px, 7vw, 58px); margin-bottom: 14px; }
-  .kp .f1 { background: #212722; } .kp .f2 { background: #26422c; } .kp .f3 { background: #3b4b75; } .kp .f4 { background: #1d2a21; } .kp .f5 { background: #000; }
-  .kp .buy { padding: clamp(70px, 12vh, 120px) 0; background: #f4f4f1; }
-  .kp .buy h1 { font-size: clamp(44px, 7vw, 58px); margin-bottom: 10px; }
-  .kp .price { font-family: "VT323", monospace; font-size: clamp(90px, 16vw, 140px); line-height: 1; margin: 8px 0 0; }
-  .kp .price small { display: block; font: 700 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; letter-spacing: .04em; opacity: .55; margin-top: 4px; text-transform: uppercase; }
-  .kp .try { padding: clamp(60px, 10vh, 100px) 0 40px; }
-  .kp .try h1, .kp .langs h1, .kp .knoba h1 { font-size: clamp(44px, 7vw, 58px); margin-bottom: 14px; }
-  .kp .langs { padding: 30px 0 60px; }
-  .kp .langs .row { display: flex; flex-wrap: wrap; gap: 22px; justify-content: center; align-items: center; margin-top: 16px; }
-  .kp .langs .row img { display: block; height: 72px; width: auto; }
-  .kp .knoba { padding: clamp(60px, 10vh, 100px) 0; background: #3b4b75; color: #fff; }
-  .kp .knoba .btn.g { background: #26422c; }
-  .kp .made { padding: 36px 0 90px; font-weight: 700; }
-  .kp .made a { color: inherit; }
+  .kp * { box-sizing: border-box; }
+  .kp h1, .kp h2, .kp h3, .kp p { margin: 0; font-weight: 500; }
+  .kp .mono { font-family: "Geist Mono", ui-monospace, Menlo, monospace; font-size: 13px; letter-spacing: .02em; }
+  .kp .wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+  .kp .pill { display: inline-flex; align-items: center; gap: 8px; font: 500 15px/1 "Inter", sans-serif; text-transform: lowercase; padding: 13px 24px; border-radius: 99px; text-decoration: none; color: #0a0a0a; cursor: pointer;
+              background: linear-gradient(#fff, #ececec); box-shadow: 0 1px 2px rgba(0,0,0,.18), inset 0 1px 0 #fff; transition: transform .2s ease; }
+  .kp .pill:hover { transform: translateY(-2px); }
+  .kp .pill.blue { color: #fff; background: linear-gradient(#7fb6ff, #2c7cf5); box-shadow: 0 1px 2px rgba(20,60,160,.4), inset 0 1px 0 rgba(255,255,255,.55); }
+  .kp .pill.dark { color: #fff; background: linear-gradient(#3a3a3a, #0a0a0a); box-shadow: 0 1px 2px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.2); }
+  .kp .note { font-size: 12px; opacity: .5; margin-top: 10px; }
+  /* mac window */
+  .kp .win { background: #fff; border-radius: 12px; box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 18px 50px rgba(0,0,0,.14); overflow: hidden; text-align: left; }
+  .kp .win .bar { display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 11px; background: #f0f0f0; border-bottom: 1px solid rgba(0,0,0,.07); position: relative; }
+  .kp .win .bar i { width: 10px; height: 10px; border-radius: 50%; background: #ff5f57; } .kp .win .bar i:nth-child(2) { background: #febc2e; } .kp .win .bar i:nth-child(3) { background: #28c840; }
+  .kp .win .bar b { position: absolute; left: 0; right: 0; text-align: center; font: 400 11px "Geist Mono", monospace; opacity: .5; }
+  .kp .win .body { padding: 18px; }
+  .kp .win.dk { background: #17191a; color: #e9ece9; } .kp .win.dk .bar { background: #222526; border-color: rgba(255,255,255,.08); } .kp .win.dk .bar b { color: #fff; }
+  /* controls */
+  .kp .knob { width: 52px; height: 52px; border-radius: 50%; border: 2px solid currentColor; position: relative; cursor: pointer; flex: none; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+  .kp .knob::after { content: ""; position: absolute; left: calc(50% - 1px); top: 5px; width: 2px; height: 17px; background: currentColor; border-radius: 2px; transform-origin: 50% 21px; transform: rotate(var(--r, 40deg)); transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+  .kp .sl { width: 8px; height: 66px; border-radius: 8px; background: rgba(128,128,128,.28); position: relative; flex: none; }
+  .kp .sl::after { content: ""; position: absolute; left: -4px; right: -4px; height: 12px; border-radius: 4px; background: currentColor; bottom: var(--v, 30%); }
+  .kp .row { display: flex; gap: 16px; align-items: flex-end; flex-wrap: wrap; }
+  /* hero */
+  .kp .hero2 { position: relative; padding: clamp(80px, 13vh, 130px) 0 40px; text-align: center; }
+  .kp .hero2 .wm { font: 400 clamp(84px, 15vw, 150px)/1 "VT323", monospace; letter-spacing: .01em; text-transform: none; }
+  .kp .hero2 .sub { font-size: clamp(17px, 2vw, 21px); opacity: .75; margin: 6px 0 26px; font-weight: 400; }
+  .kp .hero2 .ctas { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .kp .kfl { position: absolute; z-index: 0; width: clamp(130px, 15vw, 190px); animation: kfl 7s ease-in-out infinite; }
+  .kp .kfl .win .body { padding: 12px; }
+  .kp .kfl .knob { width: 38px; height: 38px; } .kp .kfl .knob::after { top: 4px; height: 12px; transform-origin: 50% 15px; }
+  .kp .kfl.a { left: 2%; top: 9%; transform: rotate(-5deg); } .kp .kfl.b { right: 2%; top: 6%; transform: rotate(4deg); animation-delay: -2s; }
+  .kp .kfl.c { left: 6%; top: 52%; transform: rotate(3deg); animation-delay: -4s; } .kp .kfl.d { right: 5%; top: 50%; transform: rotate(-4deg); animation-delay: -1s; }
+  @keyframes kfl { 0%,100% { translate: 0 0; } 50% { translate: 0 -10px; } }
+  .kp .kao { position: absolute; font: 400 14px "Geist Mono", monospace; opacity: .45; text-transform: none; }
+  .kp .hero2 .inner { position: relative; z-index: 1; }
+  .kp .kshot { margin: 46px auto 0; max-width: 1080px; padding: 0 20px; position: relative; z-index: 1; }
+  .kp .kshot .win img { display: block; width: 100%; height: auto; aspect-ratio: 1619 / 971; background: #212722; }
+  /* intro */
+  .kp .intro { padding: clamp(80px, 14vh, 140px) 0 clamp(40px, 8vh, 80px); text-align: center; }
+  .kp .intro h2 { font-size: clamp(36px, 6vw, 56px); letter-spacing: -.03em; line-height: 1.05; }
+  .kp .intro p { max-width: 640px; margin: 20px auto 0; font-size: 18px; line-height: 1.55; font-weight: 400; opacity: .75; }
+  .kp .intro p + p { margin-top: 14px; }
+  /* feature rows */
+  .kp .feat { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(30px, 6vw, 90px); align-items: center; padding: clamp(40px, 8vh, 80px) 0; }
+  .kp .feat:nth-of-type(even) { grid-template-columns: 1fr 1.15fr; } .kp .feat:nth-of-type(even) .win { order: 2; }
+  .kp .feat .tt { font-size: clamp(26px, 3.2vw, 34px); letter-spacing: -.025em; }
+  .kp .feat .tp { font-size: 16px; line-height: 1.6; opacity: .65; margin-top: 12px; font-weight: 400; }
+  .kp .bubble { display: inline-block; background: linear-gradient(#5aa4ff, #2c7cf5); color: #fff; border-radius: 20px; padding: 9px 16px; font-size: 15px; margin-bottom: 18px; position: relative; }
+  .kp .bubble::after { content: ""; position: absolute; right: 8px; bottom: -4px; width: 12px; height: 12px; background: #2c7cf5; border-radius: 0 0 14px 0; transform: skewX(-20deg); }
+  .kp .pal { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 18px; }
+  .kp .pal span { border: 1px solid rgba(0,0,0,.12); border-radius: 8px; padding: 9px 0; text-align: center; font: 400 11px "Geist Mono", monospace; background: #fafafa; }
+  .kp .tpl { display: flex; flex-direction: column; gap: 8px; }
+  .kp .tpl div { display: flex; justify-content: space-between; align-items: center; border: 1px solid rgba(0,0,0,.1); border-radius: 9px; padding: 10px 12px; font: 400 12px "Geist Mono", monospace; background: #fafafa; }
+  .kp .tpl div em { font-style: normal; background: #0a0a0a; color: #fff; border-radius: 99px; padding: 3px 9px; font-size: 10px; }
+  .kp .lay div { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 8px; font: 400 12px "Geist Mono", monospace; }
+  .kp .lay div:nth-child(2) { background: #eef4ff; } .kp .lay div.in2 { padding-left: 28px; opacity: .7; }
+  .kp .lay div::before { content: ""; width: 9px; height: 9px; border-radius: 3px; background: currentColor; opacity: .35; }
+  .kp .url { margin: 0 auto; width: 62%; text-align: center; background: #fff; border-radius: 6px; font: 400 10px "Geist Mono", monospace; padding: 4px 0; position: relative; z-index: 1; }
+  .kp .toggle { display: inline-flex; background: rgba(128,128,128,.22); border-radius: 99px; padding: 3px; margin-bottom: 16px; font: 500 12px "Inter", sans-serif; }
+  .kp .toggle button { all: unset; cursor: pointer; padding: 6px 14px; border-radius: 99px; text-transform: lowercase; }
+  .kp .toggle button.on { background: #fff; color: #000; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
+  /* who */
+  .kp .who { padding: clamp(60px, 11vh, 110px) 0; text-align: center; }
+  .kp .who h2, .kp .pricing h2, .kp .faq h2, .kp .kn h2 { font-size: clamp(34px, 5.4vw, 50px); letter-spacing: -.03em; }
+  .kp .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 34px; text-align: left; }
+  .kp .card { background: #fff; border-radius: 16px; padding: 24px; box-shadow: 0 0 0 1px rgba(0,0,0,.06); }
+  .kp .card h3 { font-size: 19px; letter-spacing: -.02em; } .kp .card p { font-size: 15px; line-height: 1.55; opacity: .65; margin-top: 8px; font-weight: 400; }
+  /* pricing */
+  .kp .pricing { padding: clamp(60px, 11vh, 110px) 0; text-align: center; }
+  .kp .pc { max-width: 440px; margin: 34px auto 0; background: #1d2a21; color: #f3f6f3; border-radius: 22px; padding: 34px 32px; text-align: left; box-shadow: 0 30px 70px rgba(20,40,25,.3); }
+  .kp .pc .pr { font-size: 78px; letter-spacing: -.05em; line-height: 1; font-weight: 500; }
+  .kp .pc .pr small { font: 400 14px "Geist Mono", monospace; letter-spacing: 0; opacity: .6; margin-left: 8px; }
+  .kp .pc ul { list-style: none; padding: 0; margin: 22px 0 26px; display: grid; gap: 10px; font-size: 15px; font-weight: 400; }
+  .kp .pc li::before { content: "✓"; margin-right: 10px; color: #8fd19e; }
+  .kp .pc .pill { width: 100%; justify-content: center; }
+  .kp .pricing .try { margin-top: 18px; font-size: 14px; opacity: .7; }
+  .kp .pricing .try a { color: inherit; }
+  /* knoba */
+  .kp .kn { padding: 20px 0 clamp(60px, 10vh, 100px); }
+  .kp .knb { background: #3b4b75; color: #fff; border-radius: 22px; padding: clamp(30px, 5vw, 54px); display: grid; grid-template-columns: 1.2fr 1fr; gap: 30px; align-items: center; }
+  .kp .knb p { margin-top: 12px; font-size: 16px; line-height: 1.55; opacity: .8; font-weight: 400; }
+  .kp .knb .pill { margin-top: 22px; }
+  /* faq */
+  .kp .faq { padding: clamp(40px, 8vh, 80px) 0; max-width: 720px; margin: 0 auto; }
+  .kp .faq h2 { text-align: center; margin-bottom: 28px; }
+  .kp details { border-bottom: 1px solid rgba(0,0,0,.12); padding: 18px 0; }
+  .kp summary { cursor: pointer; font-size: 18px; letter-spacing: -.01em; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  .kp summary::-webkit-details-marker { display: none; } .kp summary::after { content: "+"; opacity: .5; font-size: 22px; line-height: 1; }
+  .kp details[open] summary::after { content: "–"; }
+  .kp details p { margin-top: 12px; font-size: 15.5px; line-height: 1.6; opacity: .7; font-weight: 400; text-transform: none; }
+  .kp .made { text-align: center; padding: 40px 0 90px; font-size: 13px; opacity: .6; } .kp .made a { color: inherit; }
+  @media (max-width: 820px) {
+    .kp .kfl, .kp .kao { display: none; }
+    .kp .feat, .kp .feat:nth-of-type(even) { grid-template-columns: 1fr; gap: 22px; } .kp .feat:nth-of-type(even) .win { order: 0; }
+    .kp .cards, .kp .knb { grid-template-columns: 1fr; }
+    .kp .pc .pr { font-size: 64px; }
+  }
   .opage .split { display: none; }
   .opage[data-pg="vonk"] { background: var(--vk, #0a2161); }
   .opage[data-pg="vonk"] .hero, .opage[data-pg="vonk"] .more { display: none; }
@@ -903,46 +971,86 @@
       <p class="sc">scroll</p>
     </section>
     <section class="kp" data-pc="kespi">
-      <div class="top"><div class="in">
-        <h1>Kespi_</h1>
-        <h2>Pro sample libraries, minus the nerdy part.</h2>
-        <p>Kespi gives your scattered samples a home. It&rsquo;s a visual sample library designer for composers, simplicity first, with all the features to make your sounds come alive.</p>
-        <div class="btns"><a class="btn g" href="#kbuy" data-kjump>Get Kespi &middot; &euro;49</a><a class="btn b" href="#klearn" data-kjump>Learn more</a><a class="btn r" href="#kknoba" data-kjump>Knoba</a></div>
+      <div class="hero2">
+        <div class="kfl a"><div class="win"><div class="bar"><i></i><i></i><i></i></div><div class="body"><div class="row"><span class="knob" style="--r:-50deg"></span><span class="knob" style="--r:70deg"></span></div></div></div></div>
+        <div class="kfl b"><div class="win dk"><div class="bar"><i></i><i></i><i></i></div><div class="body"><div class="row"><span class="sl" style="--v:70%"></span><span class="sl" style="--v:30%"></span><span class="sl" style="--v:55%"></span><span class="knob" style="--r:20deg"></span></div></div></div></div>
+        <div class="kfl c"><div class="win"><div class="bar"><i></i><i></i><i></i></div><div class="body"><div class="row"><span class="sl" style="--v:45%"></span><span class="sl" style="--v:80%"></span><span class="knob" style="--r:100deg"></span></div></div></div></div>
+        <div class="kfl d"><div class="win"><div class="bar"><i></i><i></i><i></i></div><div class="body"><div class="row"><span class="knob" style="--r:-20deg"></span><span class="knob" style="--r:55deg"></span></div></div></div></div>
+        <span class="kao" style="left:24%;top:7%">^ &omega; ^</span><span class="kao" style="right:22%;top:33%">( &middot;_&middot;)</span>
+        <div class="inner wrap">
+          <h1 class="wm">kespi_</h1>
+          <p class="sub">pro sample libraries, minus the nerdy part.</p>
+          <div class="ctas"><a class="pill blue" href="#kbuy" data-kjump>get kespi &middot; &euro;49</a><a class="pill" href="https://kespi.basucamacho.workers.dev/" target="_blank" rel="noopener">try it in your browser</a></div>
+          <p class="note mono">one-time purchase &middot; runs 100% in your browser &middot; no installer</p>
+        </div>
+        <div class="kshot"><div class="win"><div class="bar"><i></i><i></i><i></i><b>kespi</b></div><img src="https://kespidemo.carrd.co/assets/images/image06.jpg" width="1619" height="971" alt="The Kespi sample library designer" decoding="async"></div></div>
+      </div>
+
+      <div class="intro wrap" id="klearn">
+        <h2>finally build the library.</h2>
+        <p>kespi gives your scattered samples a home. it&rsquo;s a visual sample library designer for composers, simplicity first, with all the features to make your sounds come alive.</p>
+        <p>recorded a sound you loved, a found object, an odd instrument? turn it into a playable, professional library. no scripting, no manuals, no learning a sampler&rsquo;s native coding language.</p>
+      </div>
+
+      <div class="wrap">
+        <div class="feat">
+          <div class="win"><div class="bar"><i></i><i></i><i></i><b>add control</b></div><div class="body">
+            <div class="pal"><span>knob</span><span>slider</span><span>button</span><span>menu</span><span>adsr</span><span>lfo</span><span>mic pos.</span><span>label</span></div>
+            <div class="row"><span class="knob" style="--r:-40deg"></span><span class="knob" style="--r:60deg"></span><span class="sl" style="--v:60%"></span><span class="sl" style="--v:25%"></span><span class="sl" style="--v:75%"></span></div>
+          </div></div>
+          <div><div class="bubble">no scripting. no manuals.</div><h3 class="tt">drag and play</h3><p class="tp">drag and drop the controls you want, adsr, lfo, mic position sliders, and shape your library exactly as you envision it. your sample library is ready in minutes.</p></div>
+        </div>
+        <div class="feat">
+          <div class="win"><div class="bar"><i></i><i></i><i></i><b>templates</b></div><div class="body"><div class="tpl"><div>lfo &middot; tremolo<em>drop in</em></div><div>adsr &middot; amp envelope<em>drop in</em></div><div>mic position mixer<em>drop in</em></div></div></div></div>
+          <div><h3 class="tt">function templates</h3><p class="tp">need something more advanced, like an lfo? kespi comes with ready-made templates. drop one in, adapt it to your liking, and play.</p></div>
+        </div>
+        <div class="feat">
+          <div class="win"><div class="bar"><i></i><i></i><i></i><b>layers</b></div><div class="body lay"><div>main gfx</div><div>group &middot; filter</div><div class="in2">cutoff knob</div><div class="in2">resonance knob</div><div>group &middot; envelope</div></div></div>
+          <div><h3 class="tt">layers</h3><p class="tp">kespi&rsquo;s layers panel keeps your knobs, sliders, and controls organized, just like the design tools you already know. no chaos, just seamless creating.</p></div>
+        </div>
+        <div class="feat">
+          <div class="win"><div class="bar"><i></i><i></i><i></i><span class="url">in your browser</span></div><div class="body" style="text-align:center;padding:40px 18px"><div class="mono" style="opacity:.55">no installers</div><div style="font-size:34px;letter-spacing:-.03em;margin:6px 0">no extra apps</div><div class="mono" style="opacity:.55">no clutter</div></div></div>
+          <div><h3 class="tt">website app</h3><p class="tp">kespi runs 100% in your browser. open it and start creating.</p></div>
+        </div>
+        <div class="feat">
+          <div class="win" id="kdark"><div class="bar"><i></i><i></i><i></i><b>appearance</b></div><div class="body"><div class="toggle"><button class="on" data-k="l">light</button><button data-k="d">dark</button></div><div class="row"><span class="knob" style="--r:30deg"></span><span class="sl" style="--v:60%"></span><span class="sl" style="--v:35%"></span></div></div></div>
+          <div><h3 class="tt">oh, and it has dark mode</h3><p class="tp">we know creatives. we know long hours. ease the strain on your eyes and go dark. (go on, try the toggle.)</p></div>
+        </div>
+      </div>
+
+      <div class="who wrap">
+        <h2>kespi, your way.</h2>
+        <div class="cards">
+          <div class="card"><h3>composers</h3><p>you have the sounds and the ideas. shape them into something you can actually play, without learning to code.</p></div>
+          <div class="card"><h3>sound designers</h3><p>turn recorded and found sounds into polished libraries with a visual interface and ready-made templates.</p></div>
+          <div class="card"><h3>kontakt &amp; decent sampler devs</h3><p>seasoned developers are welcome too. kespi is a tool for composers, not a replacement for developers.</p></div>
+        </div>
+      </div>
+
+      <div class="pricing wrap" id="kbuy">
+        <h2>pay once. own it.</h2>
+        <div class="pc">
+          <div class="pr">&euro;49<small>one-time</small></div>
+          <ul><li>visual library designer</li><li>drag and play controls</li><li>function templates</li><li>layers panel</li><li>dark mode</li><li>runs in your browser</li></ul>
+          <a class="pill blue" href="https://workspace.kespi.eu/" target="_blank" rel="noopener">get kespi &middot; &euro;49</a>
+        </div>
+        <p class="try">not sure yet? <a href="https://kespi.basucamacho.workers.dev/" target="_blank" rel="noopener">start creating</a> in your browser first.</p>
+      </div>
+
+      <div class="kn wrap" id="kknoba"><div class="knb">
+        <div><h2>meet knoba.</h2><p>make your ui visuals within a few clicks. a free tool for making knobs, sliders and buttons for sample libraries.</p><a class="pill" href="https://knoba.basucamacho.workers.dev/" target="_blank" rel="noopener">start designing</a></div>
+        <div class="win dk"><div class="bar"><i></i><i></i><i></i><b>knoba</b></div><div class="body"><div class="row"><span class="knob" style="--r:-30deg"></span><span class="knob" style="--r:80deg"></span><span class="sl" style="--v:65%"></span><span class="sl" style="--v:40%"></span></div></div></div>
       </div></div>
-      <div class="shot"><img src="https://kespidemo.carrd.co/assets/images/image06.jpg" width="1619" height="971" alt="The Kespi sample library designer" decoding="async"></div>
-      <div class="what" id="klearn"><div class="in">
-        <h1>What is Kespi?</h1>
-        <p><b>Where pro-level sample libraries meet composers who&rsquo;d rather create than code.</b></p>
-        <p>If you&rsquo;ve ever recorded a sound you loved, a found object, an odd instrument, something you sampled yourself, and wished you could turn it into a playable, professional library, this is for you. You do it all through a visual interface. No scripting, no manuals, no learning a sampler&rsquo;s native coding language.</p>
-        <p>Seasoned Kontakt/Decent Sampler developers are welcome to use it too. But it&rsquo;s built with composers in mind: the people with the sounds and the ideas, who just want an intuitive way to shape them into something they can actually play.</p>
-      </div></div>
-      <div class="feat f1"><div class="in"><h1>Drag and play</h1><p>Drag and drop the controls you want, ADSR, LFO, mic position sliders, and shape your library exactly as you envision it. With Drag and Play, your sample library is ready in minutes.</p></div></div>
-      <div class="feat f2"><div class="in"><h1>Function templates</h1><p>Need something more advanced, like an LFO? Kespi comes with ready-made templates. Drop one in, adapt it to your liking, and play.</p></div></div>
-      <div class="feat f3"><div class="in"><h1>Layers</h1><p>Kespi&rsquo;s Layers panel keeps your knobs, sliders, and controls organized, just like the design tools you already know. No chaos, just seamless creating.</p></div></div>
-      <div class="feat f4"><div class="in"><h1>Website app</h1><p>No installers, no extra apps, no clutter. Kespi runs 100% in your browser.</p></div></div>
-      <div class="feat f5"><div class="in"><h1>Oh, and it has dark mode</h1><p>We know creatives. We know long hours. Ease the strain on your eyes and go dark.</p></div></div>
-      <div class="what"><div class="in"><p>Now to be fully clear, Kespi is by no means trying to replace developers, in a world where people fear getting replaced by digital intelligence. Kespi is here simply to be a tool, and to allow composers into a broader world of sound design.</p></div></div>
-      <div class="buy" id="kbuy"><div class="in">
-        <h1>Get Kespi</h1>
-        <p>Turn your sounds into fully playable libraries.</p>
-        <div class="price">&euro;49<small>one-time purchase &middot; no subscription</small></div>
-        <div class="btns"><a class="btn g" href="https://workspace.kespi.eu/" target="_blank" rel="noopener">Buy Kespi &middot; &euro;49</a></div>
-      </div></div>
-      <div class="try"><div class="in">
-        <h1>Try Kespi</h1>
-        <p>Kespi is here. Turn your sounds into fully playable libraries.</p>
-        <div class="btns"><a class="btn g" href="https://kespi.basucamacho.workers.dev/" target="_blank" rel="noopener">Start creating</a></div>
-      </div></div>
-      <div class="langs"><div class="in">
-        <h1>Supported Languages</h1>
-        <div class="row"><img src="https://kespidemo.carrd.co/assets/images/image03.jpg" alt="" loading="lazy"><img src="https://kespidemo.carrd.co/assets/images/image04.png" alt="" loading="lazy"><img src="https://kespidemo.carrd.co/assets/images/image05.png" alt="" loading="lazy"></div>
-      </div></div>
-      <div class="knoba" id="kknoba"><div class="in">
-        <h1>Knoba</h1>
-        <p>Make your UI visuals within a few clicks. A free tool for making knobs, sliders and buttons for sample libraries.</p>
-        <div class="btns"><a class="btn g" href="https://knoba.basucamacho.workers.dev/" target="_blank" rel="noopener">Start designing</a></div>
-      </div></div>
-      <div class="made"><div class="in">Made by <a href="https://www.instagram.com/rbncreates/" target="_blank" rel="noopener">@rbncreates</a></div></div>
+
+      <div class="faq wrap">
+        <h2>frequently asked questions</h2>
+        <details><summary>do i need to know how to code?</summary><p>no. you build everything through a visual interface: no scripting, no manuals, no learning a sampler&rsquo;s native coding language.</p></details>
+        <details><summary>do i need to install anything?</summary><p>no. kespi is a website app that runs 100% in your browser.</p></details>
+        <details><summary>is it a subscription?</summary><p>no. kespi is &euro;49, paid once.</p></details>
+        <details><summary>is it for developers too?</summary><p>yes. experienced kontakt and decent sampler developers are welcome to use it, though it&rsquo;s built with composers in mind.</p></details>
+        <details><summary>what is knoba?</summary><p>a free companion tool for making knobs, sliders and buttons for your sample libraries.</p></details>
+      </div>
+      <div class="made">made by <a href="https://www.instagram.com/rbncreates/" target="_blank" rel="noopener">@rbncreates</a></div>
     </section>
     <section class="more" data-pc="cells">
       <h2 class="big rv" id="cellsBig">Sounds that inspire</h2>
@@ -1213,6 +1321,9 @@
   });
 
   document.querySelectorAll('[data-kjump]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const t = opage.querySelector(a.getAttribute('href')); if (t) opage.scrollTo({ top: t.offsetTop, behavior: 'smooth' }); }));
+
+  document.querySelectorAll('.kp .knob').forEach(k => k.addEventListener('click', () => k.style.setProperty('--r', (Math.random() * 280 - 140).toFixed(0) + 'deg')));
+  document.querySelectorAll('#kdark .toggle button').forEach(b => b.addEventListener('click', () => { const w = document.getElementById('kdark'); w.classList.toggle('dk', b.dataset.k === 'd'); w.querySelectorAll('.toggle button').forEach(x => x.classList.toggle('on', x === b)); }));
   const closeOp = () => { if (!opOpen || opSwitching) return; opOpen = false; setTimeout(() => { if (!opOpen) document.body.classList.remove('op-open'); }, 450); opage.classList.remove('on'); opage.setAttribute('aria-hidden', 'true'); stopAll(); setTimeout(() => { if (!opOpen) { opage.scrollTop = 0; resetVid(); } }, 800); };
   // picking anything in the sidebar leaves the track page
   items.forEach(el => el.addEventListener('click', () => { if (opOpen && openFlag && moved <= 6) closeOp(); }));
