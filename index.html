@@ -561,7 +561,7 @@
   .opage .kp { display: none; }
   .opage[data-pg="kespi"] { background: #efe9dd; color: #111; }
   .opage[data-pg="kespi"] .hero, .opage[data-pg="kespi"] .more { display: none; }
-  .opage[data-pg="kespi"] .kp { display: block; overflow: hidden; font-family: "Inter", "Helvetica Neue", Arial, sans-serif; text-transform: lowercase;
+  .opage[data-pg="kespi"] .kp { display: block; overflow: clip; position: relative; font-family: "Inter", "Helvetica Neue", Arial, sans-serif; text-transform: lowercase;
     --paper: #efe9dd; --ink: #111; --or: #ff5a1f; --li: #c9f27a; --sky: #a9d4ff; --pk: #ffc2d9; }
   body.op-open:has(#opage[data-pg="kespi"]) { --ink: #111; --mute: rgba(0,0,0,.5); }
   body.op-open:has(#opage[data-pg="kespi"]) .veil:not(.veil2) { background-color: transparent; }
@@ -583,13 +583,53 @@
   .kp .kh .ksub { font-size: clamp(20px, 3vw, 30px); font-weight: 800; letter-spacing: -.02em; margin: 26px auto 8px; max-width: 760px; line-height: 1.15; }
   .kp .kh .kp2 { font-size: 17px; line-height: 1.55; max-width: 560px; margin: 0 auto 28px; opacity: .72; text-transform: none; }
   .kp .kh .kcta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
-  .kp .ksticker { position: absolute; z-index: 3; font: 800 15px/1.1 "Inter", sans-serif; text-align: center; padding: 14px 16px; border: 2.5px solid #111; border-radius: 50%; width: 112px; height: 112px; display: flex; align-items: center; justify-content: center; box-shadow: 3px 3px 0 #111; animation: kwob 5s ease-in-out infinite; }
-  .kp .ksticker.s1 { left: 6%; top: 15%; background: var(--li); rotate: -12deg; } .kp .ksticker.s2 { right: 6%; top: 8%; background: var(--pk); rotate: 10deg; animation-delay: -2s; } .kp .ksticker.s3 { right: 11%; top: 52%; background: var(--sky); rotate: -6deg; animation-delay: -3.5s; }
-  @keyframes kwob { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-10px) rotate(4deg); } }
   .kp .kshot { max-width: 1120px; margin: 54px auto 0; padding: 0 20px; }
   .kp .kframe { background: #fff; border: 3px solid #111; border-radius: 18px; box-shadow: 10px 10px 0 #111; overflow: hidden; }
   .kp .kframe img { display: block; width: 100%; height: auto; }
   .kp .kshot .kframe { rotate: -1.2deg; transition: rotate .4s ease; } .kp .kshot .kframe:hover { rotate: 0deg; }
+  .kp .kbg { position: sticky; top: 0; height: 100vh; height: 100dvh; margin-bottom: -100vh; margin-bottom: -100dvh; z-index: 0; pointer-events: none; background: url(img/kespi-blur.avif) center / cover no-repeat; opacity: .4; mix-blend-mode: multiply; filter: blur(3px); transform: scale(1.06); }
+  .kp > *:not(.kbg) { position: relative; z-index: 1; }
+  /* try it: one horizontal slider on a kontakt-size panel + the routing rack */
+  .kp .ktry2 { display: grid; grid-template-columns: minmax(0, 600px) minmax(0, 1fr); gap: 26px; margin-top: 50px; align-items: start; }
+  .kp .kpanelw { border: 3px solid #111; border-radius: 16px; box-shadow: 8px 8px 0 #111; overflow: hidden; background: #fff; }
+  .kp .kpanel { position: relative; width: 100%; aspect-ratio: 2 / 1; cursor: crosshair; touch-action: none; user-select: none; -webkit-user-select: none;
+    background: linear-gradient(rgba(0,0,0,.05) 1px, transparent 1px) 0 0 / 100% 6.6667%, linear-gradient(90deg, rgba(0,0,0,.05) 1px, transparent 1px) 0 0 / 3.3333% 100%, #fff; }
+  .kp .kpanel .khead { position: absolute; left: 0; right: 0; top: 0; height: 15.33%; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 70px 0 12px; font: 600 clamp(8px, 1.5vw, 11.5px) "Inter", sans-serif; text-transform: none; color: #b0771a; border-bottom: 1.5px dashed #c98a1e; background: repeating-linear-gradient(135deg, #f7ecd9 0 12px, #fdf8ee 12px 24px); cursor: not-allowed; }
+  .kp .kpanel .ksz { position: absolute; right: 8px; top: 6px; font: 400 10px "Geist Mono", monospace; text-transform: none; background: #fff; border: 1px solid rgba(0,0,0,.15); border-radius: 99px; padding: 2px 8px; color: #888; }
+  .kp .kpanel .khint { position: absolute; left: 0; right: 0; top: 55%; text-align: center; font: 400 clamp(20px, 3.4vw, 30px)/1 "VT323", monospace; text-transform: none; color: rgba(0,0,0,.35); pointer-events: none; animation: kbl 1.6s steps(1) infinite; }
+  .kp .kpanel.has .khint { display: none; }
+  .kp .ksl { position: absolute; width: 20%; height: 8.6%; border: 1.5px solid #bbb; border-radius: 6px; background: #fff; cursor: grab; display: none; }
+  .kp .kpanel.has .ksl { display: block; animation: kpop .3s cubic-bezier(.2,1.6,.4,1); }
+  .kp .ksl::before { content: ""; position: absolute; left: 4%; top: 22%; bottom: 22%; width: 13%; background: #111; border-radius: 3px; }
+  .kp .ksl::after { content: ""; position: absolute; inset: -5px; border: 1.5px dashed #111; border-radius: 9px; }
+  .kp .ksl b { position: absolute; left: 0; bottom: calc(100% + 8px); font: 500 clamp(9px, 1.6vw, 12px) "Geist Mono", monospace; text-transform: none; white-space: nowrap; }
+  @keyframes kpop { from { transform: scale(.5); opacity: 0; } }
+  .kp .kside { display: flex; flex-direction: column; gap: 16px; }
+  .kp .kseg { display: inline-flex; align-self: flex-start; border: 2.5px solid #111; border-radius: 12px; overflow: hidden; background: #fff; box-shadow: 4px 4px 0 #111; }
+  .kp .kseg button { all: unset; cursor: pointer; font: 700 15px "Inter", sans-serif; padding: 11px 20px; text-transform: lowercase; } .kp .kseg button + button { border-left: 2.5px solid #111; }
+  .kp .kseg button.on { background: #111; color: #fff; }
+  .kp .krack { background: #fff; border: 3px solid #111; border-radius: 16px; box-shadow: 6px 6px 0 #111; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+  .kp .krack .kt { font: 500 11px "Geist Mono", monospace; opacity: .55; margin-bottom: 2px; }
+  .kp .kbar { display: flex; align-items: center; gap: 8px; border: 1px solid rgba(0,0,0,.14); border-left: 5px solid #c9a227; border-radius: 8px; padding: 7px; background: #f6f5f1; }
+  .kp .kbar.snd { border-left-color: #3aa0a0; } .kp .kbar.mn { border-left-color: #8a7dc9; }
+  .kp .kbar > span { flex: none; width: 52px; font: 700 10.5px/1.2 "Inter", sans-serif; text-transform: none; color: #555; }
+  .kp .kbar > div { flex: 1; display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; }
+  .kp .kslot { height: 36px; border: 1px dashed rgba(0,0,0,.3); border-radius: 6px; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; font: 400 9px "Geist Mono", monospace; text-transform: none; color: #aaa; overflow: hidden; min-width: 0; }
+  .kp .kbar.snd .kslot { cursor: pointer; } .kp .kbar.snd .kslot:hover { border-color: #3aa0a0; }
+  .kp .kbar:not(.snd) { opacity: .5; }
+  .kp .kslot.chip { border-style: dashed; background: #f6f5f1; font-weight: 600; }
+  .kp .kslot.fill { border: 2px solid #111; background: var(--li); color: #111; font-weight: 600; animation: kpop .3s cubic-bezier(.2,1.6,.4,1); }
+  .kp .kslot.fill small { font-size: 8px; opacity: .65; font-weight: 400; }
+  .kp .kroute { font: 500 13px/1.5 "Geist Mono", monospace; text-transform: none; min-height: 40px; }
+  .kp .kroute b { background: #111; color: var(--li); padding: 2px 7px; border-radius: 5px; font-weight: 500; }
+  .kp .kreset { all: unset; cursor: pointer; font: 500 12px "Geist Mono", monospace; text-decoration: underline; opacity: .6; align-self: flex-start; }
+  .kp .kcode { margin-top: 26px; background: #111; color: #e9e6dc; border: 3px solid #111; border-radius: 16px; box-shadow: 8px 8px 0 var(--or); overflow: hidden; display: none; }
+  .kp .kcode.on { display: block; animation: kpop .3s ease; }
+  .kp .kcode .kch { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px 12px 18px; border-bottom: 1px solid rgba(255,255,255,.14); font: 500 12px "Geist Mono", monospace; }
+  .kp .kcode .kch .kbtn { padding: 9px 16px; font-size: 14px; box-shadow: 3px 3px 0 var(--or); border-color: #e9e6dc; }
+  .kp .kcode pre { margin: 0; padding: 16px 18px; font: 400 12.5px/1.6 "Geist Mono", ui-monospace, Menlo, monospace; text-transform: none; overflow: auto; max-height: 340px; white-space: pre; }
+  .kp .kcode pre b { color: var(--li); font-weight: 500; }
+  .kp .kcode .kcf { padding: 12px 18px 14px; border-top: 1px solid rgba(255,255,255,.14); font-size: 13px; line-height: 1.5; text-transform: none; opacity: .8; }
   /* marquee */
   .kp .kmq { margin: 90px 0 0; background: #111; color: var(--paper); border-block: 3px solid #111; overflow: hidden; white-space: nowrap; rotate: -1deg; scale: 1.03; }
   .kp .kmq div { display: inline-block; padding: 16px 0; font: 400 38px/1 "VT323", monospace; text-transform: none; animation: kmqa 28s linear infinite; }
@@ -599,7 +639,7 @@
   .kp .khd { text-align: center; margin: 0 auto; max-width: 760px; }
   .kp .khd h2 { font-size: clamp(44px, 8vw, 84px); line-height: .9; letter-spacing: -.03em; font-weight: 800; }
   .kp .khd p { margin-top: 18px; font-size: 18px; line-height: 1.55; opacity: .72; text-transform: none; }
-  .kp .ksec { padding: clamp(80px, 13vh, 140px) 0 0; }
+  .kp .ksec { padding-top: clamp(80px, 13vh, 140px); }
   /* steps */
   .kp .ksteps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 56px; }
   .kp .kstep { background: #fff; border: 3px solid #111; border-radius: 20px; padding: 22px; box-shadow: 6px 6px 0 #111; display: flex; flex-direction: column; gap: 16px; }
@@ -646,8 +686,7 @@
   .kp details p { margin-top: 12px; font-size: 15.5px; line-height: 1.6; opacity: .75; text-transform: none; }
   .kp .kmade { text-align: center; padding: 70px 0 100px; font: 500 13px "Geist Mono", monospace; } .kp .kmade a { color: inherit; font-weight: 700; }
   @media (max-width: 860px) {
-    .kp .ksticker { display: none; }
-    .kp .ksteps, .kp .kwho, .kp .kkn { grid-template-columns: 1fr; } .kp .kstep:nth-child(n) { margin-top: 0; }
+      .kp .ksteps, .kp .kwho, .kp .kkn, .kp .ktry2 { grid-template-columns: 1fr; } .kp .kbar > span { width: 40px; font-size: 9.5px; } .kp .kslot { height: 32px; font-size: 7.5px; } .kp .kslot.fill small { display: none; } .kp .kpanel .ksz { display: none; } .kp .kpanel .khead { padding: 0 10px; } .kp .kstep:nth-child(n) { margin-top: 0; }
     .kp .kbento { grid-template-columns: 1fr; } .kp .kc.c1, .kp .kc.c2, .kp .kc.c3, .kp .kc.c4, .kp .kc.c5, .kp .kc.c6 { grid-column: auto; }
     .kp .kmq div { font-size: 30px; }
   }
@@ -960,12 +999,12 @@
       <p class="sc">scroll</p>
     </section>
     <section class="kp" data-pc="kespi">
+      <div class="kbg" aria-hidden="true"></div>
       <div class="kh kw">
-        <span class="ksticker s1">no code needed</span><span class="ksticker s2">&euro;49 once</span><span class="ksticker s3">runs in your browser</span>
         <h1 class="kvt">kespi<i>_</i></h1>
         <p class="ksub">pro sample libraries, minus the nerdy part.</p>
         <p class="kp2">kespi gives your scattered samples a home. a visual sample library designer for composers: drag the controls, shape the panel, get a script that works.</p>
-        <div class="kcta"><a class="kbtn or" href="#kbuy" data-kjump>get kespi &middot; &euro;49</a><a class="kbtn" href="https://kespi.basucamacho.workers.dev/" target="_blank" rel="noopener">try it now &rarr;</a></div>
+        <div class="kcta"><a class="kbtn or" href="#kbuy" data-kjump>get kespi &middot; &euro;49</a><a class="kbtn" href="https://kespi.basucamacho.workers.dev/" target="_blank" rel="noopener">try it now</a></div>
       </div>
       <div class="kshot"><div class="kframe"><img src="img/kespi-editor.avif" width="1900" height="1188" alt="The Kespi editor: controls palette, layers, panel canvas and inspector" decoding="async"></div></div>
       <div class="kmq" aria-hidden="true"><div><span>drag</span><b>&bull;</b><span>drop</span><b>&bull;</b><span>play</span><b>&bull;</b><span>drag</span><b>&bull;</b><span>drop</span><b>&bull;</b><span>play</span><b>&bull;</b><span>drag</span><b>&bull;</b><span>drop</span><b>&bull;</b><span>play</span><b>&bull;</b><span>drag</span><b>&bull;</b><span>drop</span><b>&bull;</b><span>play</span><b>&bull;</b><span>drag</span><b>&bull;</b><span>drop</span><b>&bull;</b><span>play</span><b>&bull;</b><span>drag</span><b>&bull;</b><span>drop</span><b>&bull;</b><span>play</span><b>&bull;</b><span>drag</span><b>&bull;</b><span>drop</span><b>&bull;</b><span>play</span><b>&bull;</b><span>drag</span><b>&bull;</b><span>drop</span><b>&bull;</b><span>play</span><b>&bull;</b><span>drag</span><b>&bull;</b><span>drop</span><b>&bull;</b><span>play</span><b>&bull;</b><span>drag</span><b>&bull;</b><span>drop</span><b>&bull;</b><span>play</span><b>&bull;</b><span>drag</span><b>&bull;</b><span>drop</span><b>&bull;</b><span>play</span><b>&bull;</b><span>drag</span><b>&bull;</b><span>drop</span><b>&bull;</b><span>play</span><b>&bull;</b><span>drag</span><b>&bull;</b><span>drop</span><b>&bull;</b><span>play</span><b>&bull;</b><span>drag</span><b>&bull;</b><span>drop</span><b>&bull;</b><span>play</span><b>&bull;</b><span>drag</span><b>&bull;</b><span>drop</span><b>&bull;</b><span>play</span><b>&bull;</b><span>drag</span><b>&bull;</b><span>drop</span><b>&bull;</b><span>play</span><b>&bull;</b></div></div>
@@ -979,6 +1018,33 @@
         </div>
       </div>
 
+      <div class="ksec kw" id="ktry">
+        <div class="khd"><h2>try it. right here.</h2><p>one slider, one effect. drop it anywhere on a kontakt-size panel and watch kespi work out the routing.</p></div>
+        <div class="ktry2">
+          <div class="kpanelw"><div class="kpanel" id="kpanel">
+            <div class="khead">Kontakt&rsquo;s own header sits here. Nothing can be placed in this strip</div><span class="ksz">600 &times; 300 px</span>
+            <div class="khint">click anywhere to drop a slider_</div>
+            <div class="ksl" id="ksl"><b id="kslb">$reverb</b></div>
+          </div></div>
+          <div class="kside">
+            <div class="kseg" id="kseg"><button class="on" data-fx="Reverb">reverb</button><button data-fx="Delay">delay</button></div>
+            <div class="krack" id="krack">
+              <div class="kt">engine routing &middot; kontakt</div>
+              <div class="kbar"><span>Insert FX</span><div><i class="kslot" data-s="0">1</i><i class="kslot" data-s="1">2</i><i class="kslot" data-s="2">3</i><i class="kslot" data-s="3">4</i><i class="kslot" data-s="4">5</i><i class="kslot" data-s="5">6</i><i class="kslot" data-s="6">7</i><i class="kslot chip">Sends</i></div></div>
+              <div class="kbar snd"><span>Send FX</span><div><i class="kslot" data-s="0">1</i><i class="kslot" data-s="1">2</i><i class="kslot" data-s="2">3</i><i class="kslot" data-s="3">4</i><i class="kslot" data-s="4">5</i><i class="kslot" data-s="5">6</i><i class="kslot" data-s="6">7</i><i class="kslot" data-s="7">8</i></div></div>
+              <div class="kbar mn"><span>Main FX</span><div><i class="kslot" data-s="0">1</i><i class="kslot" data-s="1">2</i><i class="kslot" data-s="2">3</i><i class="kslot" data-s="3">4</i><i class="kslot" data-s="4">5</i><i class="kslot" data-s="5">6</i><i class="kslot" data-s="6">7</i><i class="kslot" data-s="7">8</i></div></div>
+            </div>
+            <p class="kroute" id="kroute">drop the slider to see where it routes.</p>
+            <button class="kreset" id="kreset" hidden>start over</button>
+          </div>
+        </div>
+        <div class="kcode" id="kcode">
+          <div class="kch"><span>your script &middot; made the way kespi makes it</span><button class="kbtn li" id="kcopy">copy script</button></div>
+          <pre id="kpre"></pre>
+          <div class="kcf" id="kcf"></div>
+        </div>
+      </div>
+
       <div class="ksec kw">
         <div class="khd"><h2>everything on one desk.</h2></div>
         <div class="kbento">
@@ -987,7 +1053,7 @@
           <div class="kc c3"><h3>function templates</h3><p>need something more advanced, like an lfo? drop in a ready-made template, adapt it to your liking, and play. save your own too.</p><div class="kpic" style="max-width:300px"><img src="img/kespi-templates.avif" width="440" height="425" alt="A Kespi template card" loading="lazy"></div></div>
           <div class="kc c4"><h3>your sampler, your language</h3><p>switch the target right in the toolbar.</p><div class="klang"><span>Kontakt</span><span>DecentSampler</span><span>Koda</span></div><p style="margin-top:22px">layers keep your knobs, sliders and controls organised, just like the design tools you already know.</p></div>
           <div class="kc c5"><div class="kmoon kvt">dark_</div><h3>oh, and it has dark mode</h3><p>we know creatives. we know long hours. ease the strain on your eyes and go dark.</p></div>
-          <div class="kc c6"><h3>no installer. no clutter.</h3><p>kespi is a website app that runs 100% in your browser. open it and start creating.</p><div class="kcta" style="margin-top:22px"><a class="kbtn li" href="https://kespi.basucamacho.workers.dev/" target="_blank" rel="noopener">start creating &rarr;</a></div></div>
+          <div class="kc c6"><h3>no installer. no clutter.</h3><p>kespi is a website app that runs 100% in your browser. open it and start creating.</p><div class="kcta" style="margin-top:22px"><a class="kbtn li" href="https://kespi.basucamacho.workers.dev/" target="_blank" rel="noopener">start creating</a></div></div>
         </div>
       </div>
 
@@ -1011,7 +1077,7 @@
       </div>
 
       <div class="ksec kw" id="kknoba"><div class="kkn">
-        <div><h2>meet knoba.</h2><p>make your ui visuals within a few clicks. a free tool for making knobs, sliders and buttons for sample libraries.</p><a class="kbtn" href="https://knoba.basucamacho.workers.dev/" target="_blank" rel="noopener">start designing &rarr;</a></div>
+        <div><h2>meet knoba.</h2><p>make your ui visuals within a few clicks. a free tool for making knobs, sliders and buttons for sample libraries.</p><a class="kbtn" href="https://knoba.basucamacho.workers.dev/" target="_blank" rel="noopener">start designing</a></div>
         <div class="knobs"><span class="kknob" style="--r:-40deg"></span><span class="kknob" style="--r:70deg"></span><span class="kknob" style="--r:15deg"></span></div>
       </div></div>
 
@@ -1297,6 +1363,48 @@
 
   document.querySelectorAll('.kp .kknob').forEach(k => k.addEventListener('click', () => k.style.setProperty('--r', (Math.random() * 280 - 140).toFixed(0) + 'deg')));
   document.querySelectorAll('#kdark .toggle button').forEach(b => b.addEventListener('click', () => { const w = document.getElementById('kdark'); w.classList.toggle('dk', b.dataset.k === 'd'); w.querySelectorAll('.toggle button').forEach(x => x.classList.toggle('on', x === b)); }));
+
+  (() => {   // Kespi "try it": one horizontal slider on a 600x300 panel, Reverb or Delay, shown in its Send FX slot
+    const P = document.getElementById('kpanel'); if (!P) return;
+    const S = document.getElementById('ksl'), lab = document.getElementById('kslb'), route = document.getElementById('kroute'), reset = document.getElementById('kreset');
+    const sends = [...document.querySelectorAll('#krack .kbar.snd .kslot')];
+    const code = document.getElementById('kcode'), pre = document.getElementById('kpre'), cf = document.getElementById('kcf'), copy = document.getElementById('kcopy');
+    let fx = 'Reverb', slot = 0, placed = false, drag = false, x = 0, y = 0, script = '';
+    const W = 600, H = 300, SW = 120, SH = 26, TOP = 46 + 22;
+    const paint = () => {
+      lab.textContent = '$' + fx.toLowerCase();
+      sends.forEach((el, i) => { const on = placed && i === slot; el.classList.toggle('fill', on); el.innerHTML = on ? fx + '<small>$' + fx.toLowerCase() + '</small>' : (i + 1); });
+      route.innerHTML = placed ? '<b>$' + fx.toLowerCase() + '</b> at x ' + Math.round(x) + ', y ' + Math.round(y) + ' &rarr; send fx, slot ' + (slot + 1) + '. reverb and delay live in kontakt&rsquo;s send row, so that&rsquo;s where kespi puts it.' : 'drop the slider to see where it routes.';
+      reset.hidden = !placed;
+      code.classList.toggle('on', placed);
+      if (placed) {
+        const n = fx.toLowerCase(), par = fx === 'Reverb' ? 'ENGINE_PAR_RV_SIZE' : 'ENGINE_PAR_DL_FEEDBACK', X = Math.round(x), Y = Math.round(y), id = 'get_ui_id($' + n + ')';
+        script = ['{ ------------------------------------------------------------', '  My Instrument', '  generated with Kespi', '------------------------------------------------------------- }', '',
+          'on init', '  declare ui_slider $' + n + ' (0,1000000)', '', '  make_perfview', '', '  set_script_title("My Instrument")', '  set_ui_width_px(600)', '  set_ui_height_px(300)', '',
+          '  { -- Slider: ' + n + ' -- }', '  set_control_par(' + id + ', $CONTROL_PAR_POS_X, ' + X + ')', '  set_control_par(' + id + ', $CONTROL_PAR_POS_Y, ' + Y + ')', '  set_control_par(' + id + ', $CONTROL_PAR_WIDTH, 120)', '  set_control_par(' + id + ', $CONTROL_PAR_HEIGHT, 26)',
+          '  set_control_par(' + id + ', $CONTROL_PAR_MOUSE_BEHAVIOUR, 1000)', '  set_control_par(' + id + ', $CONTROL_PAR_DEFAULT_VALUE, 0)', '  make_persistent($' + n + ')', '', 'end on', '',
+          'on ui_control($' + n + ')', '  set_engine_par($' + par + ', $' + n + ', -1, ' + slot + ', $NI_SEND_BUS)', 'end on', ''].join('\n');
+        pre.innerHTML = script.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/(POS_X, \d+|POS_Y, \d+|-1, \d+, \$NI_SEND_BUS|\$ENGINE_PAR_\w+)/g, '<b>$1</b>');
+        cf.textContent = 'In Kontakt: load a ' + fx + ' into Send FX slot ' + (slot + 1) + ', open the Script Editor, paste this into an empty slot and hit Apply. The slider then controls the ' + (fx === 'Reverb' ? 'reverb size' : 'delay feedback') + '.';
+      }
+    };
+    const put = e => {
+      const r = P.getBoundingClientRect(), k = W / r.width;
+      x = Math.max(6, Math.min(W - SW - 6, (e.clientX - r.left) * k - SW / 2)); y = Math.max(TOP, Math.min(H - SH - 6, (e.clientY - r.top) * k - SH / 2));
+      S.style.left = (x / W * 100) + '%'; S.style.top = (y / H * 100) + '%';
+      if (!placed) { placed = true; P.classList.add('has'); }
+      paint();
+    };
+    P.addEventListener('pointerdown', e => { drag = true; try { P.setPointerCapture(e.pointerId); } catch (_) {} put(e); });
+    P.addEventListener('pointermove', e => { if (drag) put(e); });
+    ['pointerup', 'pointercancel'].forEach(t => P.addEventListener(t, () => { drag = false; }));
+    document.querySelectorAll('#kseg button').forEach(b => b.addEventListener('click', () => { fx = b.dataset.fx; document.querySelectorAll('#kseg button').forEach(o => o.classList.toggle('on', o === b)); paint(); }));
+    sends.forEach((el, i) => el.addEventListener('click', () => { if (placed) { slot = i; paint(); } }));
+    copy.addEventListener('click', () => { const done = () => { copy.textContent = 'copied'; setTimeout(() => { copy.textContent = 'copy script'; }, 1400); };
+      const fb = () => { const t = document.createElement('textarea'); t.value = script; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (_) {} t.remove(); done(); };
+      (navigator.clipboard && navigator.clipboard.writeText) ? navigator.clipboard.writeText(script).then(done, fb) : fb(); });
+    reset.addEventListener('click', () => { placed = false; slot = 0; P.classList.remove('has'); paint(); });
+  })();
   const closeOp = () => { if (!opOpen || opSwitching) return; opOpen = false; setTimeout(() => { if (!opOpen) document.body.classList.remove('op-open'); }, 450); opage.classList.remove('on'); opage.setAttribute('aria-hidden', 'true'); stopAll(); setTimeout(() => { if (!opOpen) { opage.scrollTop = 0; resetVid(); } }, 800); };
   // picking anything in the sidebar leaves the track page
   items.forEach(el => el.addEventListener('click', () => { if (opOpen && openFlag && moved <= 6) closeOp(); }));
