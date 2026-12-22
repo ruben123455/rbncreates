@@ -572,6 +572,8 @@
   .kp > *:not(.kbg) { position: relative; z-index: 1; }
   .kp .kw { max-width: 1000px; margin: 0 auto; padding-inline: 24px; }
   .kp .ksec { padding-top: clamp(56px, 9vh, 84px); }
+  .kp .ksec.kpan { margin-top: clamp(36px, 6vh, 56px); max-width: 1056px; padding: 30px 28px 28px; background: rgba(255,255,255,.58); -webkit-backdrop-filter: blur(22px) saturate(1.1); backdrop-filter: blur(22px) saturate(1.1); border: 1px solid rgba(255,255,255,.9); outline: 1px solid var(--kl); border-radius: 22px; box-shadow: 0 24px 60px -30px rgba(0,0,0,.22); }
+  .kp .ksec.kpan .kfaq .kh2 { margin-top: 0; }
   .kp .kvt { font-family: "VT323", monospace; font-weight: 400; }
   .kp .kcap { font: 500 11.5px var(--kmono); letter-spacing: .06em; text-transform: uppercase; color: var(--km); }
   .kp .kh2 { font-size: clamp(26px, 3.6vw, 34px); font-weight: 700; letter-spacing: -.03em; line-height: 1.1; margin-top: 8px; text-transform: lowercase; }
@@ -687,7 +689,7 @@
   .kp details p { margin-top: 8px; color: var(--km); font-size: 14px; }
   .kp .kmade { text-align: center; padding: 48px 0 80px; font: 400 12px var(--kmono); color: var(--km); } .kp .kmade a { color: var(--k); }
   @media (max-width: 860px) {
-    .kp .kw, .kp .kshot { padding-inline: 18px; }
+    .kp .kw, .kp .kshot { padding-inline: 18px; } .kp .ksec.kpan { margin-inline: 10px; padding: 22px 14px 16px; border-radius: 18px; }
     .kp .ktour, .kp .ktry2, .kp .kduo { grid-template-columns: 1fr; }
     .kp .ktour .kview { order: -1; }
     .kp .kfacts { grid-template-columns: 1fr; } .kp .kfacts div + div { border-left: 0; border-top: 1px solid var(--kl); } .kp .kfacts div { padding: 12px 4px; }
@@ -1022,13 +1024,13 @@
         </div>
       </div>
 
-      <div class="ksec kw" id="klearn">
+      <div class="ksec kw kpan" id="klearn">
         <p class="kcap">how it works</p><h2 class="kh2">from a sound to a playable library.</h2>
         <p class="klead">Recorded a found object or an odd instrument? Build its interface visually. No scripting, no manuals.</p>
         <div class="ktour"><div class="ktabs auto" id="ktabs"><button class="ktab on" data-i="0"><b><i>01</i>drag and play</b><span><em>pick a button, slider, knob, value edit, menu, label or text edit. drag it onto the panel, or just click.</em></span><u></u></button><button class="ktab" data-i="1"><b><i>02</i>inspector</b><span><em>name it, place it, size it. set min, max and default, and keep the value saved with the preset.</em></span><u></u></button><button class="ktab" data-i="2"><b><i>03</i>layers</b><span><em>every control in one list. group them, duplicate them, keep the panel tidy as it grows.</em></span><u></u></button><button class="ktab" data-i="3"><b><i>04</i>templates</b><span><em>start from the default template: an ADSR envelope, reverb &amp; delay and extra effects. save your own from the inspector.</em></span><u></u></button><button class="ktab" data-i="4"><b><i>05</i>code &amp; play</b><span><em>kespi writes the script. tweak it by hand, copy it, or download it as a .txt file.</em></span><u></u></button></div><div class="kcard kview" id="kview"><img class="on" src="img/kespi-t1.avif" width="1300" height="975" alt="The Kespi controls palette next to a panel with sliders and knobs" loading="lazy" decoding="async"><img src="img/kespi-t2.avif" width="1300" height="975" alt="A selected knob with its properties in the Kespi inspector" loading="lazy" decoding="async"><img src="img/kespi-t3.avif" width="1300" height="975" alt="The Kespi layers panel" loading="lazy" decoding="async"><img src="img/kespi-t4.avif" width="1300" height="975" alt="The Kespi templates screen with the default template" loading="lazy" decoding="async"><img src="img/kespi-t5.avif" width="1300" height="975" alt="The script Kespi generated under the panel" loading="lazy" decoding="async"></div></div>
       </div>
 
-      <div class="ksec kw" id="ktry">
+      <div class="ksec kw kpan" id="ktry">
         <p class="kcap">try it</p><h2 class="kh2">drop a slider. get the script.</h2>
         <p class="klead">One slider, one effect, on a Kontakt-size panel. Kespi works out the routing and writes the code.</p>
         <div class="ktry2">
@@ -1075,7 +1077,7 @@
         </div>
       </div></div>
 
-      <div class="ksec kw"><div class="kfaq">
+      <div class="ksec kw kpan"><div class="kfaq">
         <h2 class="kh2">questions.</h2>
         <details><summary>do i need to know how to code?</summary><p>No. You build everything through a visual interface: no scripting, no manuals, no learning a sampler&rsquo;s native coding language.</p></details>
         <details><summary>do i need to install anything?</summary><p>No. Kespi is a website app that runs 100% in your browser.</p></details>
