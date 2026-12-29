@@ -886,7 +886,7 @@
       <ul id="items" role="menu">
         <li role="menuitem">home</li>
         <li role="menuitem">music</li>
-        <li role="menuitem" class="soon" aria-disabled="true">projects</li>
+        <li role="menuitem">projects</li>
         <li role="menuitem">about</li>
         <li role="menuitem">contact</li>
       </ul>
@@ -896,7 +896,7 @@
   <div class="veil veil2" aria-hidden="true"></div>
   <div class="hints" aria-hidden="true">
     <p class="hint" data-for="1">Click a track to open it. Click Music for the overview: everything at a glance, no digging into one you know nothing about.</p>
-    <p class="hint" data-for="2">Coming soon…</p>
+    <p class="hint" data-for="2">Click Kespi to open it. More projects are on the way.</p>
   </div>
   <button class="closebtn" id="closeBtn" type="button" aria-label="Close menu"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12"/></svg></button>
   <button class="mgrip" id="mgrip" type="button" aria-label="Back to the menu"><i></i></button>
@@ -1632,15 +1632,15 @@
                                  : e + (1 - e) * Math.max(0, 1 - a * 2);   // closed: only the chosen one shows
       el.style.transform = phone() ? `translate3d(${(-q * innerWidth * 1.15).toFixed(1)}px, ${y}px, 0) scale(${sc})` : `translate3d(${x * sh - 14 * q}px, ${y}px, 0) scale(${sc})`;
       el.style.transformOrigin = phone() ? 'center center' : 'left center';
-      el.style.opacity = op_open * vis * (i === 2 ? .32 : 1);
-      el.style.pointerEvents = (i === 2 || a > 2.2 || (o < 0.5 && a > 0.5)) ? 'none' : 'auto';
+      el.style.opacity = op_open * vis;
+      el.style.pointerEvents = (a > 2.2 || (o < 0.5 && a > 0.5)) ? 'none' : 'auto';
     });
     const sel = ((Math.round(pos) % N) + N) % N;       // the item the wheel is resting on
-    if (phone() && Math.round(target) !== 1) musOpen = false;   // judged on where the wheel is heading, so a tap that is still gliding onto Music keeps it
-    Object.keys(listEls).forEach(k => { const on = phone() ? (musOpen && sel === 1 && +k === 1 && o > 0.6) : (o > 0.6 && sel === +k); if (on && !listEls[k].classList.contains('on')) alignHint(k); listEls[k].classList.toggle('on', on); hintEls[k].classList.toggle('on', on); });
-    document.body.classList.toggle('mus-list', phone() && musOpen && sel === 1 && o > 0.6);
+    { const ts = ((Math.round(target) % N) + N) % N; if (phone() && ts !== 1 && ts !== 2) musOpen = false; }   // judged on where the wheel is heading, so a tap that is still gliding onto Music keeps it
+    Object.keys(listEls).forEach(k => { const on = phone() ? (musOpen && sel === +k && o > 0.6) : (o > 0.6 && sel === +k); if (on && !listEls[k].classList.contains('on')) alignHint(k); listEls[k].classList.toggle('on', on); hintEls[k].classList.toggle('on', on); });
+    document.body.classList.toggle('mus-list', phone() && musOpen && (sel === 1 || sel === 2) && o > 0.6);
     fx();
-    lqT = (phone() ? (musOpen && sel === 1 && o > 0.6) : (o > 0.6 && (sel === 1 || sel === 2) && !mobile() && matchMedia('(min-width:861px)').matches)) ? 1 : 0;
+    lqT = (phone() ? (musOpen && (sel === 1 || sel === 2) && o > 0.6) : (o > 0.6 && (sel === 1 || sel === 2) && !mobile() && matchMedia('(min-width:861px)').matches)) ? 1 : 0;
   }
 
 
@@ -1803,7 +1803,8 @@
   items.forEach((el, i) => el.addEventListener('click', () => {
     if (moved > 6) return;
     if (!openFlag) { open(true); return; }                 // touch: tap the small title to open
-    if (phone() && i === 1) { if (musOpen && Math.round(target) === 1) musOpen = false; else { target = Math.round(target + wrapOff(1 - target)); musOpen = true; } return; }   // phones: tap Music to slide the wheel left and open its list; tap again to close it
+    if (phone() && (i === 1 || i === 2)) { if (musOpen && ((Math.round(target) % N) + N) % N === i) musOpen = false; else { target = Math.round(target + wrapOff(i - target)); musOpen = true; } if (i === 2) cur = Math.max(0, pages.findIndex(p => p.classList.contains('on'))); return; }
+    if (i === 2) { target = Math.round(target + wrapOff(2 - target)); cur = Math.max(0, pages.findIndex(p => p.classList.contains('on'))); return; }   // Projects has no page of its own: the wheel rests on it and its list of projects shows; a project page that was open has just closed   // phones: tap Music to slide the wheel left and open its list; tap again to close it
     cur = i; showPage(i); open(false); return;
   }));
 
