@@ -1,0 +1,16 @@
+{
+  // rbncreates.com: static site plus a small worker for the Kespi purchase email.
+  "name": "rbncreates-website",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-06-01",
+  "assets": { "directory": "./", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  "keep_vars": true,
+  "observability": { "enabled": true },
+  "vars": {
+    "GMAIL_USER": "rubencamachohanhart@gmail.com",
+    "FROM_NAME": "Ruben Camacho",
+    "KESPI_PAYMENT_LINK": "plink_1Us71cCWKL4SXZjMmLA6vbca",
+    "KESPI_MAC_URL": "https://mega.co.nz/#!DgoCVJjI!ecCtS3zbFY_0U0WQxLbpazECi1gFf_an1SkcEbCdK6E",
+    "KESPI_WIN_URL": "https://mega.co.nz/#!etJSWZJB!ByZrtioTGOVPox5oIVNupUnD__UHCMSOYrREdX43Kg8"
+  }
+}
