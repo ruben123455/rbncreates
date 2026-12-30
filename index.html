@@ -14,7 +14,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://rbncreates.com/#ruben", "name": "Ruben Camacho", "alternateName": ["Rubén Camacho", "rbncreates", "rubenofficialmusic"], "url": "https://rbncreates.com/", "image": "https://rbncreates.com/og.jpg", "jobTitle": "Composer for film and media", "description": "Ruben Camacho is a media composer based in the Netherlands, originally from Costa Rica, and the founder of The Composer Guide.", "homeLocation": {"@type": "Country", "name": "Netherlands"}, "knowsAbout": ["Film scoring", "Media composition", "Orchestral and cinematic music", "Music production", "Sample libraries"], "alumniOf": {"@type": "CollegeOrUniversity", "name": "SAE Institute"}, "sameAs": ["https://rubenofficialmusic.carrd.co/", "https://thecomposerguide.com/"]}, {"@type": "WebSite", "@id": "https://rbncreates.com/#website", "url": "https://rbncreates.com/", "name": "Ruben Camacho", "alternateName": "rbncreates", "inLanguage": "en", "publisher": {"@id": "https://rbncreates.com/#ruben"}}, {"@type": "ProfilePage", "@id": "https://rbncreates.com/#page", "url": "https://rbncreates.com/", "name": "Ruben Camacho — composer for film & media", "mainEntity": {"@id": "https://rbncreates.com/#ruben"}, "isPartOf": {"@id": "https://rbncreates.com/#website"}, "dateModified": "2026-12-14"}, {"@type": "Organization", "@id": "https://rbncreates.com/composer-guide/#org", "name": "The Composer Guide", "url": "https://thecomposerguide.com/", "founder": {"@id": "https://rbncreates.com/#ruben"}}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'" href="https://fonts.googleapis.com/css2?family=VT323&family=Inter:wght@300;400;500;600;700;800&family=Inter+Tight:wght@400;500&family=IBM+Plex+Mono:wght@400;500&family=Caveat:wght@400&family=Orbitron:wght@800;900&family=Cormorant+Garamond:wght@300;400&display=swap">
+<link rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'" href="https://fonts.googleapis.com/css2?family=VT323&family=Montserrat:wght@500;700;800&family=Inter:wght@300;400;500;600;700;800&family=Inter+Tight:wght@400;500&family=IBM+Plex+Mono:wght@400;500&family=Caveat:wght@400&family=Orbitron:wght@800;900&family=Cormorant+Garamond:wght@300;400&display=swap">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&family=Inter:wght@300;400;500;600;700;800&family=Inter+Tight:wght@400;500&family=IBM+Plex+Mono:wght@400;500&family=Caveat:wght@400&family=Orbitron:wght@800;900&family=Cormorant+Garamond:wght@300;400&display=swap"></noscript>
 <style>
   @property --ink  { syntax: '<color>'; inherits: true; initial-value: #0d0d0d; }
@@ -696,6 +696,88 @@
     .kp .kshotbar .kcap { display: none; } .kp .kshotbar { justify-content: center; }
     .kp .kbuy .kpr b { font-size: 76px; }
   }
+  /* ---------- Textural Sax (Fracture Sounds): blueprint page: teal drafting paper, fine grid, white line work ---------- */
+  .opage .fs { display: none; }
+  .opage[data-pg="fracture"] { background: #173f46; color: #eef6f6; }
+  .opage[data-pg="fracture"] .hero, .opage[data-pg="fracture"] .more { display: none; }
+  .opage[data-pg="fracture"] .fs { display: block; position: relative; overflow: clip; font-family: "Inter", "Helvetica Neue", Arial, sans-serif; font-size: 15px; line-height: 1.6;
+    --fl: rgba(255,255,255,.16); --fm: rgba(238,246,246,.66); --fmono: "IBM Plex Mono", ui-monospace, Menlo, monospace; --fcap: "Montserrat", "Inter", sans-serif;
+    background:
+      linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px) 0 0 / 100% 120px, linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px) 0 0 / 120px 100%,
+      linear-gradient(rgba(255,255,255,.028) 1px, transparent 1px) 0 0 / 100% 24px, linear-gradient(90deg, rgba(255,255,255,.028) 1px, transparent 1px) 0 0 / 24px 100%,
+      radial-gradient(120% 70% at 20% 0%, #2a6d76 0%, #1d525a 45%, #143940 100%); }
+  body.op-open:has(#opage[data-pg="fracture"]) .veil:not(.veil2) { background-color: transparent; }
+  .fs * { box-sizing: border-box; }
+  .fs h1, .fs h2, .fs h3, .fs p, .fs ul { margin: 0; }
+  .fs .fw { max-width: 1000px; margin: 0 auto; padding-inline: 24px; position: relative; z-index: 1; }
+  .fs .fsec { padding-top: clamp(56px, 9vh, 88px); }
+  .fs .fcap { font: 500 11.5px var(--fmono); letter-spacing: .1em; text-transform: uppercase; color: var(--fm); }
+  .fs .fcap b { color: #fff; font-weight: 500; }
+  .fs .fh2 { font: 800 clamp(22px, 3vw, 30px)/1.15 var(--fcap); letter-spacing: .06em; text-transform: uppercase; margin-top: 8px; }
+  .fs .flead { color: var(--fm); max-width: 560px; margin-top: 10px; }
+  .fs .fbtn { display: inline-flex; align-items: center; justify-content: center; font: 700 12.5px/1 var(--fcap); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; color: #fff; border: 1.5px solid rgba(255,255,255,.75); border-radius: 6px; padding: 13px 18px; cursor: pointer; background: rgba(255,255,255,.04); transition: background .2s, color .2s, transform .2s; }
+  .fs .fbtn:hover { background: #fff; color: #173f46; transform: translateY(-1px); }
+  .fs .fbtn.sol { background: #fff; color: #173f46; } .fs .fbtn.sol:hover { background: transparent; color: #fff; }
+  .fs .fbox { border: 1.5px solid var(--fl); border-radius: 10px; background: rgba(12,40,45,.42); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); position: relative; }
+  .fs .fbox::before, .fs .fbox::after { content: ""; position: absolute; width: 9px; height: 9px; border: 1.5px solid rgba(255,255,255,.7); pointer-events: none; }
+  .fs .fbox::before { left: -1.5px; top: -1.5px; border-right: 0; border-bottom: 0; } .fs .fbox::after { right: -1.5px; bottom: -1.5px; border-left: 0; border-top: 0; }
+  /* hero */
+  .fs .fhero { position: relative; min-height: min(86vh, 720px); display: flex; align-items: center; padding: 90px 0 40px; }
+  .fs .frings { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+  .fs .frings circle { fill: none; stroke: #fff; stroke-width: 1; vector-effect: non-scaling-stroke; }
+  .fs .fhero h1 { font: 800 clamp(46px, 10.5vw, 128px)/.92 var(--fcap); letter-spacing: .03em; text-transform: uppercase; margin: 14px 0 0 -3px;
+    color: transparent; -webkit-text-stroke: 1.6px #fff; background: repeating-linear-gradient(135deg, rgba(255,255,255,.5) 0 1.4px, transparent 1.4px 6px); -webkit-background-clip: text; background-clip: text; }
+  .fs .fhero h1 span { display: block; }
+  .fs .fhero .fsub { font: 700 clamp(15px, 2vw, 19px)/1.3 var(--fcap); letter-spacing: .12em; text-transform: uppercase; margin-top: 18px; }
+  .fs .fhero .fsub i { font-style: normal; opacity: .55; margin-right: 8px; }
+  .fs .fhero .fp { color: var(--fm); max-width: 520px; margin-top: 14px; font-size: 16px; }
+  .fs .fcta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 26px; }
+  .fs .fspec { display: grid; grid-template-columns: repeat(4, 1fr); border-block: 1.5px solid var(--fl); margin-top: 6px; }
+  .fs .fspec div { padding: 16px 16px 15px; } .fs .fspec div + div { border-left: 1.5px solid var(--fl); }
+  .fs .fspec b { display: block; font: 800 17px/1.2 var(--fcap); letter-spacing: .05em; text-transform: uppercase; } .fs .fspec span { font: 400 11.5px var(--fmono); color: var(--fm); letter-spacing: .04em; }
+  /* video */
+  .fs .fvid { margin-top: 24px; aspect-ratio: 16 / 9; overflow: hidden; padding: 0; display: block; width: 100%; cursor: pointer; color: #fff; }
+  .fs .fvid img, .fs .fvid iframe { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; border-radius: 8px; }
+  .fs .fvid img { filter: saturate(.9) brightness(.82); transition: filter .3s, transform .6s; } .fs .fvid:hover img { filter: none; transform: scale(1.015); }
+  .fs .fvid .fplay { position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; border: 1.5px solid #fff; background: rgba(12,40,45,.55); display: grid; place-items: center; transition: transform .25s, background .25s; }
+  .fs .fvid:hover .fplay { transform: scale(1.08); background: #fff; color: #173f46; }
+  .fs .fvid .fplay svg { width: 22px; height: 22px; margin-left: 4px; fill: currentColor; }
+  .fs .fvid .fvt { position: absolute; left: 16px; bottom: 14px; right: 16px; display: flex; justify-content: space-between; gap: 12px; font: 500 11.5px var(--fmono); letter-spacing: .06em; text-transform: uppercase; text-shadow: 0 1px 8px rgba(0,0,0,.6); }
+  /* instrument panel */
+  .fs .fpanel { margin-top: 24px; padding: 22px; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 22px; }
+  .fs .fplayer { display: flex; align-items: center; gap: 14px; }
+  .fs .fpb { all: unset; cursor: pointer; flex: none; width: 54px; height: 54px; border-radius: 50%; background: #fff; color: #173f46; display: grid; place-items: center; transition: transform .2s; } .fs .fpb:hover { transform: scale(1.06); }
+  .fs .fpb svg { width: 18px; height: 18px; fill: currentColor; } .fs .fpb .pa { display: none; } .fs .fplayer.on .fpb .pl { display: none; } .fs .fplayer.on .fpb .pa { display: block; } .fs .fpb .pl { margin-left: 3px; }
+  .fs .ftrk { flex: 1; min-width: 0; } .fs .ftrk b { display: block; font: 700 14px var(--fcap); letter-spacing: .08em; text-transform: uppercase; } .fs .ftrk span { font: 400 11.5px var(--fmono); color: var(--fm); }
+  .fs .ftime { font: 400 11.5px var(--fmono); color: var(--fm); flex: none; }
+  .fs .fscope { display: block; width: 100%; height: 120px; margin-top: 16px; border: 1px solid var(--fl); border-radius: 6px; background: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px) 0 0 / 100% 20px, linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px) 0 0 / 20px 100%, rgba(8,30,34,.5); cursor: pointer; touch-action: none; }
+  .fs .fknobs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 18px; }
+  .fs .fknob { display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: ns-resize; touch-action: none; user-select: none; -webkit-user-select: none; }
+  .fs .fknob > b { font: 700 11px var(--fcap); letter-spacing: .12em; text-transform: uppercase; }
+  .fs .fknob svg { width: 68px; height: 68px; display: block; overflow: visible; }
+  .fs .fknob .tr { fill: none; stroke: rgba(255,255,255,.22); stroke-width: 3; stroke-linecap: round; } .fs .fknob .ar { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; }
+  .fs .fknob .dk { fill: #fff; } .fs .fknob .pt { stroke: #173f46; stroke-width: 2.6; stroke-linecap: round; }
+  .fs .fknob small { font: 400 10.5px var(--fmono); color: var(--fm); }
+  .fs .fnote { font: 400 11.5px/1.5 var(--fmono); color: var(--fm); margin-top: 14px; }
+  .fs .farts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-content: start; }
+  .fs .fart { all: unset; cursor: pointer; border: 1.5px solid var(--fl); border-radius: 8px; padding: 10px 10px 8px; display: flex; flex-direction: column; align-items: center; gap: 4px; transition: border-color .2s, background .2s; }
+  .fs .fart b { font: 700 10.5px var(--fcap); letter-spacing: .14em; text-transform: uppercase; } .fs .fart svg { width: 100%; height: 44px; display: block; } .fs .fart svg * { fill: rgba(255,255,255,.35); stroke: none; transition: fill .2s; }
+  .fs .fart.on { border-color: #fff; background: rgba(255,255,255,.06); } .fs .fart.on svg * { fill: rgba(255,255,255,.85); }
+  .fs .fartd { grid-column: 1 / -1; font-size: 13.5px; color: var(--fm); min-height: 84px; border-top: 1.5px solid var(--fl); padding-top: 12px; margin-top: 4px; }
+  .fs .fartd b { display: block; color: #fff; font: 700 12px var(--fcap); letter-spacing: .1em; text-transform: uppercase; margin-bottom: 4px; }
+  /* about */
+  .fs .fgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 24px; }
+  .fs .fcard { padding: 18px 18px 20px; } .fs .fcard i { font: 500 11px var(--fmono); font-style: normal; color: var(--fm); letter-spacing: .1em; }
+  .fs .fcard h3 { font: 800 15px/1.25 var(--fcap); letter-spacing: .08em; text-transform: uppercase; margin: 8px 0 6px; } .fs .fcard p { font-size: 14px; color: var(--fm); }
+  .fs .fend { text-align: center; padding: clamp(60px, 10vh, 96px) 0 30px; } .fs .fend .fh2 { font-size: clamp(24px, 4vw, 40px); } .fs .fend .fcta { justify-content: center; }
+  .fs .fmade { text-align: center; padding: 26px 0 80px; font: 400 11.5px var(--fmono); color: var(--fm); letter-spacing: .04em; } .fs .fmade a { color: #fff; }
+  @media (max-width: 860px) {
+    .fs .fw { padding-inline: 18px; }
+    .fs .fhero { min-height: 0; padding-top: 110px; } .fs .fhero h1 { -webkit-text-stroke-width: 1.2px; }
+    .fs .fspec { grid-template-columns: 1fr 1fr; } .fs .fspec div:nth-child(3) { border-left: 0; } .fs .fspec div:nth-child(n+3) { border-top: 1.5px solid var(--fl); }
+    .fs .fpanel { grid-template-columns: 1fr; padding: 16px; } .fs .fgrid { grid-template-columns: 1fr; }
+    .fs .fknob svg { width: 58px; height: 58px; } .fs .fknob > b { font-size: 10px; letter-spacing: .08em; }
+  }
   .opage .split { display: none; }
   .opage[data-pg="vonk"] { background: var(--vk, #0a2161); }
   .opage[data-pg="vonk"] .hero, .opage[data-pg="vonk"] .more { display: none; }
@@ -896,7 +978,7 @@
   <div class="veil veil2" aria-hidden="true"></div>
   <div class="hints" aria-hidden="true">
     <p class="hint" data-for="1">Click a track to open it. Click Music for the overview: everything at a glance, no digging into one you know nothing about.</p>
-    <p class="hint" data-for="2">Click Kespi to open it. More projects are on the way.</p>
+    <p class="hint" data-for="2">Click Kespi or Textural Sax to open them. More projects are on the way.</p>
   </div>
   <button class="closebtn" id="closeBtn" type="button" aria-label="Close menu"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12"/></svg></button>
   <button class="mgrip" id="mgrip" type="button" aria-label="Back to the menu"><i></i></button>
@@ -1086,6 +1168,71 @@
         <details><summary>will it replace developers?</summary><p>No. Kespi is simply a tool that lets composers into a broader world of sound design. Seasoned Kontakt and DecentSampler developers are welcome to use it too.</p></details>
       </div></div>
       <div class="kmade">made by <a href="https://www.instagram.com/rbncreates/" target="_blank" rel="noopener">@rbncreates</a></div>
+    </section>
+    <section class="fs" data-pc="fracture">
+      <div class="fhero">
+        <svg class="frings" id="fsRings" aria-hidden="true"></svg>
+        <div class="fw">
+          <p class="fcap"><b>Blueprint #27</b> // Fracture Sounds &times; rbncreates</p>
+          <h1><span>Textural</span><span>Sax</span></h1>
+          <p class="fsub"><i>//</i>Woodwind experiments</p>
+          <p class="fp">Fracture Sounds asked me to present their free tenor sax library. I walked through what Trails II has to offer and wrote a demo track with it.</p>
+          <div class="fcta"><a class="fbtn sol" href="#fsVideo" data-kjump>Watch the walkthrough</a><a class="fbtn" href="#fsDemo" data-kjump>Play the demo</a></div>
+        </div>
+      </div>
+      <div class="fw"><div class="fspec">
+        <div><b>Free</b><span>Blueprint series</span></div>
+        <div><b>Kontakt Player 8+</b><span>runs in the free player</span></div>
+        <div><b>NKS</b><span>Komplete Kontrol ready</span></div>
+        <div><b>425 MB</b><span>from a 1 GB sample pool</span></div>
+      </div></div>
+
+      <div class="fsec fw" id="fsVideo">
+        <p class="fcap"><b>01</b> // The walkthrough</p><h2 class="fh2">In action</h2>
+        <p class="flead">The official overview on the Fracture Sounds channel: the four articulations, the controls, and a track built with Textural Sax.</p>
+        <button class="fbox fvid" id="fsVid" data-yt="UUPeVL4BQVA" aria-label="Play the walkthrough video">
+          <img src="https://i.ytimg.com/vi/UUPeVL4BQVA/maxresdefault.jpg" alt="Ruben Camacho walking through Blueprint: Textural Sax" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/UUPeVL4BQVA/hqdefault.jpg'">
+          <span class="fplay"><svg viewBox="0 0 12 12"><path d="M2 .8v10.4L11 6z"/></svg></span>
+          <span class="fvt"><span>Free Kontakt library for cinematic scoring</span><span>13:38</span></span>
+        </button>
+      </div>
+
+      <div class="fsec fw" id="fsDemo">
+        <p class="fcap"><b>02</b> // The demo</p><h2 class="fh2">Play it, then shape it</h2>
+        <p class="flead">My demo for the release. Press play, then drag the knobs: they work on the track the way the library&rsquo;s own controls work on the sax.</p>
+        <div class="fbox fpanel">
+          <div>
+            <div class="fplayer" id="fsPlayer">
+              <button class="fpb" id="fsPlay" aria-label="Play the demo"><svg class="pl" viewBox="0 0 12 12"><path d="M2 .8v10.4L11 6z"/></svg><svg class="pa" viewBox="0 0 12 12"><path d="M2 1h3.2v10H2zM6.8 1H10v10H6.8z"/></svg></button>
+              <div class="ftrk"><b>Drift</b><span>Ruben Camacho &middot; Textural Sax + Trails II</span></div>
+              <div class="ftime" id="fsTime">0:00 / 2:16</div>
+            </div>
+            <canvas class="fscope" id="fsScope" width="1200" height="240" aria-label="Scope: click to jump in the track"></canvas>
+            <div class="fknobs"><div class="fknob" data-k="dyn" data-v="0.8"><b>Dynamics</b><svg viewBox="0 0 68 68"><path class="tr" d="M14.2 53.8 A28 28 0 1 1 53.8 53.8"/><path class="ar" d="M14.2 53.8 A28 28 0 1 1 53.8 53.8"/><circle class="dk" cx="34" cy="34" r="19"/><line class="pt" x1="34" y1="34" x2="34" y2="19"/></svg><small>0</small></div><div class="fknob" data-k="lofi" data-v="0"><b>Lo-Fi</b><svg viewBox="0 0 68 68"><path class="tr" d="M14.2 53.8 A28 28 0 1 1 53.8 53.8"/><path class="ar" d="M14.2 53.8 A28 28 0 1 1 53.8 53.8"/><circle class="dk" cx="34" cy="34" r="19"/><line class="pt" x1="34" y1="34" x2="34" y2="19"/></svg><small>0</small></div><div class="fknob" data-k="delay" data-v="0"><b>Delay</b><svg viewBox="0 0 68 68"><path class="tr" d="M14.2 53.8 A28 28 0 1 1 53.8 53.8"/><path class="ar" d="M14.2 53.8 A28 28 0 1 1 53.8 53.8"/><circle class="dk" cx="34" cy="34" r="19"/><line class="pt" x1="34" y1="34" x2="34" y2="19"/></svg><small>0</small></div><div class="fknob" data-k="rev" data-v="0.2"><b>Reverb</b><svg viewBox="0 0 68 68"><path class="tr" d="M14.2 53.8 A28 28 0 1 1 53.8 53.8"/><path class="ar" d="M14.2 53.8 A28 28 0 1 1 53.8 53.8"/><circle class="dk" cx="34" cy="34" r="19"/><line class="pt" x1="34" y1="34" x2="34" y2="19"/></svg><small>0</small></div></div>
+            <p class="fnote">The knobs here process my track in your browser. In the library, Dynamics follows the mod wheel and Lo-Fi also brings in noise layers.</p>
+          </div>
+          <div class="farts" id="fsArts"><button class="fart on" data-a="0"><b>Emergence</b><svg viewBox="0 0 100 44" preserveAspectRatio="none"><path d="M0 22 C12 10 22 34 34 22 S56 10 68 22 S90 34 100 22 V30 C90 40 78 20 68 30 S46 40 34 30 S12 20 0 30Z"/><path d="M0 16 C14 8 24 26 38 16 S62 6 76 16 S92 24 100 16 V19 C92 27 86 19 76 19 S52 9 38 19 S14 11 0 19Z" opacity=".6"/></svg></button><button class="fart" data-a="1"><b>Reflections</b><svg viewBox="0 0 100 44" preserveAspectRatio="none"><path d="M8 30 L22 8 L26 26 L40 12 L42 30 L56 6 L58 28 L74 14 L72 32 L92 18 L84 38 L60 34 L44 40 L24 34Z"/></svg></button><button class="fart" data-a="2"><b>Blooms</b><svg viewBox="0 0 100 44" preserveAspectRatio="none"><circle cx="30" cy="24" r="13"/><circle cx="50" cy="20" r="15" opacity=".8"/><circle cx="70" cy="25" r="12" opacity=".7"/><circle cx="48" cy="32" r="9" opacity=".6"/></svg></button><button class="fart" data-a="3"><b>Swells</b><svg viewBox="0 0 100 44" preserveAspectRatio="none"><path d="M4 22 C30 21 44 18 58 8 C64 16 80 21 96 22 C80 23 64 28 58 36 C44 26 30 23 4 22Z"/></svg></button><div class="fartd" id="fsArtd"></div></div>
+        </div>
+      </div>
+
+      <div class="fsec fw">
+        <p class="fcap"><b>03</b> // The instrument</p><h2 class="fh2">What&rsquo;s inside</h2>
+        <div class="fgrid">
+          <div class="fbox fcard"><i>A</i><h3>Four articulations</h3><p>Emergence, Reflections, Blooms and Swells: every tenor sax articulation from the full Trails II instrument. Shift-click to layer them.</p></div>
+          <div class="fbox fcard"><i>B</i><h3>Thunder sheet resonance</h3><p>The sax was recorded against a large thunder sheet, with contact mics on the metal. You get a blend of the close, room and resonant contact mics.</p></div>
+          <div class="fbox fcard"><i>C</i><h3>Atmosphere layer</h3><p>One of the atmospheric sound layers from Trails II sits underneath, with its own level and a solo switch.</p></div>
+          <div class="fbox fcard"><i>D</i><h3>Shaping</h3><p>Dynamics, Scatter (random panning per sample), Lo-Fi, Delay and Reverb, plus volume, pan, attack and release for each articulation.</p></div>
+          <div class="fbox fcard"><i>E</i><h3>From Trails II</h3><p>Recorded during the Trails II sessions, the second library Fracture Sounds made with composer Alexander Parsons.</p></div>
+          <div class="fbox fcard"><i>F</i><h3>Pairs with</h3><p>The other textural Blueprints: Textural Violin, Textural Viola and Textural Cello.</p></div>
+        </div>
+      </div>
+
+      <div class="fend fw">
+        <p class="fcap">Free download</p>
+        <h2 class="fh2">Get Textural Sax</h2>
+        <div class="fcta"><a class="fbtn sol" href="https://fracturesounds.com/product/blueprint-textural-sax/" target="_blank" rel="noopener">Download at Fracture Sounds</a><a class="fbtn" href="https://fracturesounds.com/product/trails-2/" target="_blank" rel="noopener">Explore Trails II</a></div>
+      </div>
+      <div class="fmade">Instrument and video by <a href="https://fracturesounds.com/" target="_blank" rel="noopener">Fracture Sounds</a>. Walkthrough and demo by Ruben Camacho.</div>
     </section>
     <section class="more" data-pc="cells">
       <h2 class="big rv" id="cellsBig">Sounds that inspire</h2>
@@ -1289,7 +1436,7 @@
       ['Sounds on Pianobook', '', ''],
       ['Crescendo', '', ''],
       ['Media for the universe', 'ft. Melodysheep', ''],
-      ['Textural Sax', 'ft. Fracture Sounds', ''],
+      ['Textural Sax', 'ft. Fracture Sounds', '', 'img/kespi.png', '', 'fracture'],
       ['Story Samples', 'Samples that carry inspiration', ''],
       ['Screens Made Portable', 'ft. Espresso Displays', '']
     ]
@@ -1413,6 +1560,77 @@
       k.addEventListener('pointerdown', e => { on = true; y0 = e.clientY; v0 = v; try { k.setPointerCapture(e.pointerId); } catch (_) {} });
       k.addEventListener('pointermove', e => { if (on) { v = Math.max(0, Math.min(1, v0 + (y0 - e.clientY) / 120)); draw(); } });
       ['pointerup', 'pointercancel'].forEach(t => k.addEventListener(t, () => { on = false; })); });
+  })();
+
+  (() => {   // Textural Sax page: resonance rings, video, demo player with live effect knobs, articulation tiles
+    const root = document.querySelector('.fs'); if (!root) return;
+    const NS = 'http://www.w3.org/2000/svg';
+    // rings that follow the pointer across the hero
+    const rings = document.getElementById('fsRings'), hero = root.querySelector('.fhero'); const cs = [];
+    for (let i = 0; i < 7; i++) { const c = document.createElementNS(NS, 'circle'); rings.appendChild(c); cs.push(c); }
+    let rx = .72, ry = .42, tx = .72, ty = .42, level = 0, raf = 0, t0 = performance.now();
+    hero.addEventListener('pointermove', e => { const r = hero.getBoundingClientRect(); tx = (e.clientX - r.left) / r.width; ty = (e.clientY - r.top) / r.height; });
+    const visible = () => opage.classList.contains('on') && opage.dataset.pg === 'fracture';
+    // audio
+    const audio = new Audio(); audio.preload = 'none'; audio.src = 'audio/drift.mp3';
+    const player = document.getElementById('fsPlayer'), timeEl = document.getElementById('fsTime'), scope = document.getElementById('fsScope'), g = scope.getContext('2d');
+    const K = { dyn: .8, lofi: 0, delay: 0, rev: .2 }; let ctx = null, N = null, wave = null;
+    const fmt = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+    const apply = () => { if (!ctx) return; const t = ctx.currentTime, k = K;
+      N.gain.gain.setTargetAtTime(.25 + k.dyn * .95, t, .05);
+      N.lp.frequency.setTargetAtTime(18000 * Math.pow(1400 / 18000, k.lofi), t, .05); N.hp.frequency.setTargetAtTime(20 + k.lofi * 380, t, .05);
+      N.dSend.gain.setTargetAtTime(k.delay * .7, t, .05); N.fb.gain.setTargetAtTime(.25 + k.delay * .4, t, .05); N.rSend.gain.setTargetAtTime(k.rev * 1.1, t, .05);
+      N.shape.curve = curve(k.lofi); };
+    const curve = a => { const n = 1024, c = new Float32Array(n), d = 1 + a * 14; for (let i = 0; i < n; i++) { const x = i / (n - 1) * 2 - 1; c[i] = Math.tanh(x * d) / Math.tanh(d); } return c; };
+    const build = () => { if (ctx) return; const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; ctx = new AC();
+      const src = ctx.createMediaElementSource(audio), n = N = {};
+      n.gain = ctx.createGain(); n.hp = ctx.createBiquadFilter(); n.hp.type = 'highpass'; n.lp = ctx.createBiquadFilter(); n.lp.type = 'lowpass'; n.shape = ctx.createWaveShaper();
+      n.delay = ctx.createDelay(1.5); n.delay.delayTime.value = .42; n.fb = ctx.createGain(); n.dSend = ctx.createGain(); n.dlp = ctx.createBiquadFilter(); n.dlp.type = 'lowpass'; n.dlp.frequency.value = 3200;
+      n.conv = ctx.createConvolver(); n.rSend = ctx.createGain(); n.an = ctx.createAnalyser(); n.an.fftSize = 2048; wave = new Uint8Array(n.an.fftSize);
+      const len = Math.floor(ctx.sampleRate * 3.4), ir = ctx.createBuffer(2, len, ctx.sampleRate);
+      for (let ch = 0; ch < 2; ch++) { const d = ir.getChannelData(ch); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6); }
+      n.conv.buffer = ir;
+      src.connect(n.gain); n.gain.connect(n.hp); n.hp.connect(n.lp); n.lp.connect(n.shape); n.shape.connect(n.an);
+      n.shape.connect(n.dSend); n.dSend.connect(n.delay); n.delay.connect(n.dlp); n.dlp.connect(n.fb); n.fb.connect(n.delay); n.dlp.connect(n.an);
+      n.shape.connect(n.rSend); n.rSend.connect(n.conv); n.conv.connect(n.an); n.an.connect(ctx.destination); apply(); };
+    const setOn = v => { player.classList.toggle('on', v); document.getElementById('fsPlay').setAttribute('aria-label', v ? 'Pause the demo' : 'Play the demo'); };
+    const stop = () => { audio.pause(); setOn(false); };
+    document.getElementById('fsPlay').addEventListener('click', () => { if (audio.paused) { if (typeof stopAll === 'function') stopAll(); build(); if (ctx && ctx.state === 'suspended') ctx.resume(); const p = audio.play(); if (p && p.catch) p.catch(() => setOn(false)); setOn(true); loop(); } else stop(); });
+    audio.addEventListener('ended', () => { setOn(false); audio.currentTime = 0; });
+    audio.addEventListener('timeupdate', () => { timeEl.textContent = fmt(audio.currentTime) + ' / ' + fmt(audio.duration || 136); });
+    const seek = e => { const r = scope.getBoundingClientRect(), f = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); const d = audio.duration || 136; try { audio.currentTime = f * d; } catch (_) {} if (audio.paused) { timeEl.textContent = fmt(f * d) + ' / ' + fmt(d); draw(); } };
+    let seeking = false; scope.addEventListener('pointerdown', e => { seeking = true; try { scope.setPointerCapture(e.pointerId); } catch (_) {} seek(e); });
+    scope.addEventListener('pointermove', e => { if (seeking) seek(e); }); ['pointerup', 'pointercancel'].forEach(t => scope.addEventListener(t, () => { seeking = false; }));
+    const draw = () => { const W = scope.width, H = scope.height; g.clearRect(0, 0, W, H);
+      const f = (audio.currentTime || 0) / (audio.duration || 136); g.fillStyle = 'rgba(255,255,255,.08)'; g.fillRect(0, 0, W * f, H);
+      g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = 2; g.beginPath(); g.moveTo(W * f, 0); g.lineTo(W * f, H); g.stroke();
+      g.strokeStyle = '#fff'; g.lineWidth = 2.5; g.beginPath(); let pk = 0;
+      if (N && wave && !audio.paused) { N.an.getByteTimeDomainData(wave); const n = wave.length; for (let i = 0; i < n; i += 4) { const v = (wave[i] - 128) / 128; pk = Math.max(pk, Math.abs(v)); const x = i / n * W, y = H / 2 + v * H * .46; i ? g.lineTo(x, y) : g.moveTo(x, y); } }
+      else { g.moveTo(0, H / 2); g.lineTo(W, H / 2); }
+      g.stroke(); level += (pk - level) * .2; };
+    const loop = () => { cancelAnimationFrame(raf); const step = now => { if (!visible()) { raf = 0; return; }
+        rx += (tx - rx) * .06; ry += (ty - ry) * .06; const w = hero.clientWidth, h = hero.clientHeight, tt = (now - t0) / 1000;
+        cs.forEach((c, i) => { const ph = (tt * .07 + i / cs.length) % 1; c.setAttribute('cx', (rx * w).toFixed(1)); c.setAttribute('cy', (ry * h).toFixed(1)); c.setAttribute('r', (30 + ph * Math.max(w, h) * .55 * (1 + level * .6)).toFixed(1)); c.style.opacity = ((1 - ph) * (.16 + level * .5)).toFixed(3); });
+        draw(); raf = requestAnimationFrame(step); }; raf = requestAnimationFrame(step); };
+    new MutationObserver(() => { if (visible()) { if (!raf) loop(); } else { stop(); const v = document.getElementById('fsVid'); if (v._html) { v.innerHTML = v._html; v._html = null; } } }).observe(opage, { attributes: true, attributeFilter: ['class', 'data-pg'] });
+    // knobs: 270 degree sweep, drag up and down
+    const ARC = 2 * Math.PI * 28 * .75;
+    root.querySelectorAll('.fknob').forEach(k => { const key = k.dataset.k, ar = k.querySelector('.ar'), pt = k.querySelector('.pt'), out = k.querySelector('small'); let v = +k.dataset.v, y0 = 0, v0 = 0, on = false;
+      const set = () => { K[key] = v; ar.setAttribute('stroke-dasharray', (v * ARC).toFixed(1) + ' 999'); pt.setAttribute('transform', 'rotate(' + (-135 + v * 270).toFixed(1) + ' 34 34)'); out.textContent = Math.round(v * 100); apply(); }; set();
+      k.addEventListener('pointerdown', e => { on = true; y0 = e.clientY; v0 = v; try { k.setPointerCapture(e.pointerId); } catch (_) {} e.preventDefault(); });
+      k.addEventListener('pointermove', e => { if (on) { v = Math.max(0, Math.min(1, v0 + (y0 - e.clientY) / 140)); set(); } });
+      ['pointerup', 'pointercancel'].forEach(t => k.addEventListener(t, () => { on = false; }));
+      k.addEventListener('dblclick', () => { v = +k.dataset.v; set(); }); });
+    // articulation tiles: click to select, shift-click to layer (as in the instrument)
+    const tiles = [...root.querySelectorAll('.fart')], artd = document.getElementById('fsArtd'), names = ['Emergence', 'Reflections', 'Blooms', 'Swells'];
+    const say = () => { const on = tiles.filter(t => t.classList.contains('on')).map(t => names[+t.dataset.a]);
+      artd.innerHTML = '<b>' + (on.length > 1 ? on.length + ' articulations layered' : on[0]) + '</b>' + (on.length > 1 ? on.join(' + ') + ' play back together. In the instrument, each one has its own volume, pan, attack and release.' : 'One of the four tenor sax articulations. Shift-click another tile to layer it, as you do in the instrument.'); };
+    tiles.forEach(t => t.addEventListener('click', e => { if (e.shiftKey) { t.classList.toggle('on'); if (!tiles.some(x => x.classList.contains('on'))) t.classList.add('on'); } else tiles.forEach(x => x.classList.toggle('on', x === t)); say(); })); say();
+    // video: thumbnail first, the player loads on click
+    const vid = document.getElementById('fsVid');
+    vid.addEventListener('click', () => { if (vid._html) return; stop(); if (typeof stopAll === 'function') stopAll(); vid._html = vid.innerHTML;
+      vid.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + vid.dataset.yt + '?autoplay=1&rel=0" title="Blueprint: Textural Sax walkthrough" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'; });
+    window.__fsStop = stop;
   })();
   const closeOp = () => { if (!opOpen || opSwitching) return; opOpen = false; setTimeout(() => { if (!opOpen) document.body.classList.remove('op-open'); }, 450); opage.classList.remove('on'); opage.setAttribute('aria-hidden', 'true'); stopAll(); setTimeout(() => { if (!opOpen) { opage.scrollTop = 0; resetVid(); } }, 800); };
   // picking anything in the sidebar leaves the track page
